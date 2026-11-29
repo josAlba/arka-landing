@@ -10,7 +10,7 @@ Guía operativa para **agentes de IA y personas** que trabajen en este repositor
 
 ## 1. Qué es esto
 
-Una landing **100 % estática** (HTML + CSS + JavaScript nativo, sin framework, sin paso de compilación) que se despliega en **Cloudflare Pages**. Explica qué hace Arka, enseña su esquema animado, muestra capturas y lleva a las **descargas de las Releases** de GitHub.
+Una landing **100 % estática** (HTML + CSS + JavaScript nativo, sin framework, sin paso de compilación) que se despliega en **Cloudflare Workers con static assets** (sin código de Worker). Explica qué hace Arka, enseña su esquema animado, muestra capturas y lleva a las **descargas de las Releases** de GitHub.
 
 Principios:
 
@@ -25,10 +25,11 @@ Principios:
 ## 2. Mapa del repositorio
 
 ```
-public/                         ← directorio publicado por Cloudflare Pages (no hay build)
+public/                         ← static assets que sirve el Worker (no hay build)
   index.html                    Página única. Cada sección: <section data-module="…">.
-  404.html                      Página de error (Pages la sirve sola).
+  404.html                      Página de error (not_found_handling = "404-page").
   _headers                      Cabeceras HTTP: seguridad (CSP) y caché.
+  .assetsignore                 Ficheros de public/ que no se suben.
   _redirects                    Atajos: /descargar, /github, /releases, /changelog.
   robots.txt  sitemap.xml  site.webmanifest
   assets/
@@ -43,7 +44,7 @@ public/                         ← directorio publicado por Cloudflare Pages (n
     main.js                     Punto de entrada (type="module"). Solo importa e inicia módulos.
     config.js                   Repositorio, versión de respaldo y nombres de los instaladores.
     modules/                    Un fichero por comportamiento. Exporta `init(root)`.
-wrangler.toml                   Configuración de Pages (pages_build_output_dir = "public").
+wrangler.toml                   Worker con [assets] directory = "./public". NO usar pages_build_output_dir.
 ```
 
 ### 2.1 Módulos de página
@@ -72,17 +73,18 @@ No hay dependencias. Cualquier servidor estático vale:
 
 ```bash
 python3 -m http.server 8788 --directory public   # http://localhost:8788
-# o, con las cabeceras y redirecciones de Pages:
-npx wrangler pages dev public
+# o, con las cabeceras, redirecciones y 404 reales de Cloudflare:
+npx wrangler dev
 ```
 
 No abras `index.html` con `file://`: los módulos ES no cargan.
 
-### Despliegue (Cloudflare Pages)
+### Despliegue (Cloudflare Workers + static assets)
 
-- **Framework preset:** None · **Build command:** *(vacío)* · **Build output directory:** `public`.
-- O desde la CLI: `npx wrangler pages deploy public --project-name arka-landing`.
-- Cada push a `main` despliega producción; cada rama, una *preview*.
+- El proyecto de Cloudflare es un **Worker** conectado al repo (Workers Builds): **Build command:** *(vacío)* · **Deploy command:** `npx wrangler deploy` · **Root directory:** `/`.
+- `wrangler.toml` debe tener la sección `[assets]`; si se pone `pages_build_output_dir`, `wrangler deploy` falla con «Missing entry-point to Worker script or to assets directory».
+- Comprobar antes de subir: `npx wrangler deploy --dry-run`.
+- Cada push a `main` despliega producción.
 
 ---
 

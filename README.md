@@ -6,7 +6,7 @@
 
 **Web oficial de [Arka](https://github.com/josAlba/Arka): copias de seguridad de las bases de datos y los ficheros de tus servidores, guardadas en tu equipo.**
 
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20static%20assets-f38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/static-assets/)
 [![Estático](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-sin%20build-34d399)](#)
 [![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-blue)](LICENSE)
 
@@ -25,7 +25,7 @@ Una landing **100 % estática** (HTML, CSS y JavaScript nativo, sin framework ni
 ## Estructura
 
 ```
-public/            ← lo que se publica (Cloudflare Pages: output dir = public)
+public/            ← lo que se publica (static assets del Worker)
   index.html       una sección por módulo: <section data-module="…">
   css/             tokens.css · base.css · components/ · sections/<módulo>.css
   js/              main.js · config.js · modules/<módulo>.js
@@ -33,7 +33,7 @@ public/            ← lo que se publica (Cloudflare Pages: output dir = public)
   _headers         CSP, seguridad y caché
   _redirects       /descargar, /github, /releases, /latest, /changelog
 AGENTS.md          reglas para agentes de IA y personas (léelo antes de tocar nada)
-wrangler.toml      configuración de Pages
+wrangler.toml      configuración del Worker ([assets] → public/)
 ```
 
 Los detalles (módulos, convenciones, calidad y qué no hacer) están en **[AGENTS.md](AGENTS.md)**.
@@ -49,19 +49,21 @@ python3 -m http.server 8788 --directory public
 Abre http://localhost:8788. Para probar también `_headers` y `_redirects`:
 
 ```bash
-npx wrangler pages dev public
+npx wrangler dev
 ```
 
-## Despliegue en Cloudflare Pages
+## Despliegue en Cloudflare (Workers + static assets)
 
-1. **Workers & Pages → Create → Pages → Connect to Git** y elige este repositorio.
-2. **Framework preset:** None · **Build command:** *(vacío)* · **Build output directory:** `public`.
-3. Cada push a `main` publica producción y cada rama genera una *preview*.
+El proyecto es un **Worker sin código** que sirve `public/` como static assets (`wrangler.toml` → `[assets]`). `_headers`, `_redirects` y `404.html` funcionan igual que en Pages.
+
+1. **Workers & Pages → Create → Import a repository** y elige este repositorio.
+2. **Build command:** *(vacío)* · **Deploy command:** `npx wrangler deploy` · **Root directory:** `/`.
+3. Cada push a `main` despliega.
 
 O desde la terminal:
 
 ```bash
-npx wrangler pages deploy public --project-name arka-landing
+npx wrangler deploy
 ```
 
 > Si usas un dominio propio, actualiza las URL absolutas de `index.html` (`canonical`, `og:image`), `robots.txt` y `sitemap.xml`.
