@@ -1,0 +1,66 @@
+/* Tarjetas, chips y marco de ventana de app. */
+
+.card {
+  position: relative;
+  border-radius: var(--radius-node);
+  border: 1px solid var(--border-1);
+  background: var(--bg-1);
+  box-shadow: var(--shadow-node);
+  padding: 24px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-1);
+  background: var(--bg-2);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.chip--ok { color: var(--line-active); background: var(--tint-ok); border-color: transparent; }
+.chip--warn { color: var(--line-warn); background: var(--tint-warn); border-color: transparent; }
+.chip--err { color: var(--line-err); background: var(--tint-err); border-color: transparent; }
+.chip--info { color: var(--info); background: var(--tint-info); border-color: transparent; }
+
+.dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* Marco de ventana (imita la barra de Arka) */
+.window {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-2);
+  background: var(--bg-0);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--border-1);
+  background: var(--bg-1);
+}
+.window__lights { display: flex; gap: 7px; }
+.window__lights span { width: 11px; height: 11px; border-radius: 50%; background: var(--line-off); }
+.window__tabs {
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.window__tabs span { padding: 4px 10px; border-radius: 8px; white-space: nowrap; }
+.window__tabs span[aria-current] { background: var(--surface-hover); color: var(--fg-1); }

@@ -1,0 +1,75 @@
+/* Módulo download: tarjetas por sistema y lista de releases. */
+
+.download { border-top: 1px solid var(--border-1); }
+.download__live { color: var(--fg-3); font-size: var(--text-sm); }
+
+.download__grid { display: grid; gap: 16px; }
+@media (min-width: 640px) { .download__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .download__grid { grid-template-columns: repeat(4, 1fr); } }
+
+.dl-card { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.dl-card.is-current {
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  box-shadow: var(--shadow-node), 0 0 0 3px var(--tint-ok);
+}
+.dl-card__head { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+.dl-card__head > svg { width: 28px; height: 28px; }
+.dl-card__head h3 { font-size: var(--text-lg); letter-spacing: -0.01em; }
+.dl-card__head p { font-size: var(--text-sm); color: var(--fg-3); }
+.dl-card__you { display: none; }
+.dl-card.is-current .dl-card__you { display: inline-flex; }
+
+.dl-card__btn { width: 100%; font-family: var(--font-mono); font-size: var(--text-xs); }
+.dl-card__btn span { overflow: hidden; text-overflow: ellipsis; }
+.dl-card:not(.is-current) .dl-card__btn.btn--primary { background: var(--bg-2); color: var(--fg-1); border-color: var(--border-2); box-shadow: none; }
+.dl-card__meta { font-size: var(--text-xs); color: var(--fg-3); }
+
+.dl-card__help { margin-top: auto; border-top: 1px solid var(--border-1); padding-top: 12px; font-size: var(--text-sm); color: var(--fg-2); }
+.dl-card__help summary { cursor: pointer; color: var(--fg-1); font-weight: 500; }
+.dl-card__help p { margin-top: 10px; }
+.dl-card__help pre {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-0);
+  border: 1px solid var(--border-1);
+  overflow-x: auto;
+  font-size: var(--text-xs);
+}
+.dl-card__help pre code { padding: 0; border: 0; background: none; }
+
+.download__note { margin-top: 20px; font-size: var(--text-sm); color: var(--fg-3); max-width: 90ch; }
+
+.releases {
+  margin-top: 56px;
+  border-radius: var(--radius-node);
+  border: 1px solid var(--border-1);
+  background: var(--bg-1);
+  overflow: hidden;
+}
+.releases__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border-1); }
+.releases__head h3 { font-size: var(--text-lg); }
+.releases__head svg { width: 14px; height: 14px; }
+
+.releases__list { list-style: none; }
+.releases__list li + li { border-top: 1px solid var(--border-1); }
+.releases__list a {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 14px 20px;
+  transition: background 0.15s;
+}
+.releases__list a:hover { background: var(--surface-hover); }
+.releases__list b { font-weight: 500; color: var(--accent); }
+.releases__list a > span:not(.chip) { color: var(--fg-2); font-size: var(--text-sm); grid-column: 2; }
+.releases__list time { grid-column: 1; grid-row: 2; font-size: var(--text-xs); color: var(--fg-3); }
+.releases__list .chip { justify-self: start; grid-column: 2; grid-row: 2; }
+@media (min-width: 720px) {
+  .releases__list a { grid-template-columns: 80px 1fr auto auto; }
+  .releases__list a > span:not(.chip) { grid-column: 2; }
+  .releases__list time { grid-column: 4; grid-row: 1; }
+  .releases__list .chip { grid-column: 3; grid-row: 1; }
+}
+.releases__foot { padding: 14px 20px; border-top: 1px solid var(--border-1); font-size: var(--text-sm); }

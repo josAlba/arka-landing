@@ -1,0 +1,40 @@
+/* Módulo footer: código abierto y enlaces finales. */
+
+.footer {
+  border-top: 1px solid var(--border-1);
+  background: var(--bg-1);
+  padding-top: clamp(56px, 8vw, 96px);
+  padding-bottom: 32px;
+}
+.footer__oss { max-width: 760px; }
+.footer__oss h2 { font-size: var(--text-2xl); }
+.footer__oss > p { margin-top: 12px; color: var(--fg-2); }
+
+.footer__code {
+  margin: 24px 0 0;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-1);
+  background: var(--bg-0);
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+.footer__code code { padding: 0; border: 0; background: none; }
+.footer__code .dim { color: var(--fg-3); }
+
+.footer__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.footer__links svg { width: 16px; height: 16px; }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-1);
+  font-size: var(--text-sm);
+}
+.footer__bottom .dim { color: var(--fg-3); }

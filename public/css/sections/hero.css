@@ -1,0 +1,91 @@
+/* Módulo hero: titular, llamadas a la acción y fondo de rejilla de puntos (como el lienzo de Arka). */
+
+.hero {
+  position: relative;
+  padding-top: clamp(40px, 7vw, 88px);
+  padding-bottom: clamp(48px, 7vw, 96px);
+  isolation: isolate;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--nav-h) * -1) 0 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%; top: 380px;
+  width: min(1100px, 120vw); height: 600px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, var(--hero-glow), transparent);
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border-1);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  margin-bottom: 28px;
+  transition: border-color 0.15s;
+}
+.hero__badge:hover { border-color: var(--border-2); color: var(--fg-1); }
+.hero__badge > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hero__badge svg { width: 14px; height: 14px; flex: none; }
+
+.hero__title {
+  font-size: var(--text-3xl);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  max-width: 18ch;
+}
+.hero__accent { color: var(--accent); }
+
+.hero__lead {
+  margin-top: 22px;
+  max-width: 62ch;
+  font-size: var(--text-lg);
+  color: var(--fg-2);
+}
+.hero__lead strong { color: var(--fg-1); font-weight: 600; }
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero__meta {
+  margin-top: 18px;
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+}
+
+@media (max-width: 639px) {
+  .hero__title br { display: none; }
+  .hero__ctas { flex-direction: column; align-self: stretch; }
+  .hero__ctas .btn { width: 100%; }
+}

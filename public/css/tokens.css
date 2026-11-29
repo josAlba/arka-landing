@@ -1,0 +1,108 @@
+/*
+ * Tokens de la landing: adaptados de Arka (ui/src/design-system/tokens.css).
+ * ÚNICO sitio con colores crudos. El resto usa var(--token).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg-0: #0a0d12;
+  --bg-1: #10141b;
+  --bg-2: #161b24;
+  --grid-dot: #1c222d;
+
+  /* Texto */
+  --fg-1: #e8ebf0;
+  --fg-2: #a0a8b8;
+  --fg-3: #687083;
+
+  /* Líneas y estados */
+  --line-active: #34d399;
+  --line-active-glow: #34d39966;
+  --line-warn: #fbbf24;
+  --line-err: #f87171;
+  --line-off: #3a4150;
+  --accent: #34d399;
+  --info: #60a5fa;
+
+  /* Identidad (grupos/servidores) */
+  --id-indigo: #8c9bec;
+  --id-violet: #a792e4;
+  --id-fuchsia: #ca86c7;
+  --id-cyan: #15b5cb;
+  --id-teal: #14b9b2;
+
+  /* Derivados */
+  --accent-fg: #04120c;
+  --border-1: color-mix(in oklab, var(--fg-1) 8%, transparent);
+  --border-2: color-mix(in oklab, var(--fg-1) 14%, transparent);
+  --surface-glass: color-mix(in oklab, var(--bg-1) 78%, transparent);
+  --surface-hover: color-mix(in oklab, var(--fg-1) 6%, transparent);
+  --shadow-node: 0 1px 0 0 color-mix(in oklab, var(--fg-1) 5%, transparent) inset, 0 8px 24px -12px #000000cc;
+  --shadow-float: 0 1px 0 0 color-mix(in oklab, var(--fg-1) 6%, transparent) inset, 0 24px 48px -16px #000000e6;
+  --tint-ok: color-mix(in oklab, var(--line-active) 12%, transparent);
+  --tint-warn: color-mix(in oklab, var(--line-warn) 12%, transparent);
+  --tint-err: color-mix(in oklab, var(--line-err) 12%, transparent);
+  --tint-info: color-mix(in oklab, var(--info) 14%, transparent);
+  --tint-indigo: color-mix(in oklab, var(--id-indigo) 10%, transparent);
+  --tint-fuchsia: color-mix(in oklab, var(--id-fuchsia) 8%, transparent);
+  --ring-track: color-mix(in oklab, var(--fg-1) 7%, transparent);
+  --mac-body: color-mix(in oklab, var(--fg-1) 20%, var(--bg-2));
+  --mac-edge: color-mix(in oklab, var(--fg-1) 38%, transparent);
+  --scrim: #000000c2;
+  --hero-glow: color-mix(in oklab, var(--line-active) 9%, transparent);
+
+  /* Tipografía */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-3xl: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+
+  /* Radios y espacio (base 4) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-node: 16px;
+  --gutter: 16px;
+  --container: 1200px;
+  --nav-h: 64px;
+}
+
+@media (min-width: 640px) {
+  :root { --gutter: 24px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg-0: #f5f6f8;
+    --bg-1: #ffffff;
+    --bg-2: #ffffff;
+    --grid-dot: #e3e6eb;
+    --fg-1: #0e1218;
+    --fg-2: #485062;
+    --fg-3: #6b7486;
+    --line-active: #0e9f6e;
+    --line-active-glow: #0e9f6e40;
+    --line-warn: #b7791f;
+    --line-err: #dc2626;
+    --line-off: #c5cad3;
+    --accent: #0e9f6e;
+    --info: #2563eb;
+    --id-indigo: #5b6bd6;
+    --id-violet: #7c5fd0;
+    --id-fuchsia: #b0479f;
+    --accent-fg: #ffffff;
+    --shadow-node: 0 1px 2px #0e121814, 0 8px 24px -12px #0e121833;
+    --shadow-float: 0 1px 2px #0e121814, 0 24px 48px -16px #0e121840;
+    --mac-body: color-mix(in oklab, var(--fg-1) 14%, var(--bg-2));
+    --scrim: #0e1218b3;
+    --hero-glow: color-mix(in oklab, var(--line-active) 7%, transparent);
+  }
+}

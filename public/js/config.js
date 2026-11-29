@@ -1,0 +1,26 @@
+// Configuración compartida por los módulos. Al publicar una versión de Arka,
+// actualiza FALLBACK_VERSION y RELEASE_SUMMARIES (ver AGENTS.md §4.4).
+
+export const REPO = 'josAlba/Arka';
+export const REPO_URL = `https://github.com/${REPO}`;
+export const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=8`;
+export const FALLBACK_VERSION = 'v0.2.0';
+
+// Instalador de cada tarjeta de descarga (data-asset) → patrón del fichero en la release.
+export const ASSETS = {
+  mac: /_universal\.dmg$/i,
+  win: /_x64-setup\.exe$/i,
+  appimage: /_amd64\.AppImage$/i,
+  deb: /_amd64\.deb$/i,
+};
+
+// Resumen de cada versión (el cuerpo de las releases solo trae instrucciones de instalación).
+export const RELEASE_SUMMARIES = {
+  'v0.2.0': 'Destinos en la nube, pruebas de restauración, SQLite, MongoDB, Redis y volúmenes Docker',
+  'v0.1.4': 'Vistas de detalle, pestañas Git y Bases de datos, túnel SSH más fácil',
+  'v0.1.1': 'Panel rápido en pantallas de alta densidad e icono sin parpadeo',
+  'v0.1.0': 'Primera versión pública',
+};
+
+export const CACHE_KEY = 'arka:releases';
+export const CACHE_TTL_MS = 10 * 60 * 1000;

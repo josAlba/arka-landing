@@ -1,0 +1,6 @@
+# Atajos (Cloudflare Pages). 302 para que siempre apunten a lo último.
+/descargar    /#descargar                                     301
+/github       https://github.com/josAlba/Arka                 302
+/releases     https://github.com/josAlba/Arka/releases        302
+/latest       https://github.com/josAlba/Arka/releases/latest 302
+/changelog    https://github.com/josAlba/Arka/blob/main/CHANGELOG.md 302

@@ -1,0 +1,5 @@
+# Cloudflare Pages: sitio estático sin paso de build.
+# Despliegue manual: npx wrangler pages deploy
+name = "arka-landing"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"

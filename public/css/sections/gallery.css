@@ -1,0 +1,49 @@
+/* Módulo gallery: rejilla de capturas y visor (<dialog>). */
+
+.gallery__grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .gallery__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) {
+  .gallery__grid { grid-template-columns: repeat(3, 1fr); }
+  .shot--wide { grid-column: span 2; grid-row: span 2; }
+}
+
+.shot { margin: 0; }
+.shot a {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-1);
+  overflow: hidden;
+  background: var(--bg-1);
+  cursor: zoom-in;
+  transition: border-color 0.2s;
+}
+.shot--wide a { aspect-ratio: auto; height: calc(100% - 30px); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform 0.5s ease; }
+.shot--tall img { object-fit: contain; object-position: center; background: var(--bg-0); }
+.shot a:hover { border-color: var(--border-2); }
+.shot a:hover img { transform: scale(1.025); }
+.shot figcaption { margin-top: 8px; font-size: var(--text-sm); color: var(--fg-2); }
+
+/* Visor */
+.lightbox {
+  width: min(1400px, 100vw - 24px);
+  max-height: calc(100vh - 24px);
+  padding: 0;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  box-shadow: var(--shadow-float);
+}
+.lightbox::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 16px;
+  border-bottom: 1px solid var(--border-1);
+}
+.lightbox__title { flex: 1; min-width: 0; font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lightbox__count { font-size: var(--text-xs); color: var(--fg-3); }
+.lightbox img { width: 100%; max-height: calc(100vh - 90px); object-fit: contain; background: var(--bg-0); }

@@ -1,0 +1,51 @@
+/* Módulo features: bloques destacados (texto + captura) y rejilla de funciones. */
+
+.spot {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: clamp(56px, 8vw, 104px);
+}
+.spot__text h3 { font-size: var(--text-xl); line-height: 1.25; }
+.spot__text > p { margin-top: 12px; color: var(--fg-2); }
+.spot__text strong { color: var(--fg-1); font-weight: 600; }
+
+.spot__list { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+.spot__list li { position: relative; padding-left: 26px; color: var(--fg-2); }
+.spot__list li::before {
+  content: '';
+  position: absolute;
+  left: 2px; top: 0.55em;
+  width: 12px; height: 7px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.spot__shot {
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-2);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  cursor: zoom-in;
+}
+.spot__shot:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
+
+@media (min-width: 900px) {
+  .spot { grid-template-columns: 5fr 7fr; gap: 56px; }
+  .spot--flip .spot__text { order: 2; }
+}
+
+.features__subtitle { font-size: var(--text-xl); margin-bottom: 20px; }
+
+.features__grid { display: grid; gap: 16px; }
+@media (min-width: 640px) { .features__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .features__grid { grid-template-columns: repeat(3, 1fr); } }
+
+.feat h4 { display: flex; align-items: center; gap: 10px; font-size: var(--text-lg); margin-bottom: 14px; }
+.feat h4 svg { width: 20px; height: 20px; color: var(--accent); }
+.feat ul { list-style: none; display: grid; gap: 8px; }
+.feat li { position: relative; padding-left: 16px; color: var(--fg-2); font-size: var(--text-sm); }
+.feat li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--fg-3); }

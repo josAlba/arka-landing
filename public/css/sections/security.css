@@ -1,0 +1,20 @@
+/* Módulo security. */
+
+.security__inner { display: grid; gap: 8px; }
+@media (min-width: 1000px) {
+  .security__inner { grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+  .security .section__head { position: sticky; top: calc(var(--nav-h) + 32px); }
+}
+
+.security__list { list-style: none; display: grid; gap: 16px; }
+@media (min-width: 640px) { .security__list { grid-template-columns: 1fr 1fr; } }
+
+.security__list li {
+  padding: 22px;
+  border-radius: var(--radius-node);
+  border: 1px solid var(--border-1);
+  background: var(--bg-1);
+}
+.security__list svg { width: 22px; height: 22px; color: var(--accent); margin-bottom: 14px; }
+.security__list h3 { font-size: var(--text-md); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+.security__list p { color: var(--fg-2); font-size: var(--text-sm); }

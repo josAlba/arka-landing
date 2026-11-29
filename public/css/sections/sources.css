@@ -1,0 +1,25 @@
+/* Módulo sources: qué copia y dónde lo guarda. */
+
+.sources { background: var(--bg-1); border-block: 1px solid var(--border-1); }
+
+.sources__grid { display: grid; gap: 32px; }
+@media (min-width: 900px) { .sources__grid { grid-template-columns: 1fr 1fr 1.3fr; gap: 48px; } }
+
+.sources__col h3 {
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.sources__list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.sources__list li {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-1);
+  background: var(--bg-0);
+  font-size: var(--text-sm);
+}

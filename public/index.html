@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arka — Copias de seguridad de tus servidores</title>
+  <meta name="description" content="Arka copia las bases de datos y los ficheros de tus servidores a tu equipo, los verifica, los cifra y los guarda en tus destinos, con un esquema animado en vivo. Gratis y de código abierto para macOS, Windows y Linux.">
+  <link rel="canonical" href="https://arka-landing.pages.dev/">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Arka — Copias de seguridad de tus servidores">
+  <meta property="og:description" content="Bases de datos y ficheros de tus servidores, copiados a tu equipo y a tus destinos, con un esquema animado en vivo. macOS, Windows y Linux.">
+  <meta property="og:image" content="https://arka-landing.pages.dev/assets/brand/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+
+  <!-- Base -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/cards.css">
+  <!-- Módulos de página (en el orden de la página) -->
+  <link rel="stylesheet" href="/css/sections/nav.css">
+  <link rel="stylesheet" href="/css/sections/hero.css">
+  <link rel="stylesheet" href="/css/sections/schematic.css">
+  <link rel="stylesheet" href="/css/sections/flow.css">
+  <link rel="stylesheet" href="/css/sections/features.css">
+  <link rel="stylesheet" href="/css/sections/sources.css">
+  <link rel="stylesheet" href="/css/sections/gallery.css">
+  <link rel="stylesheet" href="/css/sections/security.css">
+  <link rel="stylesheet" href="/css/sections/download.css">
+  <link rel="stylesheet" href="/css/sections/footer.css">
+
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <!-- Iconos (sprite) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M9 9V4h6v5M10.5 6h0M13.5 6h0"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6 4.5 4.5 0 0 0 7 18.5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17h.01"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.13 1.74-3.15 1.82-3.2-.99-1.45-2.54-1.65-3.09-1.67-1.31-.13-2.57.78-3.24.78-.67 0-1.7-.76-2.8-.74-1.44.02-2.77.84-3.51 2.13-1.5 2.6-.38 6.44 1.07 8.55.71 1.03 1.56 2.19 2.67 2.15 1.07-.04 1.48-.69 2.77-.69 1.3 0 1.66.69 2.79.67 1.15-.02 1.88-1.05 2.59-2.08.82-1.19 1.15-2.35 1.17-2.41-.03-.01-2.24-.86-2.24-3.49zM14.24 6.35c.59-.71.99-1.71.88-2.7-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.64-.9 2.62.95.07 1.92-.48 2.51-1.2z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.4 10.4 4.4v7.1H3zM11.3 4.3 21 3v8.5h-9.7zM3 12.4h7.4v7.2L3 18.6zM11.3 12.4H21V21l-9.7-1.3z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.5 1.8-3.5 4.2 0 1.6-.6 2.6-1.6 4-1.2 1.6-2.2 3.7-1.7 5.6"/><path d="M12 3c2.2 0 3.5 1.8 3.5 4.2 0 1.6.6 2.6 1.6 4 1.2 1.6 2.2 3.7 1.7 5.6"/><path d="M4.5 18c1 .2 2.3-.3 3 .6.8 1 1.2 2.4 2.3 2.4h4.4c1.1 0 1.5-1.4 2.3-2.4.7-.9 2-.4 3-.6"/><path d="M10.3 8.2h.01M13.7 8.2h.01M10.8 10.6c.7.5 1.7.5 2.4 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ═══════════ Módulo: nav ═══════════ -->
+  <header class="nav" data-module="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="#inicio" aria-label="Arka, inicio">
+        <img src="/assets/brand/arka-icon-256.webp" width="28" height="28" alt="">
+        <span>Arka</span>
+      </a>
+      <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#descargar">Descargar</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba/Arka" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+        </a>
+        <a class="btn btn--primary btn--sm" href="#descargar">
+          Descargar <span class="btn__meta" data-version>v0.2.0</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ═══════════ Módulo: hero ═══════════ -->
+    <section class="hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <a class="hero__badge" href="https://github.com/josAlba/Arka/releases/latest" rel="noopener" data-release-link>
+          <span class="chip chip--ok"><span class="dot"></span>Nuevo</span>
+          <span><span data-version>v0.2.0</span> · destinos en la nube, MongoDB, Redis y pruebas de restauración</span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <h1 class="hero__title" id="hero-title">
+          Las copias de tus servidores,<br>
+          <span class="hero__accent">guardadas en tu equipo.</span>
+        </h1>
+        <p class="hero__lead">
+          Arka copia las <strong>bases de datos</strong> y los <strong>ficheros</strong> de tus servidores, los comprime, los verifica y los guarda como versiones en <strong>tus destinos</strong>: este equipo, un disco, un NAS o la nube, cifradas si quieres. Y todo se ve en un esquema vivo.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_universal.dmg" data-hero-download>
+            <svg aria-hidden="true"><use href="#i-download"/></svg>
+            <span data-hero-label>Descargar Arka</span>
+            <span class="btn__meta" data-version>v0.2.0</span>
+          </a>
+          <a class="btn" href="https://github.com/josAlba/Arka" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-github"/></svg> Ver el código
+          </a>
+        </div>
+        <p class="hero__meta" data-hero-meta>
+          Gratis y de código abierto (GPL-3.0) · macOS 13+, Windows 10/11 y Linux · <a class="link" href="#descargar">Todas las descargas</a>
+        </p>
+      </div>
+
+      <!-- ═══════════ Módulo: schematic ═══════════ -->
+      <div class="container" data-module="schematic">
+        <figure class="sch window" aria-labelledby="sch-caption">
+          <div class="window__bar" aria-hidden="true">
+            <div class="window__lights"><span></span><span></span><span></span></div>
+            <div class="window__tabs">
+              <span aria-current="page">Esquema</span><span>Contenedores</span><span>Tareas</span><span>Registro</span><span>Servidores</span><span>Destinos</span><span>Restaurar</span>
+            </div>
+          </div>
+
+          <ul class="sch__stats" aria-label="Resumen del estado">
+            <li><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><b>3</b> de 5 tareas al día</li>
+            <li><svg class="copy spin" aria-hidden="true"><use href="#i-sync"/></svg><b>1</b> copiando</li>
+            <li><svg class="err" aria-hidden="true"><use href="#i-x"/></svg><b>1</b> con error</li>
+            <li><svg class="warn" aria-hidden="true"><use href="#i-warn"/></svg><b>1</b> con aviso</li>
+            <li class="sch__stats-wide"><svg aria-hidden="true"><use href="#i-lock"/></svg><b>2</b> de 3 destinos cifrados</li>
+          </ul>
+
+          <div class="sch__canvas" data-sch-canvas>
+            <svg class="sch__wires" data-sch-wires aria-hidden="true"></svg>
+            <div class="sch__label" data-sch-label aria-hidden="true">39 % · 56 MB/s</div>
+
+            <!-- Orígenes -->
+            <div class="sch__col sch__col--src" data-anchor="src">
+              <div class="sch-group sch-group--prod">
+                <div class="sch-group__head"><span class="sch-group__dot"></span>Producción <span class="mono">web-01 · api-02</span></div>
+                <article class="sch-node is-copying" data-node="shop">
+                  <div class="sch-node__top">
+                    <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-db"/></svg></span>
+                    <div><h3>shop</h3><p class="mono">1,38 GB · 42 tablas</p></div>
+                    <span class="sch-node__kind mono">MySQL 8.4</span>
+                  </div>
+                  <div class="sch-node__status">
+                    <span class="copy"><svg class="spin" aria-hidden="true"><use href="#i-sync"/></svg> <span data-sch-phase>Extrayendo</span> <span data-sch-pct>39 %</span></span>
+                    <span class="mono" data-sch-speed>56 MB/s</span>
+                  </div>
+                  <div class="sch-node__bar"><span data-sch-bar></span></div>
+                </article>
+                <article class="sch-node" data-node="www">
+                  <div class="sch-node__top">
+                    <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+                    <div><h3 class="mono">/var/www</h3><p class="mono">3,2 GB · 18.240 ficheros</p></div>
+                    <span class="sch-node__kind mono">SFTP</span>
+                  </div>
+                  <div class="sch-node__status"><span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg> Copiada hace 4 h</span><span class="mono dim">Próxima 04:00</span></div>
+                </article>
+                <article class="sch-node" data-node="api">
+                  <div class="sch-node__top">
+                    <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-db"/></svg></span>
+                    <div><h3>api_prod</h3><p class="mono">640 MB · 28 tablas</p></div>
+                    <span class="sch-node__kind mono">MariaDB 11.4</span>
+                  </div>
+                  <div class="sch-node__status"><span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg> Copiada hace 6 h</span><span class="mono dim">en 4 min</span></div>
+                </article>
+              </div>
+
+              <div class="sch-group sch-group--clients">
+                <div class="sch-group__head"><span class="sch-group__dot"></span>Clientes <span class="mono">crm-db · nas-media</span></div>
+                <article class="sch-node is-err" data-node="crm">
+                  <div class="sch-node__top">
+                    <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-db"/></svg></span>
+                    <div><h3>crm</h3><p class="mono">2,1 GB · 64 tablas</p></div>
+                    <span class="sch-node__kind mono">PostgreSQL 16</span>
+                  </div>
+                  <div class="sch-node__status"><span class="err"><svg aria-hidden="true"><use href="#i-x"/></svg> Falló hace 23 min</span><span class="mono dim">reintento en 37 min</span></div>
+                </article>
+                <article class="sch-node is-warn" data-node="media">
+                  <div class="sch-node__top">
+                    <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+                    <div><h3 class="mono">/volume1/media</h3><p class="mono">48,6 GB · 9412 ficheros</p></div>
+                    <span class="sch-node__kind mono">SFTP</span>
+                  </div>
+                  <div class="sch-node__status"><span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg> Copiada ayer</span><span class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg> 1 versión dañada</span></div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Este equipo -->
+            <div class="sch__col sch__col--mac">
+              <article class="sch-mac" data-node="mac">
+                <div class="sch-mac__head">
+                  <span class="sch-mac__device" aria-hidden="true"></span>
+                  <div><p class="dim">Este equipo</p><h3>Mac mini del estudio</h3><p class="mono dim">~/ArkaBackups</p></div>
+                </div>
+                <div class="sch-mac__ring">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="track" cx="60" cy="60" r="50"/>
+                    <circle class="other" cx="60" cy="60" r="50" pathLength="100"/>
+                    <circle class="arka" cx="60" cy="60" r="50" pathLength="100"/>
+                  </svg>
+                  <div class="sch-mac__free"><p><b>1,3</b><span>TB</span></p><small>libres</small></div>
+                </div>
+                <div class="sch-mac__foot">
+                  <div><b class="mono" data-sch-versions>40</b><small>versiones</small></div>
+                  <div><b class="mono copy">1</b><small>copia activa</small></div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Destinos -->
+            <div class="sch__col sch__col--dst" data-anchor="dst">
+              <article class="sch-node sch-node--dst" data-node="usb">
+                <div class="sch-node__top">
+                  <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-usb"/></svg></span>
+                  <div><h3>Pendrive azul <svg class="lock" aria-label="cifrado"><use href="#i-lock"/></svg></h3><p class="dim">Al conectarlo</p></div>
+                </div>
+                <div class="sch-node__status"><span class="mono dim">13 versiones</span><span class="chip chip--info">2 pendientes</span></div>
+              </article>
+              <article class="sch-node sch-node--dst is-off" data-node="nas">
+                <div class="sch-node__top">
+                  <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-server"/></svg></span>
+                  <div><h3>NAS oficina</h3><p class="dim">Servidor SFTP</p></div>
+                </div>
+                <div class="sch-node__status"><span class="dim">sin conexión desde hace 3 d</span></div>
+              </article>
+              <article class="sch-node sch-node--dst" data-node="r2">
+                <div class="sch-node__top">
+                  <span class="sch-node__icon"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span>
+                  <div><h3>Cloudflare R2 <svg class="lock" aria-label="cifrado"><use href="#i-lock"/></svg></h3><p class="dim">Compatible con S3</p></div>
+                </div>
+                <div class="sch-node__status"><span class="ok" data-sch-r2><svg aria-hidden="true"><use href="#i-check"/></svg> Al día</span><span class="mono dim">27 versiones</span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="sch__dock" aria-hidden="true">
+            <div class="sch__dock-run">
+              <svg class="copy spin" aria-hidden="true"><use href="#i-sync"/></svg>
+              <b>shop</b><span class="dim">web-01</span>
+              <span class="sch__dock-bar"><span data-sch-dockbar></span></span>
+              <span class="mono" data-sch-dockpct>39 %</span>
+              <span class="sch__dock-phase" data-sch-dockphase>Extrayendo</span>
+            </div>
+            <div class="sch__dock-next"><span class="dim">Próxima</span> <b>api_prod</b> <span class="dim">· dentro de 4 min</span></div>
+          </div>
+        </figure>
+        <p class="sch__caption" id="sch-caption">
+          Recreación del esquema de Arka. Cada línea dice algo:
+          <span class="legend legend--copy">copiando</span>
+          <span class="legend legend--ok">al día</span>
+          <span class="legend legend--warn">aviso</span>
+          <span class="legend legend--err">error</span>
+          <span class="legend legend--pending">pendiente</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: flow ═══════════ -->
+    <section class="section flow" id="como-funciona" data-module="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Cómo funciona</p>
+          <h2 class="section__title" id="flow-title">De tus servidores a tus destinos, sin instalar nada en ellos.</h2>
+          <p class="section__lead">Arka corre en tu propio equipo (por ejemplo, un Mac mini siempre encendido) y se conecta a los servidores por SSH, SFTP, FTP o directamente a la base de datos.</p>
+        </header>
+        <ol class="flow__steps">
+          <li class="flow__step" data-reveal>
+            <span class="flow__num mono">01</span>
+            <h3>Origen</h3>
+            <p>Vuelca la base de datos en una transacción consistente o empaqueta los ficheros en <em>streaming</em>, sin copia temporal del árbol.</p>
+            <ul class="flow__tags"><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li><li>MongoDB</li><li>Redis</li><li>SFTP</li><li>Docker</li></ul>
+          </li>
+          <li class="flow__step" data-reveal>
+            <span class="flow__num mono">02</span>
+            <h3>Este equipo</h3>
+            <p>Lo comprime en un <code>.zip</code>, lo verifica con CRC y SHA-256, lo indexa y lo cifra con <code>age</code> si el destino lo pide.</p>
+            <ul class="flow__tags"><li>.zip verificado</li><li>manifest.json</li><li>índice</li><li>age</li></ul>
+          </li>
+          <li class="flow__step" data-reveal>
+            <span class="flow__num mono">03</span>
+            <h3>Destinos</h3>
+            <p>Guarda la versión en uno o varios destinos con su propia retención. Si uno está desconectado, la copia queda pendiente y se entrega al volver.</p>
+            <ul class="flow__tags"><li>Disco</li><li>Pendrive</li><li>NAS</li><li>SFTP</li><li>S3 / R2</li><li>WebDAV</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: features ═══════════ -->
+    <section class="section features" id="funciones" data-module="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Funciones</p>
+          <h2 class="section__title" id="features-title">Un software de copias completo, y un banco de trabajo para tus servidores.</h2>
+        </header>
+
+        <div class="spot" data-reveal>
+          <div class="spot__text">
+            <h3>Restaura un servidor entero a un momento concreto</h3>
+            <p>Elige qué y cuándo: una base de datos (completa o solo unas tablas), unos ficheros o el servidor entero, con las versiones más cercanas a ese momento. Antes de reemplazar nada, Arka hace una <strong>copia previa</strong> del estado actual, con un botón para deshacer.</p>
+            <ul class="spot__list">
+              <li>En la base de datos original o en una nueva</li>
+              <li>Ficheros a este equipo o de vuelta al servidor, con política de conflictos</li>
+              <li><strong>Pruebas de restauración</strong> periódicas que comprueban que las copias se recuperan de verdad</li>
+            </ul>
+          </div>
+          <a class="spot__shot" href="/assets/screenshots/5x-restore-2-when.webp" data-lightbox="Asistente de restauración: elegir el momento">
+            <img src="/assets/screenshots/5x-restore-2-when.webp" width="1600" height="1000" loading="lazy" alt="Asistente de restauración de Arka eligiendo el momento al que volver">
+          </a>
+        </div>
+
+        <div class="spot spot--flip" data-reveal>
+          <div class="spot__text">
+            <h3>Varios destinos, cada uno con su retención y su cifrado</h3>
+            <p>Un destino principal y cero o más copias: este equipo, discos externos, pendrives, NAS, SFTP/FTP, Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, MinIO o WebDAV. Cifrado por destino con <code>age</code> y una clave de recuperación de 24 palabras.</p>
+            <ul class="spot__list">
+              <li>Retención: últimas N, últimos D días, GFS, espacio máximo y versiones protegidas</li>
+              <li><strong>Una copia fallida nunca borra versiones</strong></li>
+              <li>Transferencia entre destinos y velocidad medida de cada uno</li>
+            </ul>
+          </div>
+          <a class="spot__shot" href="/assets/screenshots/16x-schematic-delivering.webp" data-lightbox="Esquema entregando copias a varios destinos">
+            <img src="/assets/screenshots/16x-schematic-delivering.webp" width="1600" height="900" loading="lazy" alt="Esquema de Arka entregando una versión a varios destinos">
+          </a>
+        </div>
+
+        <div class="spot" data-reveal>
+          <div class="spot__text">
+            <h3>Explora los datos de un volcado sin tocar el servidor</h3>
+            <p>Cualquier volcado se convierte en una base SQLite temporal de solo lectura: hoja de datos, filtros y consultas SQL. Busca un fichero en todas las versiones o compara dos versiones entre sí.</p>
+            <ul class="spot__list">
+              <li>Informe de cada versión con sus tablas y ficheros</li>
+              <li>Comparación entre versiones</li>
+              <li>Versiones anteriores de un fichero desde el explorador</li>
+            </ul>
+          </div>
+          <a class="spot__shot" href="/assets/screenshots/10x-explorer-data.webp" data-lightbox="Explorador de datos de un volcado">
+            <img src="/assets/screenshots/10x-explorer-data.webp" width="1600" height="1000" loading="lazy" alt="Explorador de datos de Arka mostrando una tabla de un volcado">
+          </a>
+        </div>
+
+        <div class="spot spot--flip" data-reveal>
+          <div class="spot__text">
+            <h3>Git, terminal, ficheros y contenedores, en la misma app</h3>
+            <p>Sin instalar nada en los servidores: repositorios Git con su grafo y <code>fetch</code>/<code>pull</code>/<code>checkout</code> (con copia previa), terminal SSH en pestañas, explorador de ficheros con editor, y contenedores Docker con su consumo en vivo, logs y acciones confirmadas.</p>
+            <ul class="spot__list">
+              <li>Subida y descarga arrastrando, con detección de conflictos</li>
+              <li>Histórico de consumo de cada contenedor</li>
+              <li>Paleta de comandos <kbd>⌘K</kbd></li>
+            </ul>
+          </div>
+          <a class="spot__shot" href="/assets/screenshots/9x-containers-servers.webp" data-lightbox="Pestaña Contenedores">
+            <img src="/assets/screenshots/9x-containers-servers.webp" width="1600" height="1000" loading="lazy" alt="Pestaña Contenedores de Arka con el estado de los contenedores Docker de cada servidor">
+          </a>
+        </div>
+
+        <h3 class="features__subtitle" data-reveal>Todo lo que incluye</h3>
+        <div class="features__grid">
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-db"/></svg>Copias</h4>
+            <ul>
+              <li>MySQL/MariaDB con volcado nativo consistente (sin <code>mysqldump</code>)</li>
+              <li>PostgreSQL, SQLite, MongoDB y Redis</li>
+              <li>Túnel SSH a bases que solo escuchan en local</li>
+              <li>Ficheros por SFTP, FTP/FTPS o carpetas locales, con <code>.arkaignore</code></li>
+              <li>Bases y volúmenes dentro de Docker</li>
+              <li>Escritura atómica: nunca queda una versión a medias</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-cloud"/></svg>Destinos y retención</h4>
+            <ul>
+              <li>Disco, pendrive, NAS, SFTP, FTP/FTPS, S3, R2, B2, Wasabi, MinIO y WebDAV</li>
+              <li>Copias pendientes que se entregan al reconectar</li>
+              <li>Retención GFS, por días, por número o por espacio</li>
+              <li>Espacio máximo por destino</li>
+              <li>Recupera Arka entera desde cualquier destino</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-sync"/></svg>Restauración</h4>
+            <ul>
+              <li>Base de datos completa o por tablas</li>
+              <li>Ficheros a este equipo o al servidor</li>
+              <li>Un servidor entero a un momento</li>
+              <li>Copia previa automática y deshacer</li>
+              <li>Pruebas de restauración periódicas</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-check"/></svg>Programación y vigilancia</h4>
+            <ul>
+              <li>Cron, intervalo, selector visual o «Al conectarlo»</li>
+              <li>Tareas en paralelo y aisladas, con reintentos</li>
+              <li>Scripts antes y después, y condiciones de ejecución</li>
+              <li>Registro con mapa de calor y log por ejecución</li>
+              <li>Avisos por notificación, email o webhook</li>
+              <li>Vigilancia del espacio libre</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-server"/></svg>Herramientas</h4>
+            <ul>
+              <li>Contenedores Docker: estado, consumo, logs y acciones</li>
+              <li>Explorador de ficheros con editor</li>
+              <li>Terminal SSH en pestañas</li>
+              <li>Vista Git con grafo de commits</li>
+              <li>Explorador de datos con SQL de solo lectura</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-folder"/></svg>Interfaz</h4>
+            <ul>
+              <li>Esquema animado con grupos, colores e iconos</li>
+              <li>Icono en la barra de menús con panel rápido</li>
+              <li>Exportar/importar la configuración en XML</li>
+              <li>Importar servidores desde <code>~/.ssh/config</code></li>
+              <li>Tema claro y oscuro, movimiento reducido y teclado</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: sources ═══════════ -->
+    <section class="section sources" id="compatibilidad" data-module="sources" aria-labelledby="sources-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Compatibilidad</p>
+          <h2 class="section__title" id="sources-title">Qué copia y dónde lo guarda.</h2>
+        </header>
+        <div class="sources__grid">
+          <div class="sources__col" data-reveal>
+            <h3>Bases de datos</h3>
+            <ul class="sources__list">
+              <li>MySQL / MariaDB</li><li>PostgreSQL</li><li>SQLite</li><li>MongoDB</li><li>Redis</li><li>Dentro de Docker</li>
+            </ul>
+          </div>
+          <div class="sources__col" data-reveal>
+            <h3>Ficheros</h3>
+            <ul class="sources__list">
+              <li>SFTP</li><li>FTP / FTPS</li><li>Carpetas locales</li><li>Pendrives y discos externos</li><li>Volúmenes Docker</li>
+            </ul>
+          </div>
+          <div class="sources__col" data-reveal>
+            <h3>Destinos</h3>
+            <ul class="sources__list">
+              <li>Este equipo</li><li>Disco externo / pendrive</li><li>NAS (SMB/NFS)</li><li>SFTP · FTP/FTPS</li><li>Amazon S3</li><li>Cloudflare R2</li><li>Backblaze B2</li><li>Wasabi · MinIO</li><li>WebDAV (Nextcloud)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: gallery ═══════════ -->
+    <section class="section gallery" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Capturas</p>
+          <h2 class="section__title" id="gallery-title">Así se ve Arka.</h2>
+          <p class="section__lead">Capturas reales de la app. Pulsa para ampliar; hay muchas más en el <a class="link" href="https://github.com/josAlba/Arka/tree/main/docs/ui/screenshots" rel="noopener">repositorio</a>.</p>
+        </header>
+        <div class="gallery__grid" data-gallery>
+          <figure class="shot shot--wide" data-reveal>
+            <a href="/assets/screenshots/16x-schematic-destinations.webp" data-lightbox="Esquema principal: servidores, este equipo y los destinos">
+              <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Esquema principal de Arka con servidores, este equipo y los destinos">
+            </a>
+            <figcaption>Esquema principal</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/02-schematic-light-copying.webp" data-lightbox="Esquema en tema claro con una copia en curso">
+              <img src="/assets/screenshots/02-schematic-light-copying.webp" width="1600" height="1000" loading="lazy" alt="Esquema de Arka en tema claro con una copia en curso">
+            </a>
+            <figcaption>Tema claro</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/23x-schematic-cloud.webp" data-lightbox="Destinos en la nube en el esquema">
+              <img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Esquema de Arka con un destino en la nube">
+            </a>
+            <figcaption>Destinos en la nube</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/21x-encryption-step.webp" data-lightbox="Cifrado con contraseña por destino">
+              <img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Paso de cifrado del asistente de destinos de Arka">
+            </a>
+            <figcaption>Cifrado por destino</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/25x-drill-passed.webp" data-lightbox="Prueba de restauración superada">
+              <img src="/assets/screenshots/25x-drill-passed.webp" width="1600" height="900" loading="lazy" alt="Resultado de una prueba de restauración superada">
+            </a>
+            <figcaption>Pruebas de restauración</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/18x-calendar.webp" data-lightbox="Calendario semanal de las tareas">
+              <img src="/assets/screenshots/18x-calendar.webp" width="1600" height="1000" loading="lazy" alt="Calendario semanal de tareas programadas">
+            </a>
+            <figcaption>Calendario de tareas</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/11x-git-graph.webp" data-lightbox="Vista Git con el grafo de commits">
+              <img src="/assets/screenshots/11x-git-graph.webp" width="1600" height="1000" loading="lazy" alt="Vista Git de Arka con el grafo de commits de un servidor">
+            </a>
+            <figcaption>Vista Git</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/13x-terminal-panel.webp" data-lightbox="Terminal SSH en pestañas">
+              <img src="/assets/screenshots/13x-terminal-panel.webp" width="1600" height="1000" loading="lazy" alt="Terminal SSH integrada en Arka">
+            </a>
+            <figcaption>Terminal SSH</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/12x-files-explorer.webp" data-lightbox="Explorador de ficheros">
+              <img src="/assets/screenshots/12x-files-explorer.webp" width="1600" height="1000" loading="lazy" alt="Explorador de ficheros remoto de Arka">
+            </a>
+            <figcaption>Explorador de ficheros</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/14x-alerts-view.webp" data-lightbox="Centro de avisos">
+              <img src="/assets/screenshots/14x-alerts-view.webp" width="1600" height="1000" loading="lazy" alt="Centro de avisos de Arka">
+            </a>
+            <figcaption>Avisos</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/09-command-palette.webp" data-lightbox="Paleta de comandos">
+              <img src="/assets/screenshots/09-command-palette.webp" width="1600" height="1000" loading="lazy" alt="Paleta de comandos de Arka">
+            </a>
+            <figcaption>Paleta de comandos</figcaption>
+          </figure>
+          <figure class="shot shot--tall" data-reveal>
+            <a href="/assets/screenshots/15x-tray-panel-dark.webp" data-lightbox="Panel rápido de la barra de menús">
+              <img src="/assets/screenshots/15x-tray-panel-dark.webp" width="480" height="715" loading="lazy" alt="Panel rápido de Arka en la barra de menús">
+            </a>
+            <figcaption>Panel rápido</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <dialog class="lightbox" data-lightbox-dialog aria-label="Captura ampliada">
+        <form method="dialog" class="lightbox__bar">
+          <p class="lightbox__title" data-lightbox-title></p>
+          <span class="lightbox__count mono" data-lightbox-count></span>
+          <button class="btn btn--sm btn--ghost" type="button" data-lightbox-prev aria-label="Anterior">←</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-lightbox-next aria-label="Siguiente">→</button>
+          <button class="btn btn--sm" value="close" aria-label="Cerrar">Cerrar</button>
+        </form>
+        <img data-lightbox-img alt="">
+      </dialog>
+    </section>
+
+    <!-- ═══════════ Módulo: security ═══════════ -->
+    <section class="section security" id="seguridad" data-module="security" aria-labelledby="security-title">
+      <div class="container security__inner">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Seguridad</p>
+          <h2 class="section__title" id="security-title">Tus datos no salen de tus máquinas.</h2>
+          <p class="section__lead">Sin cuentas, sin servicios de terceros y sin agentes en los servidores. Las copias viven donde tú decides.</p>
+        </header>
+        <ul class="security__list">
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-lock"/></svg>
+            <h3>Contraseñas en el llavero del sistema</h3>
+            <p>Llavero de macOS, Administrador de credenciales de Windows o Secret Service en Linux. En la base de datos de Arka solo hay referencias.</p>
+          </li>
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-lock"/></svg>
+            <h3>Cifrado por destino con <code>age</code></h3>
+            <p>Clave de recuperación de 24 palabras. Las copias se descifran sin Arka con la CLI <code>age</code>.</p>
+          </li>
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-check"/></svg>
+            <h3>Huellas SSH y certificados confirmados</h3>
+            <p>TOFU: se confirman la primera vez; si cambian, las copias de ese servidor se bloquean y se avisa.</p>
+          </li>
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-check"/></svg>
+            <h3>Versiones verificadas</h3>
+            <p>CRC y SHA-256 en cada versión, verificación periódica y logs sin credenciales.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: download ═══════════ -->
+    <section class="section download" id="descargar" data-module="download" aria-labelledby="download-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Descargar</p>
+          <h2 class="section__title" id="download-title">Arka <span data-version>v0.2.0</span> para tu sistema.</h2>
+          <p class="section__lead">Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka/releases" rel="noopener">GitHub Releases</a>, cada uno con su suma SHA-256. <span class="download__live" data-release-status aria-live="polite"></span></p>
+        </header>
+
+        <div class="download__grid">
+          <article class="dl-card card" data-platform="mac" data-reveal>
+            <div class="dl-card__head">
+              <svg aria-hidden="true"><use href="#i-apple"/></svg>
+              <div><h3>macOS</h3><p class="dim">13+ · Apple Silicon e Intel</p></div>
+              <span class="chip chip--ok dl-card__you">Tu sistema</span>
+            </div>
+            <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_universal.dmg">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_universal.dmg</span>
+            </a>
+            <p class="dl-card__meta mono"><span data-asset-size>.dmg universal</span> · <a class="link" data-asset-sha="mac" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_universal.dmg.sha256">sha256</a></p>
+            <details class="dl-card__help">
+              <summary>Primera vez que lo abres</summary>
+              <p>Arrastra Arka a <em>Aplicaciones</em>. La primera vez: clic derecho → <strong>Abrir</strong> → <strong>Abrir</strong>. Si dice que «está dañada»:</p>
+              <pre><code>xattr -cr /Applications/Arka.app</code></pre>
+              <p>Cuando pida acceso al llavero, pulsa <strong>Permitir siempre</strong>. Para PostgreSQL: <code>brew install libpq</code>.</p>
+            </details>
+          </article>
+
+          <article class="dl-card card" data-platform="win" data-reveal>
+            <div class="dl-card__head">
+              <svg aria-hidden="true"><use href="#i-windows"/></svg>
+              <div><h3>Windows</h3><p class="dim">10/11 · x64</p></div>
+              <span class="chip chip--ok dl-card__you">Tu sistema</span>
+            </div>
+            <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_x64-setup.exe">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_x64-setup.exe</span>
+            </a>
+            <p class="dl-card__meta mono"><span data-asset-size>instalador por usuario</span> · <a class="link" data-asset-sha="win" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_x64-setup.exe.sha256">sha256</a></p>
+            <details class="dl-card__help">
+              <summary>Primera vez que lo abres</summary>
+              <p>Si aparece SmartScreen, pulsa <strong>Más información</strong> → <strong>Ejecutar de todas formas</strong>. No pide permisos de administrador.</p>
+            </details>
+          </article>
+
+          <article class="dl-card card" data-platform="linux" data-reveal>
+            <div class="dl-card__head">
+              <svg aria-hidden="true"><use href="#i-linux"/></svg>
+              <div><h3>Linux · AppImage</h3><p class="dim">x64 · cualquier distribución</p></div>
+              <span class="chip chip--ok dl-card__you">Tu sistema</span>
+            </div>
+            <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.AppImage">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_amd64.AppImage</span>
+            </a>
+            <p class="dl-card__meta mono"><span data-asset-size>AppImage</span> · <a class="link" data-asset-sha="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.AppImage.sha256">sha256</a></p>
+            <details class="dl-card__help">
+              <summary>Cómo ejecutarlo</summary>
+              <pre><code>chmod +x Arka_*_amd64.AppImage
+./Arka_*_amd64.AppImage</code></pre>
+              <p>Necesita un llavero (GNOME Keyring o KWallet) desbloqueado y, para el icono de bandeja, AppIndicator.</p>
+            </details>
+          </article>
+
+          <article class="dl-card card" data-platform="linux" data-reveal>
+            <div class="dl-card__head">
+              <svg aria-hidden="true"><use href="#i-linux"/></svg>
+              <div><h3>Linux · .deb</h3><p class="dim">x64 · Debian, Ubuntu y derivadas</p></div>
+              <span class="chip chip--ok dl-card__you">Tu sistema</span>
+            </div>
+            <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.deb">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_amd64.deb</span>
+            </a>
+            <p class="dl-card__meta mono"><span data-asset-size>paquete .deb</span> · <a class="link" data-asset-sha="deb" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.deb.sha256">sha256</a></p>
+            <details class="dl-card__help">
+              <summary>Cómo instalarlo</summary>
+              <pre><code>sudo apt install ./Arka_*_amd64.deb</code></pre>
+              <p>Para PostgreSQL: <code>sudo apt install postgresql-client</code>.</p>
+            </details>
+          </article>
+        </div>
+
+        <p class="download__note">
+          Los instaladores de Windows y Linux no están firmados; el de macOS lleva el certificado propio de Arka (no uno de Apple), así que el sistema avisará la primera vez.
+          Comprueba la descarga con <code>shasum -a 256 -c Arka_*.dmg.sha256</code> o <code>sha256sum -c Arka_*.AppImage.sha256</code>.
+        </p>
+
+        <div class="releases" data-reveal>
+          <div class="releases__head">
+            <h3>Versiones publicadas</h3>
+            <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/releases" rel="noopener">Todas las releases <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+          <ol class="releases__list" data-releases-list>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.2.0" rel="noopener"><b class="mono">v0.2.0</b><span>Destinos en la nube, pruebas de restauración, SQLite, MongoDB, Redis y volúmenes Docker</span><time datetime="2026-11-29">29 nov 2026</time><span class="chip chip--ok">Última</span></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.1.4" rel="noopener"><b class="mono">v0.1.4</b><span>Vistas de detalle, pestañas Git y Bases de datos, túnel SSH más fácil</span><time datetime="2026-11-29">29 nov 2026</time></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.1.1" rel="noopener"><b class="mono">v0.1.1</b><span>Panel rápido en pantallas de alta densidad e icono sin parpadeo</span><time datetime="2026-11-28">28 nov 2026</time></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.1.0" rel="noopener"><b class="mono">v0.1.0</b><span>Primera versión pública</span><time datetime="2026-11-28">28 nov 2026</time></a></li>
+          </ol>
+          <p class="releases__foot"><a class="link" href="https://github.com/josAlba/Arka/blob/main/CHANGELOG.md" rel="noopener">Leer el CHANGELOG completo</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ Módulo: footer ═══════════ -->
+  <footer class="footer" data-module="footer">
+    <div class="container footer__inner">
+      <div class="footer__oss">
+        <h2>Código abierto, hecho en Rust.</h2>
+        <p>Backend 100 % Rust (DDD + CQRS + arquitectura hexagonal) con Tauri 2, e interfaz en React 19. Licencia GPL-3.0.</p>
+        <pre class="footer__code"><code><span class="dim"># compilar desde el código</span>
+git clone https://github.com/josAlba/Arka
+cd Arka/ui &amp;&amp; pnpm install &amp;&amp; pnpm tauri build</code></pre>
+        <div class="footer__links">
+          <a class="btn btn--sm" href="https://github.com/josAlba/Arka" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Repositorio</a>
+          <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/blob/main/CONTRIBUTING.md" rel="noopener">Contribuir</a>
+          <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/issues" rel="noopener">Reportar un problema</a>
+          <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/blob/main/SECURITY.md" rel="noopener">Seguridad</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <a class="nav__brand" href="#inicio"><img src="/assets/brand/arka-icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>Arka</span></a>
+        <p class="dim">GPL-3.0 · <a class="link" href="https://github.com/josAlba/arka-landing" rel="noopener">Código de esta web</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
