@@ -4,7 +4,7 @@
 export const REPO = 'josAlba/Arka';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=8`;
-export const FALLBACK_VERSION = 'v0.2.0';
+export const FALLBACK_VERSION = 'v0.3.1';
 
 // Instalador de cada tarjeta de descarga (data-asset) → patrón del fichero en la release.
 export const ASSETS = {
@@ -16,6 +16,8 @@ export const ASSETS = {
 
 // Resumen de cada versión (el cuerpo de las releases solo trae instrucciones de instalación).
 export const RELEASE_SUMMARIES = {
+  'v0.3.1': 'Copias incrementales deduplicadas, arka-restore y límite de ancho de banda',
+  'v0.2.1': 'La configuración exportada lleva los destinos, esquema en modo Radial y menú Servidores',
   'v0.2.0': 'Destinos en la nube, pruebas de restauración, SQLite, MongoDB, Redis y volúmenes Docker',
   'v0.1.4': 'Vistas de detalle, pestañas Git y Bases de datos, túnel SSH más fácil',
   'v0.1.1': 'Panel rápido en pantallas de alta densidad e icono sin parpadeo',

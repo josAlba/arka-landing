@@ -6,6 +6,8 @@
 
 **Web oficial de [Arka](https://github.com/josAlba/Arka): copias de seguridad de las bases de datos y los ficheros de tus servidores, guardadas en tu equipo.**
 
+**[arka-dev.com](https://arka-dev.com)**
+
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20static%20assets-f38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/static-assets/)
 [![Estático](https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-sin%20build-34d399)](#)
 [![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-blue)](LICENSE)
@@ -66,7 +68,7 @@ O desde la terminal:
 npx wrangler deploy
 ```
 
-> Si usas un dominio propio, actualiza las URL absolutas de `index.html` (`canonical`, `og:image`), `robots.txt` y `sitemap.xml`.
+> El dominio de producción es **https://arka-dev.com**. Si cambia, actualiza las URL absolutas de `index.html` (`canonical`, `og:image`), `robots.txt` y `sitemap.xml`.
 
 ## Nueva versión de Arka
 

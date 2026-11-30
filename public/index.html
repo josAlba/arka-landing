@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arka — Copias de seguridad de tus servidores</title>
   <meta name="description" content="Arka copia las bases de datos y los ficheros de tus servidores a tu equipo, los verifica, los cifra y los guarda en tus destinos, con un esquema animado en vivo. Gratis y de código abierto para macOS, Windows y Linux.">
-  <link rel="canonical" href="https://arka-landing.pages.dev/">
+  <link rel="canonical" href="https://arka-dev.com/">
   <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Arka — Copias de seguridad de tus servidores">
   <meta property="og:description" content="Bases de datos y ficheros de tus servidores, copiados a tu equipo y a tus destinos, con un esquema animado en vivo. macOS, Windows y Linux.">
-  <meta property="og:image" content="https://arka-landing.pages.dev/assets/brand/og.jpg">
+  <meta property="og:image" content="https://arka-dev.com/assets/brand/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
@@ -89,7 +89,7 @@
           <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
         </a>
         <a class="btn btn--primary btn--sm" href="#descargar">
-          Descargar <span class="btn__meta" data-version>v0.2.0</span>
+          Descargar <span class="btn__meta" data-version>v0.3.1</span>
         </a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
           <span></span><span></span>
@@ -104,7 +104,7 @@
       <div class="container hero__inner">
         <a class="hero__badge" href="https://github.com/josAlba/Arka/releases/latest" rel="noopener" data-release-link>
           <span class="chip chip--ok"><span class="dot"></span>Nuevo</span>
-          <span><span data-version>v0.2.0</span> · destinos en la nube, MongoDB, Redis y pruebas de restauración</span>
+          <span><span data-version>v0.3.1</span> · copias incrementales deduplicadas y arka-restore</span>
           <svg aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <h1 class="hero__title" id="hero-title">
@@ -115,10 +115,10 @@
           Arka copia las <strong>bases de datos</strong> y los <strong>ficheros</strong> de tus servidores, los comprime, los verifica y los guarda como versiones en <strong>tus destinos</strong>: este equipo, un disco, un NAS o la nube, cifradas si quieres. Y todo se ve en un esquema vivo.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_universal.dmg" data-hero-download>
+          <a class="btn btn--primary" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_universal.dmg" data-hero-download>
             <svg aria-hidden="true"><use href="#i-download"/></svg>
             <span data-hero-label>Descargar Arka</span>
-            <span class="btn__meta" data-version>v0.2.0</span>
+            <span class="btn__meta" data-version>v0.3.1</span>
           </a>
           <a class="btn" href="https://github.com/josAlba/Arka" rel="noopener">
             <svg aria-hidden="true"><use href="#i-github"/></svg> Ver el código
@@ -323,6 +323,7 @@
               <li>En la base de datos original o en una nueva</li>
               <li>Ficheros a este equipo o de vuelta al servidor, con política de conflictos</li>
               <li><strong>Pruebas de restauración</strong> periódicas que comprueban que las copias se recuperan de verdad</li>
+              <li>Sin Arka: <code>arka-restore</code> recupera las copias desde la línea de órdenes</li>
             </ul>
           </div>
           <a class="spot__shot" href="/assets/screenshots/5x-restore-2-when.webp" data-lightbox="Asistente de restauración: elegir el momento">
@@ -337,7 +338,8 @@
             <ul class="spot__list">
               <li>Retención: últimas N, últimos D días, GFS, espacio máximo y versiones protegidas</li>
               <li><strong>Una copia fallida nunca borra versiones</strong></li>
-              <li>Transferencia entre destinos y velocidad medida de cada uno</li>
+              <li><strong>Copias incrementales deduplicadas</strong>: solo se guarda lo que ha cambiado, también en destinos cifrados</li>
+              <li>Límite de ancho de banda con franjas horarias</li>
             </ul>
           </div>
           <a class="spot__shot" href="/assets/screenshots/16x-schematic-delivering.webp" data-lightbox="Esquema entregando copias a varios destinos">
@@ -384,6 +386,7 @@
               <li>PostgreSQL, SQLite, MongoDB y Redis</li>
               <li>Túnel SSH a bases que solo escuchan en local</li>
               <li>Ficheros por SFTP, FTP/FTPS o carpetas locales, con <code>.arkaignore</code></li>
+              <li>Ficheros en zip completo o incremental deduplicado</li>
               <li>Bases y volúmenes dentro de Docker</li>
               <li>Escritura atómica: nunca queda una versión a medias</li>
             </ul>
@@ -394,7 +397,8 @@
               <li>Disco, pendrive, NAS, SFTP, FTP/FTPS, S3, R2, B2, Wasabi, MinIO y WebDAV</li>
               <li>Copias pendientes que se entregan al reconectar</li>
               <li>Retención GFS, por días, por número o por espacio</li>
-              <li>Espacio máximo por destino</li>
+              <li>Espacio máximo por destino y compactación del espacio sin usar</li>
+              <li>Límite de ancho de banda por franjas horarias</li>
               <li>Recupera Arka entera desde cualquier destino</li>
             </ul>
           </article>
@@ -406,6 +410,7 @@
               <li>Un servidor entero a un momento</li>
               <li>Copia previa automática y deshacer</li>
               <li>Pruebas de restauración periódicas</li>
+              <li><code>arka-restore</code> para macOS, Windows y Linux, sin instalar Arka</li>
             </ul>
           </article>
           <article class="feat card" data-reveal>
@@ -432,9 +437,9 @@
           <article class="feat card" data-reveal>
             <h4><svg aria-hidden="true"><use href="#i-folder"/></svg>Interfaz</h4>
             <ul>
-              <li>Esquema animado con grupos, colores e iconos</li>
+              <li>Esquema animado convergente o radial, con grupos, colores e iconos</li>
               <li>Icono en la barra de menús con panel rápido</li>
-              <li>Exportar/importar la configuración en XML</li>
+              <li>Exportar/importar la configuración en XML, con sus destinos</li>
               <li>Importar servidores desde <code>~/.ssh/config</code></li>
               <li>Tema claro y oscuro, movimiento reducido y teclado</li>
             </ul>
@@ -586,7 +591,7 @@
           <li data-reveal>
             <svg aria-hidden="true"><use href="#i-lock"/></svg>
             <h3>Cifrado por destino con <code>age</code></h3>
-            <p>Clave de recuperación de 24 palabras. Las copias se descifran sin Arka con la CLI <code>age</code>.</p>
+            <p>Clave de recuperación de 24 palabras. Las copias zip se descifran sin Arka con la CLI <code>age</code>, y todas (también las incrementales) con <code>arka-restore</code>.</p>
           </li>
           <li data-reveal>
             <svg aria-hidden="true"><use href="#i-check"/></svg>
@@ -607,7 +612,7 @@
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Descargar</p>
-          <h2 class="section__title" id="download-title">Arka <span data-version>v0.2.0</span> para tu sistema.</h2>
+          <h2 class="section__title" id="download-title">Arka <span data-version>v0.3.1</span> para tu sistema.</h2>
           <p class="section__lead">Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka/releases" rel="noopener">GitHub Releases</a>, cada uno con su suma SHA-256. <span class="download__live" data-release-status aria-live="polite"></span></p>
         </header>
 
@@ -618,10 +623,10 @@
               <div><h3>macOS</h3><p class="dim">13+ · Apple Silicon e Intel</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_universal.dmg">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_universal.dmg</span>
+            <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_universal.dmg">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.3.1_universal.dmg</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>.dmg universal</span> · <a class="link" data-asset-sha="mac" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_universal.dmg.sha256">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>.dmg universal</span> · <a class="link" data-asset-sha="mac" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_universal.dmg.sha256">sha256</a></p>
             <details class="dl-card__help">
               <summary>Primera vez que lo abres</summary>
               <p>Arrastra Arka a <em>Aplicaciones</em>. La primera vez: clic derecho → <strong>Abrir</strong> → <strong>Abrir</strong>. Si dice que «está dañada»:</p>
@@ -636,10 +641,10 @@
               <div><h3>Windows</h3><p class="dim">10/11 · x64</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_x64-setup.exe">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_x64-setup.exe</span>
+            <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_x64-setup.exe">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.3.1_x64-setup.exe</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>instalador por usuario</span> · <a class="link" data-asset-sha="win" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_x64-setup.exe.sha256">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>instalador por usuario</span> · <a class="link" data-asset-sha="win" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_x64-setup.exe.sha256">sha256</a></p>
             <details class="dl-card__help">
               <summary>Primera vez que lo abres</summary>
               <p>Si aparece SmartScreen, pulsa <strong>Más información</strong> → <strong>Ejecutar de todas formas</strong>. No pide permisos de administrador.</p>
@@ -652,10 +657,10 @@
               <div><h3>Linux · AppImage</h3><p class="dim">x64 · cualquier distribución</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.AppImage">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_amd64.AppImage</span>
+            <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_amd64.AppImage">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.3.1_amd64.AppImage</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>AppImage</span> · <a class="link" data-asset-sha="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.AppImage.sha256">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>AppImage</span> · <a class="link" data-asset-sha="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_amd64.AppImage.sha256">sha256</a></p>
             <details class="dl-card__help">
               <summary>Cómo ejecutarlo</summary>
               <pre><code>chmod +x Arka_*_amd64.AppImage
@@ -670,10 +675,10 @@
               <div><h3>Linux · .deb</h3><p class="dim">x64 · Debian, Ubuntu y derivadas</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.deb">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.2.0_amd64.deb</span>
+            <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_amd64.deb">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.3.1_amd64.deb</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>paquete .deb</span> · <a class="link" data-asset-sha="deb" href="https://github.com/josAlba/Arka/releases/download/v0.2.0/Arka_0.2.0_amd64.deb.sha256">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>paquete .deb</span> · <a class="link" data-asset-sha="deb" href="https://github.com/josAlba/Arka/releases/download/v0.3.1/Arka_0.3.1_amd64.deb.sha256">sha256</a></p>
             <details class="dl-card__help">
               <summary>Cómo instalarlo</summary>
               <pre><code>sudo apt install ./Arka_*_amd64.deb</code></pre>
@@ -686,6 +691,9 @@
           Los instaladores de Windows y Linux no están firmados; el de macOS lleva el certificado propio de Arka (no uno de Apple), así que el sistema avisará la primera vez.
           Comprueba la descarga con <code>shasum -a 256 -c Arka_*.dmg.sha256</code> o <code>sha256sum -c Arka_*.AppImage.sha256</code>.
         </p>
+        <p class="download__note">
+          Cada release trae también <code>arka-restore</code> para macOS, Windows y Linux: recupera tus copias (incrementales y cifradas incluidas) sin instalar Arka. <a class="link" href="https://github.com/josAlba/Arka/releases/latest" rel="noopener" data-release-link>Descárgalo en la release</a>.
+        </p>
 
         <div class="releases" data-reveal>
           <div class="releases__head">
@@ -693,10 +701,11 @@
             <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/releases" rel="noopener">Todas las releases <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
           <ol class="releases__list" data-releases-list>
-            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.2.0" rel="noopener"><b class="mono">v0.2.0</b><span>Destinos en la nube, pruebas de restauración, SQLite, MongoDB, Redis y volúmenes Docker</span><time datetime="2026-11-29">29 nov 2026</time><span class="chip chip--ok">Última</span></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.3.1" rel="noopener"><b class="mono">v0.3.1</b><span>Copias incrementales deduplicadas, arka-restore y límite de ancho de banda</span><time datetime="2026-11-30">30 nov 2026</time><span class="chip chip--ok">Última</span></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.2.1" rel="noopener"><b class="mono">v0.2.1</b><span>La configuración exportada lleva los destinos, esquema en modo Radial y menú Servidores</span><time datetime="2026-11-29">29 nov 2026</time></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.2.0" rel="noopener"><b class="mono">v0.2.0</b><span>Destinos en la nube, pruebas de restauración, SQLite, MongoDB, Redis y volúmenes Docker</span><time datetime="2026-11-29">29 nov 2026</time></a></li>
             <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.1.4" rel="noopener"><b class="mono">v0.1.4</b><span>Vistas de detalle, pestañas Git y Bases de datos, túnel SSH más fácil</span><time datetime="2026-11-29">29 nov 2026</time></a></li>
             <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.1.1" rel="noopener"><b class="mono">v0.1.1</b><span>Panel rápido en pantallas de alta densidad e icono sin parpadeo</span><time datetime="2026-11-28">28 nov 2026</time></a></li>
-            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.1.0" rel="noopener"><b class="mono">v0.1.0</b><span>Primera versión pública</span><time datetime="2026-11-28">28 nov 2026</time></a></li>
           </ol>
           <p class="releases__foot"><a class="link" href="https://github.com/josAlba/Arka/blob/main/CHANGELOG.md" rel="noopener">Leer el CHANGELOG completo</a></p>
         </div>

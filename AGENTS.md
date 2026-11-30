@@ -2,6 +2,7 @@
 
 Guía operativa para **agentes de IA y personas** que trabajen en este repositorio. Léela entera antes de cambiar nada.
 
+> **Dominio:** https://arka-dev.com (URL absolutas en `canonical`, `og:image`, `robots.txt` y `sitemap.xml`).
 > **Producto:** [Arka](https://github.com/josAlba/Arka) — copias de seguridad de bases de datos y ficheros de tus servidores, con un esquema animado en vivo (Rust + Tauri 2).
 > **Fuente de verdad del contenido:** el [README](https://github.com/josAlba/Arka/blob/main/README.md) y el [CHANGELOG](https://github.com/josAlba/Arka/blob/main/CHANGELOG.md) de Arka. La landing **nunca** promete una función que no esté ahí.
 > **Fuente de verdad visual:** [`ui/src/design-system/tokens.css`](https://github.com/josAlba/Arka/blob/main/ui/src/design-system/tokens.css) y las capturas de [`docs/ui/screenshots/`](https://github.com/josAlba/Arka/tree/main/docs/ui/screenshots).
