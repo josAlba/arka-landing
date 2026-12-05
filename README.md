@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/assets/brand/icon-512.png" width="96" alt="Arka" />
+<img src="public/assets/brand/icon-512.png?v=2" width="96" alt="Arka" />
 
 # Arka · Suite
 
@@ -14,7 +14,7 @@
 
 </div>
 
-![Suite Arka](public/assets/brand/og-suite.jpg)
+![Suite Arka](public/assets/brand/og-suite.jpg?v=2)
 
 ## Qué hay aquí
 
@@ -47,6 +47,12 @@ Los detalles (módulos, convenciones, calidad y qué no hacer) están en **[AGEN
 ## Marcas e iconos
 
 Cada producto tiene su icono (el barco con la base de datos para Backup, el grafo para Git y la suma de ambos para la suite). La portada, el favicon global y el README usan el de la suite.
+
+<p align="center">
+  <img src="public/assets/brand/arka-suite-icon-256.webp?v=2" width="56" height="56" alt="Icono de la suite Arka">
+  <img src="public/assets/brand/arka-icon-256.webp?v=2" width="56" height="56" alt="Icono de Arka Backup">
+  <img src="public/assets/brand/arka-git-icon-256.webp?v=2" width="56" height="56" alt="Icono de Arka Git">
+</p>
 
 | Dónde | Ficheros en `public/assets/brand/` | Manifiesto |
 |---|---|---|
