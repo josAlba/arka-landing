@@ -35,14 +35,16 @@ Principios:
 public/                         ← static assets que sirve el Worker (no hay build)
   index.html                    Portada de la suite (Arka Backup + Arka Git).
   backup/index.html             Landing de Arka Backup (arka-dev.com/backup/).
+  backup/site.webmanifest       Manifiesto de Arka Backup (sus iconos y color).
   git/index.html                Landing de Arka Git (arka-dev.com/git/).
+  git/site.webmanifest          Manifiesto de Arka Git (sus iconos y color).
   404.html                      Página de error (not_found_handling = "404-page").
   _headers                      Cabeceras HTTP: seguridad (CSP) y caché.
   .assetsignore                 Ficheros de public/ que no se suben.
   _redirects                    Atajos: /descargar, /backup, /git, /github, /releases…
   robots.txt  sitemap.xml  site.webmanifest
   assets/
-    brand/                      Iconos, favicons e imágenes OG de la suite y de Git.
+    brand/                      Iconos, favicons e imágenes OG de la suite, Backup y Git.
     screenshots/                Capturas de Arka Backup (WebP, 1600 px).
     screenshots/git/            Capturas de Arka Git (WebP, 1600 px).
   css/
@@ -114,6 +116,18 @@ Reutiliza `js/modules/nav.js`, `reveal.js`, `gallery.js`, `platform.js` y la fá
 `js/suite/versions.js` consulta la última release de cada repo, actualiza los `[data-suite-version]` y `[data-suite-release-link]`, y cachea el resultado 10 minutos. Si GitHub falla, quedan los valores estáticos del HTML.
 
 **Añadir un módulo:** bloque `<section id="…" data-module="nombre">` en la página correspondiente → su hoja CSS enlazada en el `<head>` → si tiene comportamiento, `init(root)` y registro en el `main.js` de esa página. Actualiza la tabla de arriba.
+
+### 2.4 Marcas e iconos
+
+Cada producto tiene su icono; la portada usa el de la suite.
+
+| Uso | Ficheros en `public/assets/brand/` | Manifiesto |
+|---|---|---|
+| Suite (`/`) | `icon-32.png`, `apple-touch-icon.png`, `icon-512.png`, `arka-suite-icon-256.webp` | `/site.webmanifest` |
+| Arka Backup (`/backup/`) | `arka-icon-32.png`, `arka-apple-touch-icon.png`, `arka-icon-256.webp`, `arka-icon-512.png` | `/backup/site.webmanifest` |
+| Arka Git (`/git/`) | `arka-git-icon-32.png`, `arka-git-apple-touch-icon.png`, `arka-git-icon-256.webp`, `arka-git-icon-512.png` | `/git/site.webmanifest` |
+
+El WebP de 256 px es el que se usa en la nav y las tarjetas; los PNG cubren favicon (32), `apple-touch` (180) y PWA (512). Las OG (`og-suite.jpg`, `og.jpg`, `og-git.jpg`) llevan el icono del producto correspondiente. Al cambiar una marca, parte de un PNG cuadrado (el cuadrado redondeado, sin halo), regenera 32/180/256/512 y actualiza la OG y el README.
 
 ---
 

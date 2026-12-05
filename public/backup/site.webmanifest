@@ -1,0 +1,17 @@
+{
+  "name": "Arka Backup",
+  "short_name": "Arka Backup",
+  "description": "Backups de bases de datos y ficheros, verificados y cifrados.",
+  "lang": "es",
+  "start_url": "/backup/",
+  "scope": "/backup/",
+  "display": "standalone",
+  "background_color": "#0a0d12",
+  "theme_color": "#0a0d12",
+  "icons": [
+    { "src": "/assets/brand/arka-icon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/assets/brand/arka-apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/brand/arka-icon-256.webp", "sizes": "256x256", "type": "image/webp", "purpose": "any" },
+    { "src": "/assets/brand/arka-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

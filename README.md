@@ -30,8 +30,9 @@ Una **suite de landings 100 % estáticas** (HTML, CSS y JavaScript nativo, sin f
 ```
 public/            ← lo que se publica (static assets del Worker)
   index.html       portada de la suite (Arka Backup + Arka Git)
-  backup/          landing de Arka Backup (arka-dev.com/backup/)
-  git/             landing de Arka Git (arka-dev.com/git/)
+  site.webmanifest manifiesto de la suite
+  backup/          landing de Arka Backup (arka-dev.com/backup/) y su manifiesto
+  git/             landing de Arka Git (arka-dev.com/git/) y su manifiesto
   css/             tokens.css · base.css · components/ · sections/<módulo>.css · suite/home.css · git/git.css
   js/              nav-boot.js · main.js · config.js · modules/<módulo>.js · suite/* · git/*
   assets/          brand/ y screenshots/ (WebP, también screenshots/git/)
@@ -42,6 +43,18 @@ wrangler.toml      configuración del Worker ([assets] → public/)
 ```
 
 Los detalles (módulos, convenciones, calidad y qué no hacer) están en **[AGENTS.md](AGENTS.md)**.
+
+## Marcas e iconos
+
+Cada producto tiene su icono (el barco con la base de datos para Backup, el grafo para Git y la suma de ambos para la suite). La portada, el favicon global y el README usan el de la suite.
+
+| Dónde | Ficheros en `public/assets/brand/` | Manifiesto |
+|---|---|---|
+| Suite (`/`) | `icon-32.png`, `apple-touch-icon.png`, `icon-512.png`, `arka-suite-icon-256.webp` | `/site.webmanifest` |
+| Arka Backup (`/backup/`) | `arka-icon-32.png`, `arka-apple-touch-icon.png`, `arka-icon-256.webp`, `arka-icon-512.png` | `/backup/site.webmanifest` |
+| Arka Git (`/git/`) | `arka-git-icon-32.png`, `arka-git-apple-touch-icon.png`, `arka-git-icon-256.webp`, `arka-git-icon-512.png` | `/git/site.webmanifest` |
+
+El WebP de 256 px se usa en la nav y las tarjetas; los PNG cubren favicon (32), `apple-touch` (180) y PWA (512). Las imágenes Open Graph (`og-suite.jpg`, `og.jpg` y `og-git.jpg`) muestran el icono del producto correspondiente. Al cambiar una marca, regenera los tamaños desde el PNG cuadrado de origen y actualiza la OG y esta tabla.
 
 ## Desarrollo local
 
