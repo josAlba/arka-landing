@@ -1,7 +1,6 @@
 // Punto de entrada de la landing de Arka Git. Reutiliza los módulos genéricos
 // de la landing principal y la lista de releases con la configuración de Git.
 
-import * as nav from '/js/modules/nav.js';
 import * as reveal from '/js/modules/reveal.js';
 import * as gallery from '/js/modules/gallery.js';
 import * as platform from '/js/modules/platform.js';
@@ -22,7 +21,6 @@ const initReleases = createReleases({
 });
 
 const modules = [
-  [nav, '[data-module="nav"]'],
   [gallery, 'body'], // el visor recoge los [data-lightbox] de toda la página
   [platform, 'body'],
   [{ init: initReleases }, '[data-module="download"]'],

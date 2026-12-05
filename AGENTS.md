@@ -53,6 +53,7 @@ public/                         ← static assets que sirve el Worker (no hay bu
     suite/home.css              Identidad y piezas propias de la portada de la suite.
     git/git.css                 Identidad y piezas propias de Arka Git.
   js/
+    nav-boot.js                 Arranca el nav por separado en las tres páginas.
     main.js                     Entrada de Arka Backup. Solo importa e inicia módulos.
     config.js                   Repositorio, versión de respaldo e instaladores de Arka Backup.
     modules/                    Comportamientos compartidos. Exportan `init(root)`.
@@ -68,7 +69,7 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 
 | Módulo (`data-module`) | HTML (`backup/index.html`) | CSS | JS |
 |---|---|---|---|
-| `nav` | `<header class="nav">` | `sections/nav.css` | `modules/nav.js` |
+| `nav` | `<header class="nav">` | `sections/nav.css` | `nav-boot.js` → `modules/nav.js` |
 | `hero` | `#inicio` | `sections/hero.css` | `modules/platform.js` (CTA según SO) |
 | `schematic` | dentro de `#inicio` | `sections/schematic.css` | `modules/schematic.js` |
 | `flow` | `#como-funciona` | `sections/flow.css` | — |
@@ -101,7 +102,7 @@ Reutiliza `js/modules/nav.js`, `reveal.js`, `gallery.js`, `platform.js` y la fá
 
 | Sección | HTML | CSS | JS |
 |---|---|---|---|
-| `nav` | `<header class="nav">` | `sections/nav.css` | `modules/nav.js` |
+| `nav` | `<header class="nav">` | `sections/nav.css` | `nav-boot.js` → `modules/nav.js` |
 | `hero` | `#inicio` | `suite/home.css` | — |
 | `products` | `#productos` | `suite/home.css` | `versions.js` (versiones) |
 | `principles` | `#filosofia` | `suite/home.css` | — |
@@ -155,6 +156,7 @@ No abras `index.html` con `file://`: los módulos ES no cargan.
 ### 4.3 JavaScript
 - ES modules nativos, sin dependencias ni CDNs de scripts. Cada módulo exporta `init(root)` y no toca nada fuera de su `root`.
 - Si un módulo falla, la página sigue funcionando (`main.js` aísla cada `init` en `try/catch`).
+- El `nav` se arranca desde `nav-boot.js`, separado del `main.js` de cada página: aunque falle un módulo pesado, el menú móvil sigue funcionando.
 - `releases.js` llama a `https://api.github.com/repos/josAlba/Arka/releases` (sin token; límite 60/h por IP), guarda la respuesta en `sessionStorage` 10 min y, si falla, deja intactos los enlaces estáticos. `createReleases` permite reutilizarlo con la configuración de Arka Git.
 - `js/suite/versions.js` hace dos peticiones a `releases/latest` (Arka y Arka Git), actualiza solo las versiones/enlaces de la portada y cachea el resultado 10 minutos. Si una falla, esa versión se queda como está en el HTML.
 - Nada de rastreadores ni analítica de terceros. Si algún día hace falta, Cloudflare Web Analytics y actualizar la CSP.

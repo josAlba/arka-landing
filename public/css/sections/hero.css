@@ -85,7 +85,6 @@
 }
 
 @media (max-width: 639px) {
-  .hero__title br { display: none; }
   .hero__ctas { flex-direction: column; align-self: stretch; }
   .hero__ctas .btn { width: 100%; }
 }

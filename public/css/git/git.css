@@ -10,6 +10,7 @@
   --line-active-glow: color-mix(in oklab, var(--git-accent) 40%, transparent);
   --accent-fg: var(--git-accent-fg);
   --hero-glow: color-mix(in oklab, var(--git-accent) 13%, transparent);
+  --nav-progress: linear-gradient(90deg, var(--git-accent), var(--git-accent-2));
 }
 
 /* ─────────── Nav ─────────── */

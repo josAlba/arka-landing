@@ -17,6 +17,7 @@
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
   white-space: nowrap;
+  touch-action: manipulation;
 }
 .btn:hover { background: color-mix(in oklab, var(--bg-2) 80%, var(--fg-1)); border-color: var(--border-2); }
 .btn:active { transform: translateY(1px); }

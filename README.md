@@ -33,7 +33,7 @@ public/            ← lo que se publica (static assets del Worker)
   backup/          landing de Arka Backup (arka-dev.com/backup/)
   git/             landing de Arka Git (arka-dev.com/git/)
   css/             tokens.css · base.css · components/ · sections/<módulo>.css · suite/home.css · git/git.css
-  js/              main.js · config.js · modules/<módulo>.js · suite/* · git/*
+  js/              nav-boot.js · main.js · config.js · modules/<módulo>.js · suite/* · git/*
   assets/          brand/ y screenshots/ (WebP, también screenshots/git/)
   _headers         CSP, seguridad y caché
   _redirects       /descargar, /backup, /git, /github, /releases, /latest, /changelog

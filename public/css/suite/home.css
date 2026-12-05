@@ -4,6 +4,8 @@
  * --accent (verde) y --git-accent (azul).
  */
 
+.suite-page { --nav-progress: var(--suite-gradient); }
+
 .suite-page .btn--primary {
   background: var(--suite-gradient);
   border-color: transparent;
@@ -364,7 +366,7 @@
 
 /* ─────────── Móvil ─────────── */
 @media (max-width: 639px) {
-  .suite-hero__title br { display: none; }
+  .suite-hero__title { font-size: clamp(2.2rem, 9.5vw, 2.8rem); line-height: 1.02; }
   .suite-hero__ctas { flex-direction: column; }
   .suite-hero__ctas .btn { width: 100%; }
   .product-panel,
