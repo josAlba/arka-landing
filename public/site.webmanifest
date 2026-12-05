@@ -1,7 +1,7 @@
 {
-  "name": "Arka",
+  "name": "Arka Suite",
   "short_name": "Arka",
-  "description": "Copias de seguridad de las bases de datos y los ficheros de tus servidores.",
+  "description": "Arka Backup para tus servidores y Arka Git para tu código.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0a0d12",

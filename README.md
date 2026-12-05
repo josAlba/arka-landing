@@ -2,9 +2,9 @@
 
 <img src="public/assets/brand/icon-512.png" width="96" alt="Arka" />
 
-# Arka · Landing
+# Arka · Suite
 
-**Web oficial de [Arka](https://github.com/josAlba/Arka): copias de seguridad de las bases de datos y los ficheros de tus servidores, guardadas en tu equipo.**
+**Web oficial de la suite Arka: [Arka Backup](https://github.com/josAlba/Arka), backups de tus servidores, y [Arka Git](https://github.com/josAlba/Arka-git), cliente git visual, guiado y con IA.**
 
 **[arka-dev.com](https://arka-dev.com)**
 
@@ -14,26 +14,29 @@
 
 </div>
 
-![Esquema de Arka](public/assets/brand/og.jpg)
+![Suite Arka](public/assets/brand/og-suite.jpg)
 
 ## Qué hay aquí
 
-Una landing **100 % estática** (HTML, CSS y JavaScript nativo, sin framework ni paso de build) que:
+Una **suite de landings 100 % estáticas** (HTML, CSS y JavaScript nativo, sin framework ni paso de build):
 
-- Recrea el **esquema animado** de Arka: servidores → este equipo → destinos, con líneas que cambian de color según el estado y una copia simulada en curso.
-- Explica **qué hace** Arka (copias, destinos y retención, restauración, programación, herramientas) con capturas reales de la app.
-- Enlaza a las **descargas de [GitHub Releases](https://github.com/josAlba/Arka/releases)**: detecta tu sistema operativo y lee la última versión de la API de GitHub; sin JavaScript, los enlaces estáticos siguen funcionando.
+- **`/`** — portada de la suite: presenta **Arka Backup** y **Arka Git**, sus principios comunes y las descargas de cada producto.
+- **`/backup/`** — landing de Arka Backup: el **esquema animado** de servidores → equipo → destinos, funciones, capturas y descargas de [GitHub Releases](https://github.com/josAlba/Arka/releases).
+- **`/git/`** — landing de [Arka Git](https://github.com/josAlba/Arka-git): grafo de commits, worktrees, terminales, GitHub, IA opcional y descargas por sistema.
+- Las tres leen la última versión de la API de GitHub y detectan el sistema operativo; sin JavaScript, los enlaces y versiones estáticos siguen funcionando.
 
 ## Estructura
 
 ```
 public/            ← lo que se publica (static assets del Worker)
-  index.html       una sección por módulo: <section data-module="…">
-  css/             tokens.css · base.css · components/ · sections/<módulo>.css
-  js/              main.js · config.js · modules/<módulo>.js
-  assets/          brand/ y screenshots/ (WebP)
+  index.html       portada de la suite (Arka Backup + Arka Git)
+  backup/          landing de Arka Backup (arka-dev.com/backup/)
+  git/             landing de Arka Git (arka-dev.com/git/)
+  css/             tokens.css · base.css · components/ · sections/<módulo>.css · suite/home.css · git/git.css
+  js/              main.js · config.js · modules/<módulo>.js · suite/* · git/*
+  assets/          brand/ y screenshots/ (WebP, también screenshots/git/)
   _headers         CSP, seguridad y caché
-  _redirects       /descargar, /github, /releases, /latest, /changelog
+  _redirects       /descargar, /backup, /git, /github, /releases, /latest, /changelog
 AGENTS.md          reglas para agentes de IA y personas (léelo antes de tocar nada)
 wrangler.toml      configuración del Worker ([assets] → public/)
 ```
@@ -48,7 +51,7 @@ No hay dependencias que instalar:
 python3 -m http.server 8788 --directory public
 ```
 
-Abre http://localhost:8788. Para probar también `_headers` y `_redirects`:
+Abre http://localhost:8788: la portada está en `/`, Arka Backup en `/backup/` y Arka Git en `/git/`. Para probar también `_headers` y `_redirects`:
 
 ```bash
 npx wrangler dev
@@ -68,14 +71,22 @@ O desde la terminal:
 npx wrangler deploy
 ```
 
-> El dominio de producción es **https://arka-dev.com**. Si cambia, actualiza las URL absolutas de `index.html` (`canonical`, `og:image`), `robots.txt` y `sitemap.xml`.
+> El dominio de producción es **https://arka-dev.com**. Si cambia, actualiza las URL absolutas de los tres `index.html` (`canonical`, `og:image`), `robots.txt` y `sitemap.xml`.
 
-## Nueva versión de Arka
+## Nueva versión de Arka Backup
 
 1. Cambia `FALLBACK_VERSION` y añade el resumen en `RELEASE_SUMMARIES` (`public/js/config.js`).
-2. Sustituye la versión anterior en `public/index.html` (textos `data-version` y enlaces de descarga).
-3. Si hay funciones nuevas, añádelas a partir del [CHANGELOG](https://github.com/josAlba/Arka/blob/main/CHANGELOG.md).
+2. Sustituye la versión anterior en `public/backup/index.html` (textos `data-version` y enlaces de descarga).
+3. Actualiza la versión estática de la portada: `data-suite-version="arka"` en `public/index.html`.
+4. Si hay funciones nuevas, añádelas a partir del [CHANGELOG](https://github.com/josAlba/Arka/blob/main/CHANGELOG.md).
+
+## Nueva versión de Arka Git
+
+1. Cambia `FALLBACK_VERSION` y añade el resumen en `RELEASE_SUMMARIES` (`public/js/git/config.js`).
+2. Sustituye la versión anterior en `public/git/index.html` (textos `data-version` y enlaces de descarga).
+3. Actualiza la versión estática de la portada: `data-suite-version="git"` en `public/index.html`.
+4. Si hay funciones nuevas, añádelas a partir del [README](https://github.com/josAlba/Arka-git/blob/main/README.md) y el [CHANGELOG](https://github.com/josAlba/Arka-git/blob/main/CHANGELOG.md).
 
 ## Licencia
 
-[GPL-3.0](LICENSE), como Arka. Las capturas y la marca pertenecen al proyecto Arka.
+[GPL-3.0](LICENSE), como Arka y Arka Git. Las capturas y las marcas pertenecen a sus proyectos.

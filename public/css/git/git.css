@@ -1,0 +1,161 @@
+/*
+ * Identidad y piezas propias de la landing de Arka Git.
+ * Reutiliza tokens, base, componentes y las hojas de sección de la landing principal.
+ */
+
+/* Azul/violeta de Arka Git en lugar del verde de Arka Backup. */
+.page--git {
+  --accent: var(--git-accent);
+  --line-active: var(--git-accent);
+  --line-active-glow: color-mix(in oklab, var(--git-accent) 40%, transparent);
+  --accent-fg: var(--git-accent-fg);
+  --hero-glow: color-mix(in oklab, var(--git-accent) 13%, transparent);
+}
+
+/* ─────────── Nav ─────────── */
+.nav__suite { color: var(--fg-2); }
+.nav__suite::before { content: '← '; }
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .page--git .nav__suite { display: none; }
+}
+
+/* En 360 px el nombre «Arka Git» deja menos sitio: el botón va sin la versión. */
+@media (max-width: 479px) {
+  .page--git .nav__actions .btn__meta { display: none; }
+}
+
+/* ─────────── Hero ─────────── */
+.page--git .hero__title { max-width: 22ch; }
+
+.git-pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+.git-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-1);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.git-pills__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.lane-0 { color: var(--lane-0); }
+.lane-1 { color: var(--lane-1); }
+.lane-2 { color: var(--lane-2); }
+.lane-3 { color: var(--lane-3); }
+.lane-4 { color: var(--lane-4); }
+.lane-5 { color: var(--lane-5); }
+
+.git-hero__media { max-width: 1120px; }
+.git-hero__figure { margin: 0; }
+
+.git-hero__window { position: relative; }
+/* Franja de carriles del grafo, como la cabecera del historial de la app. */
+.git-hero__window::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--lane-0) 0 12.5%,
+    var(--lane-1) 12.5% 25%,
+    var(--lane-2) 25% 37.5%,
+    var(--lane-3) 37.5% 50%,
+    var(--lane-4) 50% 62.5%,
+    var(--lane-5) 62.5% 75%,
+    var(--lane-6) 75% 87.5%,
+    var(--lane-7) 87.5% 100%
+  );
+}
+
+.git-hero__window img { width: 100%; height: auto; }
+
+.git-hero__caption {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+/* Los metadatos de descarga son información útil: no bajamos de AA. */
+.page--git .dl-card__meta,
+.page--git .dl-card__head p,
+.page--git .download__note,
+.page--git .releases__list time,
+.page--git .hero__meta { color: var(--fg-2); }
+
+/* ─────────── Funciones ─────────── */
+.git-experience {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+.git-experience li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-1);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+.git-experience svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+.git-experience kbd { font-size: 0.9em; }
+
+@media (min-width: 640px) {
+  .git-experience { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .git-experience { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ─────────── Capturas ─────────── */
+.page--git .gallery { border-top: 1px solid var(--border-1); }
+
+/* ─────────── Descargas ─────────── */
+.git-download__grid { align-items: start; }
+@media (min-width: 640px) and (max-width: 899px) {
+  .git-download__grid .dl-card[data-platform="linux"] { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .git-download__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.git-dl { display: grid; gap: 10px; }
+.git-dl__row { display: grid; gap: 4px; min-width: 0; }
+.git-dl__row + .git-dl__row {
+  border-top: 1px solid var(--border-1);
+  padding-top: 10px;
+}
+.git-dl__row .dl-card__btn { width: 100%; min-width: 0; justify-content: flex-start; }
+.git-dl__row .dl-card__btn [data-asset-name] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page--git .dl-card.is-current {
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  box-shadow: var(--shadow-node), 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Arka Git",
+  "short_name": "Arka Git",
+  "description": "Cliente git de escritorio visual, guiado y con IA.",
+  "lang": "es",
+  "start_url": "/git/",
+  "scope": "/git/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    { "src": "/assets/brand/arka-git-icon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/assets/brand/arka-git-apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/brand/arka-git-icon-256.webp", "sizes": "256x256", "type": "image/webp", "purpose": "any" }
+  ]
+}

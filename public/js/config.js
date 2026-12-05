@@ -4,7 +4,7 @@
 export const REPO = 'josAlba/Arka';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=8`;
-export const FALLBACK_VERSION = 'v0.3.2';
+export const FALLBACK_VERSION = 'v0.3.3';
 
 // Instalador de cada tarjeta de descarga (data-asset) → patrón del fichero en la release.
 export const ASSETS = {
@@ -16,6 +16,7 @@ export const ASSETS = {
 
 // Resumen de cada versión (el cuerpo de las releases solo trae instrucciones de instalación).
 export const RELEASE_SUMMARIES = {
+  'v0.3.3': 'Copias SFTP mucho más rápidas en webs grandes, unidades de red en Windows y tamaño real de las bases MySQL',
   'v0.3.2': 'Alta de servidores guiada, restauración segura por defecto y certificados TLS fijados en las bases de datos',
   'v0.3.1': 'Copias incrementales deduplicadas, arka-restore y límite de ancho de banda',
   'v0.2.1': 'La configuración exportada lleva los destinos, esquema en modo Radial y menú Servidores',

@@ -45,6 +45,12 @@
 .nav__actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .nav__gh { display: none; }
 
+/* Enlace a la suite desde las landings de producto. */
+.nav__suite { color: var(--fg-2); }
+@media (min-width: 900px) and (max-width: 1099px) {
+  .nav__suite { display: none; }
+}
+
 .nav__toggle {
   display: inline-grid;
   place-content: center;

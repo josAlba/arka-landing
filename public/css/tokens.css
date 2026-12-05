@@ -33,6 +33,21 @@
   --id-cyan: #15b5cb;
   --id-teal: #14b9b2;
 
+  /* Identidad de Arka Git (landing /git) */
+  --git-accent: #7aa2f7;
+  --git-accent-2: #bb9af7;
+  --git-accent-fg: #0b0e14;
+  --suite-gradient: linear-gradient(100deg, #34d399, #7aa2f7);
+  --suite-btn-fg: #0b0e14;
+  --lane-0: #7aa2f7;
+  --lane-1: #9ece6a;
+  --lane-2: #e0af68;
+  --lane-3: #f7768e;
+  --lane-4: #bb9af7;
+  --lane-5: #2ac3de;
+  --lane-6: #ff9e64;
+  --lane-7: #73daca;
+
   /* Derivados */
   --accent-fg: #04120c;
   --border-1: color-mix(in oklab, var(--fg-1) 8%, transparent);
@@ -98,6 +113,19 @@
     --id-indigo: #5b6bd6;
     --id-violet: #7c5fd0;
     --id-fuchsia: #b0479f;
+    --git-accent: #3b5bdb;
+    --git-accent-2: #7048e8;
+    --git-accent-fg: #ffffff;
+    --suite-gradient: linear-gradient(100deg, #0b6b4a, #3b5bdb);
+    --suite-btn-fg: #ffffff;
+    --lane-0: #3b5bdb;
+    --lane-1: #2b8a3e;
+    --lane-2: #b7791f;
+    --lane-3: #c92a2a;
+    --lane-4: #7048e8;
+    --lane-5: #0b7285;
+    --lane-6: #d9480f;
+    --lane-7: #087f5b;
     --accent-fg: #ffffff;
     --shadow-node: 0 1px 2px #0e121814, 0 8px 24px -12px #0e121833;
     --shadow-float: 0 1px 2px #0e121814, 0 24px 48px -16px #0e121840;

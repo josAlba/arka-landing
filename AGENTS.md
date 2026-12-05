@@ -3,23 +3,29 @@
 Guía operativa para **agentes de IA y personas** que trabajen en este repositorio. Léela entera antes de cambiar nada.
 
 > **Dominio:** https://arka-dev.com (URL absolutas en `canonical`, `og:image`, `robots.txt` y `sitemap.xml`).
-> **Producto:** [Arka](https://github.com/josAlba/Arka) — copias de seguridad de bases de datos y ficheros de tus servidores, con un esquema animado en vivo (Rust + Tauri 2).
-> **Fuente de verdad del contenido:** el [README](https://github.com/josAlba/Arka/blob/main/README.md) y el [CHANGELOG](https://github.com/josAlba/Arka/blob/main/CHANGELOG.md) de Arka. La landing **nunca** promete una función que no esté ahí.
-> **Fuente de verdad visual:** [`ui/src/design-system/tokens.css`](https://github.com/josAlba/Arka/blob/main/ui/src/design-system/tokens.css) y las capturas de [`docs/ui/screenshots/`](https://github.com/josAlba/Arka/tree/main/docs/ui/screenshots).
+> **Productos:**
+> - [Arka Backup](https://github.com/josAlba/Arka) — backups de bases de datos y ficheros, con un esquema animado en vivo (Rust + Tauri 2). Landing: `/backup/`.
+> - [Arka Git](https://github.com/josAlba/Arka-git) — cliente git visual, guiado y con IA (Rust + Tauri 2 + Leptos). Landing: `/git/`.
+> **Fuente de verdad del contenido:** los README y CHANGELOG de [Arka](https://github.com/josAlba/Arka) y [Arka Git](https://github.com/josAlba/Arka-git). La web **nunca** promete una función que no esté ahí.
+> **Fuente de verdad visual:** los tokens de Arka y los de Arka Git (`crates/arka-ui/styles.css`), más las capturas de `docs/ui/screenshots/` y `docs/images/`.
 
 ---
 
 ## 1. Qué es esto
 
-Una landing **100 % estática** (HTML + CSS + JavaScript nativo, sin framework, sin paso de compilación) que se despliega en **Cloudflare Workers con static assets** (sin código de Worker). Explica qué hace Arka, enseña su esquema animado, muestra capturas y lleva a las **descargas de las Releases** de GitHub.
+Una **suite de landings 100 % estáticas** (HTML + CSS + JavaScript nativo, sin framework ni paso de compilación) que se despliega en **Cloudflare Workers con static assets** (sin código de Worker):
+
+- **`/`** — portada de la suite: presenta Arka Backup y Arka Git y lleva a cada producto.
+- **`/backup/`** — landing de Arka Backup: esquema animado, funciones, capturas y descargas.
+- **`/git/`** — landing de Arka Git: grafo, worktrees, GitHub, IA, capturas y descargas.
 
 Principios:
 
 1. **Todo estático.** Sin `npm install`, sin bundler, sin SSR. Lo que hay en `public/` es exactamente lo que se sirve.
-2. **Mejora progresiva.** La página se lee completa sin JavaScript: los enlaces de descarga apuntan a `releases/latest` y la versión está escrita en el HTML. El JS solo añade: animación del esquema, detección del sistema operativo, lista viva de releases y visor de capturas.
-3. **Por módulos.** Cada sección de la página es un módulo con su bloque HTML, su hoja CSS y (si la necesita) su módulo JS, con el **mismo nombre**.
-4. **Fiel a la app.** Colores, tipografías, radios y lenguaje de líneas (verde = al día, ámbar = aviso, rojo = error, discontinua = pendiente, partículas = copiando) salen de los tokens de Arka.
-5. **En español**, con el mismo tono del README de Arka: frases cortas, concretas, sin jerga de marketing.
+2. **Mejora progresiva.** Las páginas se leen completas sin JavaScript: los enlaces de descarga apuntan a `releases/latest` y la versión está escrita en el HTML. El JS solo añade: animación del esquema, detección del sistema operativo, lista viva de releases, versiones de la suite y visor de capturas.
+3. **Por módulos.** Cada sección de cada página es un módulo con su bloque HTML, su hoja CSS y (si la necesita) su módulo JS, con el **mismo nombre**.
+4. **Fiel a cada app.** Arka Backup usa los tokens verdes de Arka; Arka Git, su azul/violeta y sus carriles. La portada combina los dos colores de producto.
+5. **En español**, con el mismo tono de los README: frases cortas, concretas, sin jerga de marketing.
 
 ---
 
@@ -27,30 +33,40 @@ Principios:
 
 ```
 public/                         ← static assets que sirve el Worker (no hay build)
-  index.html                    Página única. Cada sección: <section data-module="…">.
+  index.html                    Portada de la suite (Arka Backup + Arka Git).
+  backup/index.html             Landing de Arka Backup (arka-dev.com/backup/).
+  git/index.html                Landing de Arka Git (arka-dev.com/git/).
   404.html                      Página de error (not_found_handling = "404-page").
   _headers                      Cabeceras HTTP: seguridad (CSP) y caché.
   .assetsignore                 Ficheros de public/ que no se suben.
-  _redirects                    Atajos: /descargar, /github, /releases, /changelog.
+  _redirects                    Atajos: /descargar, /backup, /git, /github, /releases…
   robots.txt  sitemap.xml  site.webmanifest
   assets/
-    brand/                      Icono, favicon, imagen OG.
-    screenshots/                Capturas de Arka en WebP (1600 px de ancho).
+    brand/                      Iconos, favicons e imágenes OG de la suite y de Git.
+    screenshots/                Capturas de Arka Backup (WebP, 1600 px).
+    screenshots/git/            Capturas de Arka Git (WebP, 1600 px).
   css/
-    tokens.css                  Copia adaptada de los tokens de Arka. ÚNICO sitio con colores crudos.
+    tokens.css                  Tokens de Arka y Arka Git. ÚNICO sitio con colores crudos.
     base.css                    Reset, tipografía, utilidades (.container, .sr-only, .mono…).
     components/                 Piezas reutilizables: buttons, cards, chips, window (marco de app).
-    sections/                   Una hoja por módulo de página (nav, hero, schematic, …).
+    sections/                   Una hoja por módulo de las landings de producto.
+    suite/home.css              Identidad y piezas propias de la portada de la suite.
+    git/git.css                 Identidad y piezas propias de Arka Git.
   js/
-    main.js                     Punto de entrada (type="module"). Solo importa e inicia módulos.
-    config.js                   Repositorio, versión de respaldo y nombres de los instaladores.
-    modules/                    Un fichero por comportamiento. Exporta `init(root)`.
+    main.js                     Entrada de Arka Backup. Solo importa e inicia módulos.
+    config.js                   Repositorio, versión de respaldo e instaladores de Arka Backup.
+    modules/                    Comportamientos compartidos. Exportan `init(root)`.
+    suite/main.js               Entrada de la portada de la suite.
+    suite/config.js             Fuentes de versión de los dos productos.
+    suite/versions.js           Actualiza versiones y enlaces desde GitHub.
+    git/main.js                 Entrada de Arka Git.
+    git/config.js               Repositorio, versión e instaladores de Arka Git.
 wrangler.toml                   Worker con [assets] directory = "./public". NO usar pages_build_output_dir.
 ```
 
-### 2.1 Módulos de página
+### 2.1 Módulos de Arka Backup (`/backup/`)
 
-| Módulo (`data-module`) | HTML (`index.html`) | CSS | JS |
+| Módulo (`data-module`) | HTML (`backup/index.html`) | CSS | JS |
 |---|---|---|---|
 | `nav` | `<header class="nav">` | `sections/nav.css` | `modules/nav.js` |
 | `hero` | `#inicio` | `sections/hero.css` | `modules/platform.js` (CTA según SO) |
@@ -64,7 +80,39 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | `footer` | `<footer>` | `sections/footer.css` | — |
 | (transversal) | `[data-reveal]` | `base.css` | `modules/reveal.js` |
 
-**Añadir un módulo:** bloque `<section id="…" data-module="nombre">` en `index.html` → `css/sections/nombre.css` enlazado en el `<head>` en el orden de la página → si tiene comportamiento, `js/modules/nombre.js` con `export function init(root)` y registro en `main.js`. Actualiza la tabla de arriba.
+### 2.2 Landing de Arka Git (`public/git/`)
+
+`public/git/index.html` comparte `tokens.css`, `base.css`, `components/` y las hojas de `sections/` que reutiliza; su identidad (azul/violeta, franja de carriles) vive en `css/git/git.css`.
+
+| Pieza | Fichero |
+|---|---|
+| HTML | `public/git/index.html` |
+| Identidad / piezas propias | `public/css/git/git.css` |
+| Entrada JS | `public/js/git/main.js` |
+| Configuración (repo, versión, assets, resúmenes) | `public/js/git/config.js` |
+| Capturas WebP | `public/assets/screenshots/git/` |
+| Icono y OG | `public/assets/brand/arka-git-icon-*`, `og-git.jpg` |
+
+Reutiliza `js/modules/nav.js`, `reveal.js`, `gallery.js`, `platform.js` y la fábrica `createReleases` de `releases.js`. Cada producto tiene su propia caché (`arka:releases` y `arka-git:releases`).
+
+### 2.3 Portada de la suite (`/`)
+
+`public/index.html` presenta los dos productos y enlaza a `/backup/` y `/git/`. No descarga binarios directamente: lleva a la sección de descargas de cada producto. Su identidad combina el verde de Arka Backup y el azul de Arka Git.
+
+| Sección | HTML | CSS | JS |
+|---|---|---|---|
+| `nav` | `<header class="nav">` | `sections/nav.css` | `modules/nav.js` |
+| `hero` | `#inicio` | `suite/home.css` | — |
+| `products` | `#productos` | `suite/home.css` | `versions.js` (versiones) |
+| `principles` | `#filosofia` | `suite/home.css` | — |
+| `shared` | `.suite-shared` | `suite/home.css` | — |
+| `download` | `#descargas` | `suite/home.css` | `versions.js` |
+| `footer` | `<footer>` | `sections/footer.css` | — |
+| (transversal) | `[data-reveal]` | `base.css` | `modules/reveal.js` |
+
+`js/suite/versions.js` consulta la última release de cada repo, actualiza los `[data-suite-version]` y `[data-suite-release-link]`, y cachea el resultado 10 minutos. Si GitHub falla, quedan los valores estáticos del HTML.
+
+**Añadir un módulo:** bloque `<section id="…" data-module="nombre">` en la página correspondiente → su hoja CSS enlazada en el `<head>` → si tiene comportamiento, `init(root)` y registro en el `main.js` de esa página. Actualiza la tabla de arriba.
 
 ---
 
@@ -107,12 +155,14 @@ No abras `index.html` con `file://`: los módulos ES no cargan.
 ### 4.3 JavaScript
 - ES modules nativos, sin dependencias ni CDNs de scripts. Cada módulo exporta `init(root)` y no toca nada fuera de su `root`.
 - Si un módulo falla, la página sigue funcionando (`main.js` aísla cada `init` en `try/catch`).
-- `releases.js` llama a `https://api.github.com/repos/josAlba/Arka/releases` (sin token; límite 60/h por IP), guarda la respuesta en `sessionStorage` 10 min y, si falla, deja intactos los enlaces estáticos.
+- `releases.js` llama a `https://api.github.com/repos/josAlba/Arka/releases` (sin token; límite 60/h por IP), guarda la respuesta en `sessionStorage` 10 min y, si falla, deja intactos los enlaces estáticos. `createReleases` permite reutilizarlo con la configuración de Arka Git.
+- `js/suite/versions.js` hace dos peticiones a `releases/latest` (Arka y Arka Git), actualiza solo las versiones/enlaces de la portada y cachea el resultado 10 minutos. Si una falla, esa versión se queda como está en el HTML.
 - Nada de rastreadores ni analítica de terceros. Si algún día hace falta, Cloudflare Web Analytics y actualizar la CSP.
 
 ### 4.4 Contenido
-- Al publicar una versión nueva de Arka: actualiza `FALLBACK_VERSION` en `js/config.js`, la versión escrita en `index.html` (busca `data-version`) y, si hay funciones nuevas, las secciones `features`/`sources` a partir del CHANGELOG.
-- Capturas nuevas: WebP, 1600 px de ancho, calidad ~82 (`cwebp -q 82 -resize 1600 0 in.png -o out.webp`), nombre igual que en el repo de Arka.
+- Al publicar una versión nueva de **Arka Backup**: actualiza `FALLBACK_VERSION` en `js/config.js`, la versión escrita en `backup/index.html` (busca `data-version`) y, si hay funciones nuevas, las secciones `features`/`sources` a partir del CHANGELOG. Actualiza también las versiones estáticas de la portada (`index.html`, `data-suite-version="arka"`), que el JS refresca si GitHub responde.
+- Al publicar una versión nueva de **Arka Git**: actualiza `FALLBACK_VERSION` y `RELEASE_SUMMARIES` en `js/git/config.js`, la versión y los enlaces de descarga de `git/index.html` (busca `data-version`), y las funciones/capturas a partir del README y el CHANGELOG de `josAlba/Arka-git`. Actualiza también `data-suite-version="git"` en `index.html`.
+- Capturas nuevas: WebP, 1600 px de ancho, calidad ~82 (`cwebp -q 82 -resize 1600 0 in.png -o out.webp`), nombre igual que en el repo de Arka. Para Arka Git, guarda en `assets/screenshots/git/` las que vienen de `docs/images/`.
 
 ---
 
@@ -122,8 +172,8 @@ Antes de dar un cambio por terminado, revísalo con criterio de *frontend design
 
 - **Accesibilidad:** contraste AA, foco visible (`:focus-visible`), navegable con teclado (el visor de capturas cierra con Escape y devuelve el foco), `aria-live` en datos que cambian (versión cargada).
 - **Rendimiento:** Lighthouse ≥ 95 en las cuatro categorías; LCP < 2 s; imágenes WebP con dimensiones; fuentes con `display=swap` y `preconnect`; JS diferido (`type="module"`).
-- **Diseño:** sin plantillas genéricas de landing (degradados morados, *glassmorphism* gratuito, iconos de stock, «revolucionario»). La protagonista es la app: su esquema, sus capturas y sus estados.
-- **Responsive:** prueba 360, 768, 1280 y 1920 px. El esquema pasa a vertical por debajo de 900 px.
+- **Diseño:** sin plantillas genéricas de landing (degradados morados, *glassmorphism* gratuito, iconos de stock, «revolucionario»). La protagonista es la app: su esquema, sus capturas y sus estados. En la portada, el degradado es solo la suma del verde de Arka y el azul de Arka Git.
+- **Responsive:** prueba 360, 768, 1280 y 1920 px en `/`, `/backup/` y `/git/`. El esquema de Arka Backup pasa a vertical por debajo de 900 px.
 - **Sin errores en consola** y con la página entera usable con JavaScript desactivado.
 - **Enlaces:** comprueba que los de Releases, CHANGELOG y GitHub responden.
 
@@ -132,6 +182,6 @@ Antes de dar un cambio por terminado, revísalo con criterio de *frontend design
 ## 6. Qué NO hacer
 
 - No añadir un framework, bundler, `package.json` con dependencias de ejecución ni un paso de build: rompe el principio 1.
-- No copiar texto ni funciones de memoria: todo sale del README/CHANGELOG de Arka.
+- No copiar texto ni funciones de memoria: todo sale de los README/CHANGELOG de Arka y Arka Git.
 - No subir binarios, capturas en PNG sin optimizar ni ficheros > 1 MB a `public/`.
 - No meter secretos (tokens de GitHub, de Cloudflare) en el repositorio.
