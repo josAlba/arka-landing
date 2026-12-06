@@ -247,6 +247,15 @@
 }
 .product-panel--git { --product-accent: var(--git-accent); }
 
+.product-panel--db {
+  --product-accent: var(--line-warn);
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .product-panel__head {
   display: flex;
   flex-wrap: wrap;
