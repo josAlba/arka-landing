@@ -26,20 +26,6 @@
 .suite-page .link { color: var(--git-accent); }
 .suite-page .chip { color: var(--fg-1); }
 
-/* Palabra «suite» junto a la marca */
-.nav__word {
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--border-1);
-  background: var(--bg-2);
-  color: var(--fg-2);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1.5;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
 /* ─────────── Hero ─────────── */
 .suite-hero {
   position: relative;

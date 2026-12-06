@@ -35,6 +35,10 @@
 .btn--ghost:hover { background: var(--surface-hover); }
 
 .btn--sm { min-height: 36px; padding: 6px 12px; font-size: var(--text-sm); }
+/* En pantallas táctiles, objetivos de 44 px aunque el botón sea «pequeño». */
+@media (pointer: coarse) {
+  .btn--sm { min-height: 44px; }
+}
 
 .btn__meta {
   font-family: var(--font-mono);

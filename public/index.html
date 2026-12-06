@@ -28,6 +28,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
   <link rel="preconnect" href="https://api.github.com" crossorigin>
 
+  <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
+  <link rel="expect" href="#inicio" blocking="render">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components/buttons.css">
@@ -53,8 +55,8 @@
   <header class="nav" data-module="nav">
     <div class="container nav__inner">
       <a class="nav__brand" href="/" aria-label="Arka suite, inicio">
-        <img src="/assets/brand/arka-suite-icon-256.webp" width="28" height="28" alt="">
-        <span>Arka</span>
+        <img class="nav__mark" src="/assets/brand/arka-suite-icon-256.webp" width="28" height="28" alt="">
+        <span class="nav__name">Arka</span>
         <span class="nav__word">suite</span>
       </a>
       <nav class="nav__menu" id="nav-menu" aria-label="Principal">
@@ -115,7 +117,7 @@
                 <b>Arka Backup</b>
                 <span>Backups de servidores</span>
               </div>
-              <span class="chip chip--ok" data-suite-version="arka">v0.3.3</span>
+              <span class="chip chip--ok" data-suite-version="arka">v0.4.1</span>
             </div>
             <div class="suite-window__media">
               <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" alt="Esquema de Arka Backup con servidores, este equipo y los destinos" loading="lazy">
@@ -133,7 +135,7 @@
                 <b>Arka Git</b>
                 <span>Cliente git con IA</span>
               </div>
-              <span class="chip chip--info" data-suite-version="git">v0.4.0</span>
+              <span class="chip chip--info" data-suite-version="git">v0.7.0</span>
             </div>
             <div class="suite-window__media">
               <img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" alt="Historial de Arka Git con grafo de commits y worktrees" loading="lazy">
@@ -178,7 +180,7 @@
               <a class="btn" href="/backup/#descargar">Descargar</a>
             </div>
             <p class="product-panel__foot">
-              <span data-suite-version="arka">v0.3.3</span> ·
+              <span data-suite-version="arka">v0.4.1</span> ·
               <a class="link" data-suite-release-link="arka" href="https://github.com/josAlba/Arka/releases/latest" rel="noopener">Notas de la versión</a>
             </p>
           </article>
@@ -204,7 +206,7 @@
               <a class="btn" href="/git/#descargar">Descargar</a>
             </div>
             <p class="product-panel__foot">
-              <span data-suite-version="git">v0.4.0</span> ·
+              <span data-suite-version="git">v0.7.0</span> ·
               <a class="link" data-suite-release-link="git" href="https://github.com/josAlba/Arka-git/releases/latest" rel="noopener">Notas de la versión</a>
             </p>
           </article>
@@ -288,7 +290,7 @@
                 <h3>Arka Backup</h3>
                 <p>Backups de servidores</p>
               </div>
-              <span class="chip chip--ok" data-suite-version="arka">v0.3.3</span>
+              <span class="chip chip--ok" data-suite-version="arka">v0.4.1</span>
             </div>
             <p>Bases de datos y ficheros, con destinos propios y restauración verificada.</p>
             <div class="suite-download__actions">
@@ -304,7 +306,7 @@
                 <h3>Arka Git</h3>
                 <p>Cliente git con IA</p>
               </div>
-              <span class="chip chip--info" data-suite-version="git">v0.4.0</span>
+              <span class="chip chip--info" data-suite-version="git">v0.7.0</span>
             </div>
             <p>Grafo, worktrees, terminales, GitHub y un asistente opcional.</p>
             <div class="suite-download__actions">

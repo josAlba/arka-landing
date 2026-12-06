@@ -114,3 +114,25 @@ code {
   }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* ─────────── Transición entre páginas ───────────
+   Al pasar de la portada a un producto (o entre productos) el navegador
+   enlaza las dos páginas: el header se queda quieto y solo cambian la marca
+   y el nombre del producto; el resto funde. Sin soporte, navegación normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.nav { view-transition-name: site-nav; }
+.nav__mark { view-transition-name: brand-mark; }
+.nav__word { view-transition-name: brand-word; }
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(root) { animation: 0.24s cubic-bezier(0.4, 0, 1, 1) both page-out; }
+::view-transition-new(root) { animation: 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s both page-in; }
+::view-transition-old(brand-word) { animation: 0.2s ease-in both page-out; }
+::view-transition-new(brand-word) { animation: 0.35s ease-out 0.12s both page-in; }
+@keyframes page-out { to { opacity: 0; scale: 0.985; } }
+@keyframes page-in { from { opacity: 0; } }

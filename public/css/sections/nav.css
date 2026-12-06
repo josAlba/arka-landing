@@ -52,6 +52,25 @@
   letter-spacing: -0.01em;
 }
 .nav__brand img { border-radius: 7px; }
+@media (pointer: coarse) {
+  .nav__brand { min-height: 44px; }
+  .nav__toggle { width: 44px; height: 44px; }
+}
+
+/* Producto junto a la marca: «Arka · suite / Backup / Git», igual en las tres páginas. */
+.nav__word {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-1);
+  background: var(--bg-2);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
 
 .nav__menu {
   display: none;
@@ -65,13 +84,15 @@
 .nav__actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .nav__gh { display: none; }
 
-/* Enlace a la suite desde las landings de producto. */
+/* Enlace a la suite desde las landings de producto: primero y con flecha de vuelta. */
 .nav__suite { color: var(--fg-2); }
+.nav__suite::before { content: '←'; margin-right: 0.4em; }
 
 /* El botón de descarga ya lleva a la sección: no duplicamos espacio. */
 @media (min-width: 900px) and (max-width: 1099px) {
   .nav__inner { gap: 16px; }
   .nav__menu a { padding-inline: 9px; }
+  .nav__suite { display: none; }
 }
 
 .nav__toggle {

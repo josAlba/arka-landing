@@ -26,6 +26,9 @@
 
 .dl-card__help { margin-top: auto; border-top: 1px solid var(--border-1); padding-top: 12px; font-size: var(--text-sm); color: var(--fg-2); }
 .dl-card__help summary { cursor: pointer; color: var(--fg-1); font-weight: 500; }
+@media (pointer: coarse) {
+  .dl-card__help summary { padding-block: 11px; }
+}
 .dl-card__help p { margin-top: 10px; }
 .dl-card__help pre {
   margin: 10px 0 0;

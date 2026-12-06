@@ -166,6 +166,8 @@ No abras `index.html` con `file://`: los módulos ES no cargan.
 - Prefijo por módulo (`.hero__title`, `.dl-card`) para que una hoja no pise a otra. BEM ligero.
 - Animaciones con `transform`/`opacity`, y **todas** desactivadas o reducidas con `@media (prefers-reduced-motion: reduce)` (como hace la app: líneas fijas, sin partículas).
 - Tema oscuro por defecto (como Arka); el tema claro sigue `prefers-color-scheme: light` con los tokens claros de la app.
+- **Header único:** las tres páginas usan el mismo marcado de nav: `nav__mark` (icono) + `nav__name` («Arka») + `nav__word` (suite / Backup / Git). En los productos el menú empieza por `nav__suite` («← Suite Arka») y sigue con las secciones. Estilos solo en `sections/nav.css`.
+- **Transición entre páginas:** `base.css` activa `@view-transition` (solo sin `reduce`); el nav, el icono y la etiqueta de producto llevan `view-transition-name` y se enlazan entre páginas. Cada página lleva `<link rel="expect" href="#inicio" blocking="render">`. La entrada escalonada del hero de producto vive en `sections/hero.css`.
 
 ### 4.3 JavaScript
 - ES modules nativos, sin dependencias ni CDNs de scripts. Cada módulo exporta `init(root)` y no toca nada fuera de su `root`.

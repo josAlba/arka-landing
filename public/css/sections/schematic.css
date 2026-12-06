@@ -220,6 +220,15 @@
 .sch__dock-bar span { display: block; height: 100%; width: 39%; background: var(--line-active); border-radius: inherit; transition: width 0.4s linear; }
 .sch__dock-phase { color: var(--fg-2); min-width: 9ch; }
 .sch__dock-next { color: var(--fg-1); }
+.sch__dock-run > *:not(.sch__dock-bar) { white-space: nowrap; }
+
+/* Móvil: la barra de progreso pasa a su propia línea y nada se parte. */
+@media (max-width: 639px) {
+  .sch__dock { padding: 12px 16px; }
+  .sch__dock-run { flex-wrap: wrap; flex-basis: 100%; gap: 6px 10px; }
+  .sch__dock-bar { order: 5; flex: 1 0 100%; max-width: none; }
+  .sch__dock-phase { min-width: 0; margin-left: auto; }
+}
 
 /* ── Leyenda bajo la ventana ── */
 .sch__caption {

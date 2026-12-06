@@ -29,6 +29,8 @@
   <link rel="preconnect" href="https://api.github.com" crossorigin>
 
   <!-- Base -->
+  <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
+  <link rel="expect" href="#inicio" blocking="render">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components/buttons.css">
@@ -78,9 +80,10 @@
   <!-- ═══════════ Módulo: nav ═══════════ -->
   <header class="nav" data-module="nav">
     <div class="container nav__inner">
-      <a class="nav__brand" href="/git/" aria-label="Arka Git, inicio">
-        <img src="/assets/brand/arka-git-icon-256.webp" width="28" height="28" alt="">
-        <span>Arka Git</span>
+      <a class="nav__brand" href="#inicio" aria-label="Arka Git, inicio">
+        <img class="nav__mark" src="/assets/brand/arka-git-icon-256.webp" width="28" height="28" alt="">
+        <span class="nav__name">Arka</span>
+        <span class="nav__word">Git</span>
       </a>
       <nav class="nav__menu" id="nav-menu" aria-label="Principal">
         <a class="nav__suite" href="/">Suite Arka</a>
@@ -94,7 +97,7 @@
           <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
         </a>
         <a class="btn btn--primary btn--sm" href="#descargar">
-          Descargar <span class="btn__meta" data-version>v0.4.0</span>
+          Descargar <span class="btn__meta" data-version>v0.7.0</span>
         </a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
           <span></span><span></span>
@@ -109,7 +112,7 @@
       <div class="container hero__inner">
         <a class="hero__badge" href="https://github.com/josAlba/Arka-git/releases/latest" rel="noopener" data-release-link>
           <span class="chip chip--info"><span class="dot"></span>Nuevo</span>
-          <span><span data-version>v0.4.0</span> · worktrees, terminales y GitHub dentro de la app</span>
+          <span><span data-version>v0.7.0</span> · grafo inmersivo y asistente en su propia ventana</span>
           <svg aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <h1 class="hero__title" id="hero-title">
@@ -120,10 +123,10 @@
           Arka Git es un cliente git de escritorio que <strong>enseña lo que va a pasar antes de hacerlo</strong>: grafo de commits, operaciones guiadas, worktrees, terminales, GitHub y un asistente de IA que propone. Tú decides.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-mac-arm64.dmg" data-hero-download rel="noopener">
+          <a class="btn btn--primary" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-mac-arm64.dmg" data-hero-download rel="noopener">
             <svg aria-hidden="true"><use href="#i-download"/></svg>
             <span data-hero-label>Descargar Arka Git</span>
-            <span class="btn__meta" data-version>v0.4.0</span>
+            <span class="btn__meta" data-version>v0.7.0</span>
           </a>
           <a class="btn" href="https://github.com/josAlba/Arka-git" rel="noopener">
             <svg aria-hidden="true"><use href="#i-github"/></svg> Ver el código
@@ -153,7 +156,7 @@
             </div>
             <img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" fetchpriority="high" alt="Historial de Arka Git con grafo de commits por carriles, worktrees en pestañas y panel de archivos">
           </div>
-          <figcaption class="git-hero__caption" id="git-shot-caption">Arka Git 0.4.0 · historial con carriles, worktrees y panel de archivos</figcaption>
+          <figcaption class="git-hero__caption" id="git-shot-caption">Arka Git · historial con carriles, worktrees y panel de archivos</figcaption>
         </figure>
       </div>
     </section>
@@ -207,6 +210,7 @@
               <li>Mapa de actividad de 12 semanas y autores</li>
               <li><code>git blame</code> agrupado e historial de archivo con renombrados</li>
               <li>Panel de archivos por commit y fila WIP</li>
+              <li>Grafo inmersivo estilo metro: zoom, minimapa y filtros</li>
             </ul>
           </div>
           <a class="spot__shot" href="/assets/screenshots/git/historial.webp" data-lightbox="Historial con grafo de commits y worktrees">
@@ -238,7 +242,8 @@
               <li>PRs, checks, issues, notificaciones y «Mis repos»</li>
               <li>Crear repositorios y clonar desde la lista</li>
               <li>Chat con adjuntos: staged, unstaged, commit, rama, archivo, PR</li>
-              <li>Claves de IA en el llavero del sistema</li>
+              <li>Agente de solo lectura y modo Plan exportable a Markdown</li>
+              <li>Asistente redimensionable o en su propia ventana</li>
             </ul>
           </div>
           <a class="spot__shot" href="/assets/screenshots/git/github.webp" data-lightbox="GitHub: PRs, checks, revisores e issues">
@@ -351,6 +356,12 @@
             <figcaption>Historial con cambios pendientes</figcaption>
           </figure>
           <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/git/grafo-inmersivo.webp" data-lightbox="Grafo inmersivo estilo metro">
+              <img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Grafo inmersivo estilo metro con la tarjeta de un commit fijada">
+            </a>
+            <figcaption>Grafo inmersivo</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
             <a href="/assets/screenshots/git/proyectos.webp" data-lightbox="Proyectos con grupos y filtros">
               <img src="/assets/screenshots/git/proyectos.webp" width="1600" height="1000" loading="lazy" alt="Vista de proyectos de Arka Git con grupos, filtros y tarjetas">
             </a>
@@ -369,8 +380,8 @@
             <figcaption>GitHub</figcaption>
           </figure>
           <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/asistente.webp" data-lightbox="Asistente de IA con contexto del repositorio">
-              <img src="/assets/screenshots/git/asistente.webp" width="1600" height="1000" loading="lazy" alt="Panel del asistente de IA de Arka Git con contexto del repositorio">
+            <a href="/assets/screenshots/git/asistente-redimensionable.webp" data-lightbox="Asistente de IA acoplado y redimensionable">
+              <img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="Asistente IA de Arka Git acoplado y ensanchado junto al historial">
             </a>
             <figcaption>Asistente IA</figcaption>
           </figure>
@@ -451,7 +462,7 @@
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Descargar</p>
-          <h2 class="section__title" id="download-title">Arka Git <span data-version>v0.4.0</span> para tu sistema.</h2>
+          <h2 class="section__title" id="download-title">Arka Git <span data-version>v0.7.0</span> para tu sistema.</h2>
           <p class="section__lead">Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka-git/releases" rel="noopener">GitHub Releases</a>. <span class="download__live" data-release-status aria-live="polite"></span></p>
         </header>
 
@@ -464,14 +475,14 @@
             </div>
             <div class="git-dl">
               <div class="git-dl__row" data-asset-box>
-                <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-mac-arm64.dmg" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-mac-arm64.dmg</span>
+                <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-mac-arm64.dmg" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-mac-arm64.dmg</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>.dmg Apple Silicon</span></p>
               </div>
               <div class="git-dl__row" data-asset-box>
-                <a class="btn dl-card__btn" data-asset="macIntel" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-mac-x64.dmg" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-mac-x64.dmg</span>
+                <a class="btn dl-card__btn" data-asset="macIntel" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-mac-x64.dmg" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-mac-x64.dmg</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>.dmg Intel</span></p>
               </div>
@@ -491,14 +502,14 @@
             </div>
             <div class="git-dl">
               <div class="git-dl__row" data-asset-box>
-                <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-win-setup-x64.exe" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-win-setup-x64.exe</span>
+                <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-win-setup-x64.exe" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-win-setup-x64.exe</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>instalador x64</span></p>
               </div>
               <div class="git-dl__row" data-asset-box>
-                <a class="btn dl-card__btn" data-asset="winArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-win-setup-arm64.exe" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-win-setup-arm64.exe</span>
+                <a class="btn dl-card__btn" data-asset="winArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-win-setup-arm64.exe" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-win-setup-arm64.exe</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>instalador ARM64</span></p>
               </div>
@@ -517,38 +528,38 @@
             </div>
             <div class="git-dl">
               <div class="git-dl__row" data-asset-box>
-                <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-linux-x86_64.AppImage" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-linux-x86_64.AppImage</span>
+                <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-linux-x86_64.AppImage" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-linux-x86_64.AppImage</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>AppImage x86_64</span></p>
               </div>
               <div class="git-dl__row" data-asset-box>
-                <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-linux-amd64.deb" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-linux-amd64.deb</span>
+                <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-linux-amd64.deb" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-linux-amd64.deb</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>.deb x86_64</span></p>
               </div>
               <div class="git-dl__row" data-asset-box>
-                <a class="btn dl-card__btn" data-asset="rpm" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-linux-x86_64.rpm" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-linux-x86_64.rpm</span>
+                <a class="btn dl-card__btn" data-asset="rpm" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-linux-x86_64.rpm" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-linux-x86_64.rpm</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>.rpm x86_64</span></p>
               </div>
               <div class="git-dl__row" data-asset-box>
-                <a class="btn dl-card__btn" data-asset="appimageArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-linux-aarch64.AppImage" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-linux-aarch64.AppImage</span>
+                <a class="btn dl-card__btn" data-asset="appimageArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-linux-aarch64.AppImage" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-linux-aarch64.AppImage</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>AppImage ARM64</span></p>
               </div>
               <div class="git-dl__row" data-asset-box>
-                <a class="btn dl-card__btn" data-asset="debArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-linux-arm64.deb" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-linux-arm64.deb</span>
+                <a class="btn dl-card__btn" data-asset="debArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-linux-arm64.deb" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-linux-arm64.deb</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>.deb ARM64</span></p>
               </div>
               <div class="git-dl__row" data-asset-box>
-                <a class="btn dl-card__btn" data-asset="rpmArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.4.0/Arka-Git-0.4.0-linux-aarch64.rpm" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.4.0-linux-aarch64.rpm</span>
+                <a class="btn dl-card__btn" data-asset="rpmArm" href="https://github.com/josAlba/Arka-git/releases/download/v0.7.0/Arka-Git-0.7.0-linux-aarch64.rpm" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka-Git-0.7.0-linux-aarch64.rpm</span>
                 </a>
                 <p class="dl-card__meta mono"><span data-asset-size>.rpm ARM64</span></p>
               </div>
@@ -577,11 +588,11 @@ sudo apt install ./Arka-Git-*.deb</code></pre>
             <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka-git/releases" rel="noopener">Todas las releases <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
           <ol class="releases__list" data-releases-list>
-            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.4.0" rel="noopener"><b class="mono">v0.4.0</b><span>Worktrees, terminales, GitHub con PRs e issues, IA ampliada y conflictos en tres paneles</span><time datetime="2026-12-05">5 dic 2026</time><span class="chip chip--ok">Última</span></a></li>
-            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.3.0" rel="noopener"><b class="mono">v0.3.0</b><span>Rediseño visual completo, barra estilo GitKraken e identidad por pasos</span><time datetime="2026-12-04">4 dic 2026</time></a></li>
-            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.2.2" rel="noopener"><b class="mono">v0.2.2</b><span>Firma ad-hoc corregida en macOS y smoke test más estable</span><time datetime="2026-11-30">30 nov 2026</time></a></li>
-            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.2.1" rel="noopener"><b class="mono">v0.2.1</b><span>Ajustes de IA claros en Linux cuando no hay llavero del sistema</span><time datetime="2026-11-30">30 nov 2026</time></a></li>
-            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.2.0" rel="noopener"><b class="mono">v0.2.0</b><span>Arka Git pasa a Rust: Tauri 2 y Leptos, instaladores más pequeños</span><time datetime="2026-11-30">30 nov 2026</time></a></li>
+            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.7.0" rel="noopener"><b class="mono">v0.7.0</b><span>Asistente redimensionable o en ventana aparte y barra lateral plegable</span><time datetime="2026-12-06">6 dic 2026</time><span class="chip chip--ok">Última</span></a></li>
+            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.6.0" rel="noopener"><b class="mono">v0.6.0</b><span>Grafo inmersivo estilo metro, paneles redimensionables y nuevo logo</span><time datetime="2026-12-05">5 dic 2026</time></a></li>
+            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.5.1" rel="noopener"><b class="mono">v0.5.1</b><span>Agente interno de solo lectura y modo Plan con descarga Markdown</span><time datetime="2026-12-05">5 dic 2026</time></a></li>
+            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.5.0" rel="noopener"><b class="mono">v0.5.0</b><span>Memoria del repositorio en el chat, avatares en el grafo y columnas configurables</span><time datetime="2026-12-05">5 dic 2026</time></a></li>
+            <li><a href="https://github.com/josAlba/Arka-git/releases/tag/v0.4.1" rel="noopener"><b class="mono">v0.4.1</b><span>Diff de archivos en el centro, detección de gh y menú de perfil</span><time datetime="2026-12-05">5 dic 2026</time></a></li>
           </ol>
           <p class="releases__foot"><a class="link" href="https://github.com/josAlba/Arka-git/blob/main/CHANGELOG.md" rel="noopener">Leer el CHANGELOG completo</a></p>
         </div>

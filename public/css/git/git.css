@@ -13,19 +13,6 @@
   --nav-progress: linear-gradient(90deg, var(--git-accent), var(--git-accent-2));
 }
 
-/* ─────────── Nav ─────────── */
-.nav__suite { color: var(--fg-2); }
-.nav__suite::before { content: '← '; }
-
-@media (min-width: 900px) and (max-width: 1099px) {
-  .page--git .nav__suite { display: none; }
-}
-
-/* En 360 px el nombre «Arka Git» deja menos sitio: el botón va sin la versión. */
-@media (max-width: 479px) {
-  .page--git .nav__actions .btn__meta { display: none; }
-}
-
 /* ─────────── Hero ─────────── */
 .page--git .hero__title { max-width: 22ch; }
 
