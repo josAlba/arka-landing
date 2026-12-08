@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/css/db/db.css"
+        ],
+        "createdAt": "2026-12-08T09:44:45.934Z",
+        "reason": "Claude: franja superior de 3px en el marco de la ventana (no lateral), mismo patrón que .git-hero__window en git.css; refleja el degradado del logo"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "public/db/index.html"
+        ],
+        "createdAt": "2026-12-08T09:44:45.954Z",
+        "reason": "Claude: es el <img data-lightbox-img> del visor <dialog>, que gallery.js rellena al abrir; no se muestra vacío"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/db/index.html"
+        ],
+        "createdAt": "2026-12-08T09:44:45.971Z",
+        "reason": "Claude: franja superior de 3px de .db-hero__window, no lateral; mismo patrón que la landing de Git"
+      }
+    ]
+  }
+}

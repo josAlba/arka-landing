@@ -3,14 +3,15 @@
  * Reutiliza tokens, base, componentes y las hojas de sección de la landing principal.
  */
 
-/* Azul/violeta de Arka Git en lugar del verde de Arka Backup. */
+/* Violeta del logo de Arka Git en lugar del verde de Arka Backup. */
 .page--git {
-  --accent: var(--git-accent);
-  --line-active: var(--git-accent);
-  --line-active-glow: color-mix(in oklab, var(--git-accent) 40%, transparent);
-  --accent-fg: var(--git-accent-fg);
-  --hero-glow: color-mix(in oklab, var(--git-accent) 13%, transparent);
-  --nav-progress: linear-gradient(90deg, var(--git-accent), var(--git-accent-2));
+  --accent: var(--git-brand-accent);
+  --line-active: var(--git-brand-accent);
+  --line-active-glow: color-mix(in oklab, var(--git-brand-accent) 40%, transparent);
+  --accent-fg: var(--git-brand-accent-fg);
+  --tint-ok: color-mix(in oklab, var(--git-brand-accent) 12%, transparent);
+  --hero-glow: color-mix(in oklab, var(--git-brand-accent) 14%, transparent);
+  --nav-progress: linear-gradient(90deg, var(--git-brand-accent), var(--git-brand-accent-2));
 }
 
 /* ─────────── Hero ─────────── */

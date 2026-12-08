@@ -1,0 +1,120 @@
+/*
+ * Identidad y piezas propias de la landing de Arka DB.
+ * Del ámbar al rojo, como su logo. Reutiliza tokens, base, componentes y las hojas de sección.
+ */
+
+.page--db {
+  --accent: var(--db-accent);
+  --line-active: var(--db-accent);
+  --line-active-glow: color-mix(in oklab, var(--db-accent) 40%, transparent);
+  --accent-fg: var(--db-accent-fg);
+  --tint-ok: color-mix(in oklab, var(--db-accent) 12%, transparent);
+  --hero-glow: color-mix(in oklab, var(--db-accent) 13%, transparent);
+  --nav-progress: linear-gradient(90deg, var(--db-accent-2), var(--db-accent), var(--db-accent-3));
+}
+
+/* ─────────── Hero ─────────── */
+.page--db .hero__title { max-width: 20ch; }
+
+.db-engines {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+.db-engines li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-1);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.db-engines__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.engine-postgres { color: var(--engine-postgres); }
+.engine-mysql { color: var(--engine-mysql); }
+.engine-mariadb { color: var(--engine-mariadb); }
+.engine-sqlite { color: var(--engine-sqlite); }
+.engine-redis { color: var(--engine-redis); }
+.engine-influx { color: var(--engine-influx); }
+
+.db-hero__media { max-width: 1120px; }
+.db-hero__figure { margin: 0; }
+.db-hero__window { position: relative; }
+/* Franja cálida del logo: ámbar → naranja → rojo. */
+.db-hero__window::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(90deg, var(--db-accent-2), var(--db-accent), var(--db-accent-3));
+}
+.db-hero__window img { width: 100%; height: auto; }
+.db-hero__caption {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+/* ─────────── Motores y estado ─────────── */
+.db-status { list-style: none; display: grid; gap: 8px; }
+.db-status li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.db-status .chip { flex: none; min-width: 74px; justify-content: center; }
+.db-status .chip--ok { color: var(--db-ok); background: color-mix(in oklab, var(--db-ok) 12%, transparent); }
+
+/* Los metadatos de descarga son información útil: no bajamos de AA. */
+.page--db .dl-card__meta,
+.page--db .dl-card__head p,
+.page--db .download__note,
+.page--db .releases__list time,
+.page--db .hero__meta { color: var(--fg-2); }
+
+/* ─────────── Capturas ─────────── */
+.page--db .gallery { border-top: 1px solid var(--border-1); }
+
+/* ─────────── Descargas ─────────── */
+.db-download__grid { align-items: start; }
+@media (min-width: 640px) and (max-width: 899px) {
+  .db-download__grid .dl-card[data-platform="linux"] { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .db-download__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.db-dl { display: grid; gap: 10px; }
+.db-dl__row { display: grid; gap: 4px; min-width: 0; }
+.db-dl__row + .db-dl__row {
+  border-top: 1px solid var(--border-1);
+  padding-top: 10px;
+}
+.db-dl__row .dl-card__btn { width: 100%; min-width: 0; justify-content: flex-start; }
+.db-dl__row .dl-card__btn [data-asset-name] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page--db .dl-card.is-current {
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  box-shadow: var(--shadow-node), 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
+}

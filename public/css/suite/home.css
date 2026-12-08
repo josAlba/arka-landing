@@ -1,7 +1,7 @@
 /*
  * Portada de la suite Arka (raíz): Arka Backup + Arka Git.
  * Usa tokens y componentes compartidos; el color de cada producto sale de
- * --accent (verde) y --git-accent (azul).
+ * --accent (verde) y --git-accent (azul); Arka DB usa --db-accent en su ficha.
  */
 
 .suite-page { --nav-progress: var(--suite-gradient); }
@@ -220,6 +220,7 @@
 
 .suite-products__grid { display: grid; gap: 18px; }
 @media (min-width: 900px) { .suite-products__grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+@media (min-width: 1200px) { .suite-products__grid { grid-template-columns: repeat(3, 1fr); } }
 
 .product-panel {
   --product-accent: var(--accent);
@@ -233,14 +234,7 @@
 }
 .product-panel--git { --product-accent: var(--git-accent); }
 
-.product-panel--db {
-  --product-accent: var(--line-warn);
-  grid-column: 1 / -1;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-}
+.product-panel--db { --product-accent: var(--db-accent); }
 
 .product-panel__head {
   display: flex;
@@ -336,6 +330,7 @@
 .suite-download { border-top: 1px solid var(--border-1); }
 .suite-download__grid { display: grid; gap: 18px; }
 @media (min-width: 800px) { .suite-download__grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+@media (min-width: 1100px) { .suite-download__grid { grid-template-columns: repeat(3, 1fr); } }
 
 .suite-download__panel {
   --product-accent: var(--accent);
@@ -348,6 +343,7 @@
   background: color-mix(in oklab, var(--product-accent) 5%, var(--bg-1));
 }
 .suite-download__panel--git { --product-accent: var(--git-accent); }
+.suite-download__panel--db { --product-accent: var(--db-accent); }
 
 .suite-download__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .suite-download__head img { border-radius: 10px; flex: none; }

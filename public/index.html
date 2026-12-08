@@ -65,6 +65,7 @@
         <a href="#descargas">Descargas</a>
         <a href="/backup/">Arka Backup</a>
         <a href="/git/">Arka Git</a>
+        <a href="/db/">Arka DB</a>
       </nav>
       <div class="nav__actions">
         <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba" rel="noopener">
@@ -85,13 +86,13 @@
     <section class="suite-hero" id="inicio" data-module="hero" aria-labelledby="suite-title">
       <div class="container">
         <div class="suite-hero__inner">
-          <p class="suite-eyebrow"><span class="dot"></span>La suite Arka <span class="suite-eyebrow__tag mono">2 apps disponibles</span></p>
+          <p class="suite-eyebrow"><span class="dot"></span>La suite Arka <span class="suite-eyebrow__tag mono">3 apps disponibles</span></p>
           <h1 class="suite-hero__title" id="suite-title">
             Tus servidores y tu código,<br>
             <span class="suite-gradient">en las mismas manos.</span>
           </h1>
           <p class="suite-hero__lead">
-            <strong>Arka Backup</strong> cuida los backups de tus servidores. <strong>Arka Git</strong> te ayuda a entender y mover tu código. Dos apps locales, verificables y sin cuentas, con la misma forma de trabajar.
+            <strong>Arka Backup</strong> cuida los backups de tus servidores. <strong>Arka Git</strong> te ayuda a entender y mover tu código. <strong>Arka DB</strong> dibuja tus bases de datos. Tres apps locales, verificables y sin cuentas, con la misma forma de trabajar.
           </p>
           <div class="suite-hero__ctas">
             <a class="btn btn--primary" href="#productos">
@@ -117,7 +118,7 @@
                 <b>Arka Backup</b>
                 <span>Backups de servidores</span>
               </div>
-              <span class="chip chip--ok" data-suite-version="arka">v0.4.1</span>
+              <span class="chip chip--ok" data-suite-version="arka">v0.4.2</span>
             </div>
             <div class="suite-window__media">
               <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" alt="Esquema de Arka Backup con servidores, este equipo y los destinos" loading="lazy">
@@ -135,7 +136,7 @@
                 <b>Arka Git</b>
                 <span>Cliente git con IA</span>
               </div>
-              <span class="chip chip--info" data-suite-version="git">v0.7.0</span>
+              <span class="chip chip--info" data-suite-version="git">v0.9.0</span>
             </div>
             <div class="suite-window__media">
               <img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" alt="Historial de Arka Git con grafo de commits y worktrees" loading="lazy">
@@ -180,7 +181,7 @@
               <a class="btn" href="/backup/#descargar">Descargar</a>
             </div>
             <p class="product-panel__foot">
-              <span data-suite-version="arka">v0.4.1</span> ·
+              <span data-suite-version="arka">v0.4.2</span> ·
               <a class="link" data-suite-release-link="arka" href="https://github.com/josAlba/Arka/releases/latest" rel="noopener">Notas de la versión</a>
             </p>
           </article>
@@ -206,22 +207,35 @@
               <a class="btn" href="/git/#descargar">Descargar</a>
             </div>
             <p class="product-panel__foot">
-              <span data-suite-version="git">v0.7.0</span> ·
+              <span data-suite-version="git">v0.9.0</span> ·
               <a class="link" data-suite-release-link="git" href="https://github.com/josAlba/Arka-git/releases/latest" rel="noopener">Notas de la versión</a>
             </p>
           </article>
 
-          <article class="product-panel product-panel--db card">
+          <article class="product-panel product-panel--db card" data-reveal>
             <div class="product-panel__head">
               <img src="/assets/brand/arka-db-icon-256.webp" width="44" height="44" alt="" loading="lazy">
               <div>
                 <h3>Arka DB</h3>
-                <p>Próximamente</p>
+                <p>Gestor de bases de datos visual</p>
               </div>
+              <span class="chip chip--warn">En desarrollo</span>
             </div>
-            <a class="btn" href="https://github.com/josAlba/Arka-db" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-github"/></svg> Ver Arka DB en GitHub
-            </a>
+            <p>Tus servidores en un mapa y tus tablas en un grafo. Hoy sirve para conectarse y explorar la estructura de las bases.</p>
+            <ul class="product-panel__list">
+              <li>PostgreSQL, MySQL, MariaDB, SQLite, Redis e InfluxDB</li>
+              <li>Conexiones en cuatro pasos con TLS y túnel SSH</li>
+              <li>Grafo de tablas con relaciones 1:1, 1:N y N:M</li>
+              <li>IA opcional que solo ve el esquema</li>
+            </ul>
+            <div class="product-panel__actions">
+              <a class="btn btn--primary" href="/db/">Ver Arka DB <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn" href="/db/#descargar">Descargar</a>
+            </div>
+            <p class="product-panel__foot">
+              <span data-suite-version="db">v0.2.0</span> ·
+              <a class="link" data-suite-release-link="db" href="https://github.com/josAlba/Arka-db/releases/tag/v0.2.0" rel="noopener">Notas de la versión</a>
+            </p>
           </article>
         </div>
       </div>
@@ -290,7 +304,7 @@
                 <h3>Arka Backup</h3>
                 <p>Backups de servidores</p>
               </div>
-              <span class="chip chip--ok" data-suite-version="arka">v0.4.1</span>
+              <span class="chip chip--ok" data-suite-version="arka">v0.4.2</span>
             </div>
             <p>Bases de datos y ficheros, con destinos propios y restauración verificada.</p>
             <div class="suite-download__actions">
@@ -306,12 +320,28 @@
                 <h3>Arka Git</h3>
                 <p>Cliente git con IA</p>
               </div>
-              <span class="chip chip--info" data-suite-version="git">v0.7.0</span>
+              <span class="chip chip--info" data-suite-version="git">v0.9.0</span>
             </div>
             <p>Grafo, worktrees, terminales, GitHub y un asistente opcional.</p>
             <div class="suite-download__actions">
               <a class="btn btn--primary" href="/git/#descargar"><svg aria-hidden="true"><use href="#i-download"/></svg> Descargar Arka Git</a>
               <a class="btn btn--ghost" href="/git/">Ver la landing</a>
+            </div>
+          </article>
+
+          <article class="suite-download__panel suite-download__panel--db card" data-reveal>
+            <div class="suite-download__head">
+              <img src="/assets/brand/arka-db-icon-256.webp" width="44" height="44" alt="" loading="lazy">
+              <div>
+                <h3>Arka DB</h3>
+                <p>Bases de datos, a la vista</p>
+              </div>
+              <span class="chip chip--warn" data-suite-version="db">v0.2.0</span>
+            </div>
+            <p>Mapa de servidores, grafo de tablas y un asistente opcional. Versión preliminar.</p>
+            <div class="suite-download__actions">
+              <a class="btn btn--primary" href="/db/#descargar"><svg aria-hidden="true"><use href="#i-download"/></svg> Descargar Arka DB</a>
+              <a class="btn btn--ghost" href="/db/">Ver la landing</a>
             </div>
           </article>
         </div>
@@ -326,18 +356,20 @@
   <footer class="footer" data-module="footer">
     <div class="container footer__inner">
       <div class="footer__oss">
-        <h2>Dos apps. Código abierto.</h2>
-        <p>Arka Backup y Arka Git están escritas en Rust con Tauri 2. La misma licencia, el mismo cuidado por la accesibilidad y las mismas ganas de explicar lo que hacen.</p>
+        <h2>Tres apps. Código abierto.</h2>
+        <p>Arka Backup, Arka Git y Arka DB están escritas en Rust con Tauri 2. La misma licencia, el mismo cuidado por la accesibilidad y las mismas ganas de explicar lo que hacen.</p>
         <div class="footer__links">
           <a class="btn btn--sm" href="https://github.com/josAlba/Arka" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Arka Backup</a>
           <a class="btn btn--sm" href="https://github.com/josAlba/Arka-git" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Arka Git</a>
+          <a class="btn btn--sm" href="https://github.com/josAlba/Arka-db" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Arka DB</a>
           <a class="btn btn--sm btn--ghost" href="/backup/">Producto de backups</a>
           <a class="btn btn--sm btn--ghost" href="/git/">Producto de Git</a>
+          <a class="btn btn--sm btn--ghost" href="/db/">Producto de bases de datos</a>
         </div>
       </div>
       <div class="footer__bottom">
         <a class="nav__brand" href="/"><img src="/assets/brand/arka-suite-icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>Arka</span><span class="nav__word">suite</span></a>
-        <p class="dim">GPL-3.0 · Arka Backup · Arka Git · <a class="link" href="https://github.com/josAlba/arka-landing" rel="noopener">Código de esta web</a></p>
+        <p class="dim">GPL-3.0 · Arka Backup · Arka Git · Arka DB · <a class="link" href="https://github.com/josAlba/arka-landing" rel="noopener">Código de esta web</a></p>
       </div>
     </div>
   </footer>

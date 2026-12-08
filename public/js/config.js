@@ -4,7 +4,7 @@
 export const REPO = 'josAlba/Arka';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=8`;
-export const FALLBACK_VERSION = 'v0.4.1';
+export const FALLBACK_VERSION = 'v0.4.2';
 
 // Instalador de cada tarjeta de descarga (data-asset) → patrón del fichero en la release.
 export const ASSETS = {
@@ -16,6 +16,7 @@ export const ASSETS = {
 
 // Resumen de cada versión (el cuerpo de las releases solo trae instrucciones de instalación).
 export const RELEASE_SUMMARIES = {
+  'v0.4.2': 'macOS ya no pide permiso al llavero varias veces seguidas e icono con la rejilla de Apple',
   'v0.4.1': 'La programación sigue la zona horaria del sistema y el bastión SFTP funciona en terminal, git y bases de datos',
   'v0.4.0': 'Logo nuevo, SFTP por bastión, llavero único en macOS y arranque mucho más ligero',
   'v0.3.3': 'Copias SFTP mucho más rápidas en webs grandes, unidades de red en Windows y tamaño real de las bases MySQL',

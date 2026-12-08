@@ -48,6 +48,26 @@
   --lane-6: #ff9e64;
   --lane-7: #73daca;
 
+  /* Color de cada producto, tomado de su logo (solo en su landing; la portada no cambia). */
+  --backup-accent: #2cd3e1;      /* cian del logo (#04cbd3 → #42f3f9) */
+  --backup-accent-2: #3b8ee8;    /* azul del logo (#0056ad), aclarado para fondo oscuro */
+  --backup-accent-fg: #03161a;
+  --git-brand-accent: #9d87f7;        /* violeta del logo (#5735cd), aclarado para fondo oscuro */
+  --git-brand-accent-2: #c4b5fd;
+  --git-brand-accent-fg: #140b33;
+  --db-accent: #ff7a18;          /* brand-500 de Arka DB (logo ámbar → rojo) */
+  --db-accent-2: #ffb020;        /* ámbar del logo */
+  --db-accent-3: #e5484d;        /* rojo del logo */
+  --db-accent-fg: #1f0d02;
+  --db-ok: #2fbf71;              /* --ok de Arka DB */
+  /* Motores en Arka DB (docs/brand/tokens.css de Arka-db) */
+  --engine-postgres: #4c8dff;
+  --engine-mysql: #f29111;
+  --engine-mariadb: #b57edc;
+  --engine-sqlite: #4db6ac;
+  --engine-redis: #e5484d;
+  --engine-influx: #c08a5a;
+
   /* Derivados */
   --accent-fg: #04120c;
   --border-1: color-mix(in oklab, var(--fg-1) 8%, transparent);
@@ -105,7 +125,7 @@
     --fg-3: #6b7486;
     --line-active: #0e9f6e;
     --line-active-glow: #0e9f6e40;
-    --line-warn: #b7791f;
+    --line-warn: #8a5a0f;
     --line-err: #dc2626;
     --line-off: #c5cad3;
     --accent: #0e9f6e;
@@ -127,6 +147,17 @@
     --lane-6: #d9480f;
     --lane-7: #087f5b;
     --accent-fg: #ffffff;
+    --backup-accent: #0a69b4;
+    --backup-accent-2: #04889e;
+    --backup-accent-fg: #ffffff;
+    --git-brand-accent: #5735cd;
+    --git-brand-accent-2: #7c3aed;
+    --git-brand-accent-fg: #ffffff;
+    --db-accent: #a83c00;
+    --db-accent-2: #a15c00;
+    --db-accent-3: #b21e1e;
+    --db-accent-fg: #ffffff;
+    --db-ok: #0b6b39;
     --shadow-node: 0 1px 2px #0e121814, 0 8px 24px -12px #0e121833;
     --shadow-float: 0 1px 2px #0e121814, 0 24px 48px -16px #0e121840;
     --mac-body: color-mix(in oklab, var(--fg-1) 14%, var(--bg-2));

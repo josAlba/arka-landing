@@ -46,11 +46,13 @@
   <link rel="stylesheet" href="/css/sections/security.css">
   <link rel="stylesheet" href="/css/sections/download.css">
   <link rel="stylesheet" href="/css/sections/footer.css">
+  <!-- Identidad de Arka Backup (colores del logo) -->
+  <link rel="stylesheet" href="/css/backup/backup.css">
 
   <script type="module" src="/js/nav-boot.js"></script>
   <script type="module" src="/js/main.js"></script>
 </head>
-<body>
+<body class="page--backup">
   <!-- Iconos (sprite) -->
   <svg width="0" height="0" class="sr-only" aria-hidden="true">
     <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
@@ -95,7 +97,7 @@
           <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
         </a>
         <a class="btn btn--primary btn--sm" href="#descargar">
-          Descargar <span class="btn__meta" data-version>v0.4.1</span>
+          Descargar <span class="btn__meta" data-version>v0.4.2</span>
         </a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
           <span></span><span></span>
@@ -110,7 +112,7 @@
       <div class="container hero__inner">
         <a class="hero__badge" href="https://github.com/josAlba/Arka/releases/latest" rel="noopener" data-release-link>
           <span class="chip chip--ok"><span class="dot"></span>Nuevo</span>
-          <span><span data-version>v0.4.1</span> · SFTP a través de un bastión y llavero único en macOS</span>
+          <span><span data-version>v0.4.2</span> · el llavero de macOS ya no pregunta una y otra vez</span>
           <svg aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <h1 class="hero__title" id="hero-title">
@@ -121,10 +123,10 @@
           Arka copia las <strong>bases de datos</strong> y los <strong>ficheros</strong> de tus servidores, los comprime, los verifica y los guarda como versiones en <strong>tus destinos</strong>: este equipo, un disco, un NAS o la nube, cifradas si quieres. Y todo se ve en un esquema vivo.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_universal.dmg" data-hero-download rel="noopener">
+          <a class="btn btn--primary" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_universal.dmg" data-hero-download rel="noopener">
             <svg aria-hidden="true"><use href="#i-download"/></svg>
             <span data-hero-label>Descargar Arka</span>
-            <span class="btn__meta" data-version>v0.4.1</span>
+            <span class="btn__meta" data-version>v0.4.2</span>
           </a>
           <a class="btn" href="https://github.com/josAlba/Arka" rel="noopener">
             <svg aria-hidden="true"><use href="#i-github"/></svg> Ver el código
@@ -622,7 +624,7 @@
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Descargar</p>
-          <h2 class="section__title" id="download-title">Arka <span data-version>v0.4.1</span> para tu sistema.</h2>
+          <h2 class="section__title" id="download-title">Arka <span data-version>v0.4.2</span> para tu sistema.</h2>
           <p class="section__lead">Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka/releases" rel="noopener">GitHub Releases</a>, cada uno con su suma SHA-256. <span class="download__live" data-release-status aria-live="polite"></span></p>
         </header>
 
@@ -633,10 +635,10 @@
               <div><h3>macOS</h3><p class="dim">13+ · Apple Silicon e Intel</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_universal.dmg" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.1_universal.dmg</span>
+            <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_universal.dmg" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_universal.dmg</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>.dmg universal</span> · <a class="link" data-asset-sha="mac" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_universal.dmg.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>.dmg universal</span> · <a class="link" data-asset-sha="mac" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_universal.dmg.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Primera vez que lo abres</summary>
               <p>Arrastra Arka a <em>Aplicaciones</em>. La primera vez: clic derecho → <strong>Abrir</strong> → <strong>Abrir</strong>. Si dice que «está dañada»:</p>
@@ -651,10 +653,10 @@
               <div><h3>Windows</h3><p class="dim">10/11 · x64</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_x64-setup.exe" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.1_x64-setup.exe</span>
+            <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_x64-setup.exe" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_x64-setup.exe</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>instalador por usuario</span> · <a class="link" data-asset-sha="win" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_x64-setup.exe.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>instalador por usuario</span> · <a class="link" data-asset-sha="win" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_x64-setup.exe.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Primera vez que lo abres</summary>
               <p>Si aparece SmartScreen, pulsa <strong>Más información</strong> → <strong>Ejecutar de todas formas</strong>. No pide permisos de administrador.</p>
@@ -667,10 +669,10 @@
               <div><h3>Linux · AppImage</h3><p class="dim">x64 · cualquier distribución</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_amd64.AppImage" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.1_amd64.AppImage</span>
+            <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.AppImage" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_amd64.AppImage</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>AppImage</span> · <a class="link" data-asset-sha="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_amd64.AppImage.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>AppImage</span> · <a class="link" data-asset-sha="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.AppImage.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Cómo ejecutarlo</summary>
               <pre><code>chmod +x Arka_*_amd64.AppImage
@@ -685,10 +687,10 @@
               <div><h3>Linux · .deb</h3><p class="dim">x64 · Debian, Ubuntu y derivadas</p></div>
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
-            <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_amd64.deb" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.1_amd64.deb</span>
+            <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.deb" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_amd64.deb</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>paquete .deb</span> · <a class="link" data-asset-sha="deb" href="https://github.com/josAlba/Arka/releases/download/v0.4.1/Arka_0.4.1_amd64.deb.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span data-asset-size>paquete .deb</span> · <a class="link" data-asset-sha="deb" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.deb.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Cómo instalarlo</summary>
               <pre><code>sudo apt install ./Arka_*_amd64.deb</code></pre>
@@ -711,11 +713,11 @@
             <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/releases" rel="noopener">Todas las releases <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
           <ol class="releases__list" data-releases-list>
-            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.4.1" rel="noopener"><b class="mono">v0.4.1</b><span>La programación sigue la zona horaria del sistema y el bastión SFTP funciona en terminal, git y bases de datos</span><time datetime="2026-12-06">6 dic 2026</time><span class="chip chip--ok">Última</span></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.4.2" rel="noopener"><b class="mono">v0.4.2</b><span>macOS ya no pide permiso al llavero varias veces seguidas e icono con la rejilla de Apple</span><time datetime="2026-12-06">6 dic 2026</time><span class="chip chip--ok">Última</span></a></li>
+            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.4.1" rel="noopener"><b class="mono">v0.4.1</b><span>La programación sigue la zona horaria del sistema y el bastión SFTP funciona en terminal, git y bases de datos</span><time datetime="2026-12-06">6 dic 2026</time></a></li>
             <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.4.0" rel="noopener"><b class="mono">v0.4.0</b><span>Logo nuevo, SFTP por bastión, llavero único en macOS y arranque mucho más ligero</span><time datetime="2026-12-06">6 dic 2026</time></a></li>
             <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.3.3" rel="noopener"><b class="mono">v0.3.3</b><span>Copias SFTP mucho más rápidas en webs grandes, unidades de red en Windows y tamaño real de las bases MySQL</span><time datetime="2026-12-05">5 dic 2026</time></a></li>
             <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.3.2" rel="noopener"><b class="mono">v0.3.2</b><span>Alta de servidores guiada, restauración segura por defecto y certificados TLS fijados en las bases de datos</span><time datetime="2026-12-01">1 dic 2026</time></a></li>
-            <li><a href="https://github.com/josAlba/Arka/releases/tag/v0.3.1" rel="noopener"><b class="mono">v0.3.1</b><span>Copias incrementales deduplicadas, arka-restore y límite de ancho de banda</span><time datetime="2026-11-30">30 nov 2026</time></a></li>
           </ol>
           <p class="releases__foot"><a class="link" href="https://github.com/josAlba/Arka/blob/main/CHANGELOG.md" rel="noopener">Leer el CHANGELOG completo</a></p>
         </div>
@@ -738,6 +740,7 @@ cd Arka/ui &amp;&amp; pnpm install &amp;&amp; pnpm tauri build</code></pre>
           <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/issues" rel="noopener">Reportar un problema</a>
           <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka/blob/main/SECURITY.md" rel="noopener">Seguridad</a>
           <a class="btn btn--sm btn--ghost" href="/git/"><svg aria-hidden="true"><use href="#i-git"/></svg> Arka Git</a>
+          <a class="btn btn--sm btn--ghost" href="/db/"><svg aria-hidden="true"><use href="#i-db"/></svg> Arka DB</a>
           <a class="btn btn--sm btn--ghost" href="/">Suite Arka</a>
         </div>
       </div>

@@ -12,3 +12,7 @@
 /git-releases https://github.com/josAlba/Arka-git/releases     302
 /git-latest   https://github.com/josAlba/Arka-git/releases/latest 302
 /git-changelog https://github.com/josAlba/Arka-git/blob/main/CHANGELOG.md 302
+/db           /db/                                             301
+/arka-db      /db/                                             301
+/db-releases  https://github.com/josAlba/Arka-db/releases      302
+/db-changelog https://github.com/josAlba/Arka-db/blob/main/CHANGELOG.md 302

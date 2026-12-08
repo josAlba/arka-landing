@@ -1,5 +1,5 @@
 // Punto de entrada de la portada de la suite: aparición al hacer scroll
-// y versiones en vivo de Arka Backup y Arka Git. El nav va en nav-boot.js.
+// y versiones en vivo de Arka Backup, Arka Git y Arka DB. El nav va en nav-boot.js.
 
 import * as reveal from '/js/modules/reveal.js';
 import * as versions from './versions.js';

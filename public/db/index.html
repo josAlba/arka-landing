@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arka DB — El gestor de bases de datos que se ve</title>
+  <meta name="description" content="Arka DB es un gestor de bases de datos visual y local escrito en Rust: tus servidores en un mapa y tus tablas en un grafo. PostgreSQL, MySQL, MariaDB, SQLite, Redis e InfluxDB. Gratis y de código abierto.">
+  <link rel="canonical" href="https://arka-dev.com/db/">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://arka-dev.com/db/">
+  <meta property="og:title" content="Arka DB — El gestor de bases de datos que se ve">
+  <meta property="og:description" content="Tus servidores en un mapa, tus tablas en un grafo. Una app de escritorio local, escrita en Rust, gratis y de código abierto.">
+  <meta property="og:image" content="https://arka-dev.com/assets/brand/og-db.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/arka-db-icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/arka-db-apple-touch-icon.png">
+  <link rel="manifest" href="/db/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+
+  <!-- Base -->
+  <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
+  <link rel="expect" href="#inicio" blocking="render">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/cards.css">
+  <!-- Módulos reutilizados -->
+  <link rel="stylesheet" href="/css/sections/nav.css">
+  <link rel="stylesheet" href="/css/sections/hero.css">
+  <link rel="stylesheet" href="/css/sections/flow.css">
+  <link rel="stylesheet" href="/css/sections/features.css">
+  <link rel="stylesheet" href="/css/sections/sources.css">
+  <link rel="stylesheet" href="/css/sections/gallery.css">
+  <link rel="stylesheet" href="/css/sections/security.css">
+  <link rel="stylesheet" href="/css/sections/download.css">
+  <link rel="stylesheet" href="/css/sections/footer.css">
+  <!-- Identidad y piezas propias de Arka DB -->
+  <link rel="stylesheet" href="/css/db/db.css">
+
+  <script type="module" src="/js/nav-boot.js"></script>
+  <script type="module" src="/js/db/main.js"></script>
+</head>
+<body class="page--db">
+  <!-- Iconos (sprite) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-pr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.8a1 1 0 0 1 2 0l1 5.6a2 2 0 0 0 1.6 1.6l5.6 1a1 1 0 0 1 0 2l-5.6 1a2 2 0 0 0-1.6 1.6l-1 5.6a1 1 0 0 1-2 0l-1-5.6a2 2 0 0 0-1.6-1.6l-5.6-1a1 1 0 0 1 0-2l5.6-1a2 2 0 0 0 1.6-1.6z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 2.2a2 2 0 0 0-1.7 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0l8.6-3.9a1 1 0 0 0 0-1.8Z"/><path d="m22 17.7-9.2 4.1a2 2 0 0 1-1.6 0L2 17.7M22 12.7l-9.2 4.1a2 2 0 0 1-1.6 0L2 12.7"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 21 9.6-9.6M7.5 15.5l2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"/><circle cx="15.5" cy="7.5" r="5.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.7.7l3.6 3.6A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2Z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.13 1.74-3.15 1.82-3.2-.99-1.45-2.54-1.65-3.09-1.67-1.31-.13-2.57.78-3.24.78-.67 0-1.7-.76-2.8-.74-1.44.02-2.77.84-3.51 2.13-1.5 2.6-.38 6.44 1.07 8.55.71 1.03 1.56 2.19 2.67 2.15 1.07-.04 1.48-.69 2.77-.69 1.3 0 1.66.69 2.79.67 1.15-.02 1.88-1.05 2.59-2.08.82-1.19 1.15-2.35 1.17-2.41-.03-.01-2.24-.86-2.24-3.49zM14.24 6.35c.59-.71.99-1.71.88-2.7-.85.03-1.88.57-2.49 1.28-.55.63-1.03 1.64-.9 2.62.95.07 1.92-.48 2.51-1.2z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.4 10.4 4.4v7.1H3zM11.3 4.3 21 3v8.5h-9.7zM3 12.4h7.4v7.2L3 18.6zM11.3 12.4H21V21l-9.7-1.3z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.5 1.8-3.5 4.2 0 1.6-.6 2.6-1.6 4-1.2 1.6-2.2 3.7-1.7 5.6"/><path d="M12 3c2.2 0 3.5 1.8 3.5 4.2 0 1.6.6 2.6 1.6 4 1.2 1.6 2.2 3.7 1.7 5.6"/><path d="M4.5 18c1 .2 2.3-.3 3 .6.8 1 1.2 2.4 2.3 2.4h4.4c1.1 0 1.5-1.4 2.3-2.4.7-.9 2-.4 3-.6"/><path d="M10.3 8.2h.01M13.7 8.2h.01M10.8 10.6c.7.5 1.7.5 2.4 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="6" height="6" rx="1.2"/><rect x="15.5" y="3" width="6" height="6" rx="1.2"/><rect x="15.5" y="15" width="6" height="6" rx="1.2"/><path d="M8.5 12h3.5V6h3.5M12 12v6h3.5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ═══════════ Módulo: nav ═══════════ -->
+  <header class="nav" data-module="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="#inicio" aria-label="Arka DB, inicio">
+        <img class="nav__mark" src="/assets/brand/arka-db-icon-256.webp" width="28" height="28" alt="">
+        <span class="nav__name">Arka</span>
+        <span class="nav__word">DB</span>
+      </a>
+      <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+        <a class="nav__suite" href="/">Suite Arka</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#seguridad">Seguridad</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba/Arka-db" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+        </a>
+        <a class="btn btn--primary btn--sm" href="#descargar">
+          Descargar <span class="btn__meta" data-version>v0.2.0</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ═══════════ Módulo: hero ═══════════ -->
+    <section class="hero db-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <a class="hero__badge" href="https://github.com/josAlba/Arka-db/releases/tag/v0.2.0" rel="noopener" data-release-link>
+          <span class="chip chip--warn"><span class="dot"></span>En desarrollo</span>
+          <span><span data-version>v0.2.0</span> · primera versión con instaladores</span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <h1 class="hero__title" id="hero-title">
+          El gestor de bases de datos<br>
+          <span class="hero__accent">que se ve.</span>
+        </h1>
+        <p class="hero__lead">
+          Tus servidores en un mapa, tus tablas en un grafo. Arka DB es una <strong>app de escritorio local, escrita en Rust</strong>, para conectarte a tus bases y entender su estructura de un vistazo.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_aarch64.dmg" data-hero-download rel="noopener">
+            <svg aria-hidden="true"><use href="#i-download"/></svg>
+            <span data-hero-label>Descargar Arka DB</span>
+            <span class="btn__meta" data-version>v0.2.0</span>
+          </a>
+          <a class="btn" href="https://github.com/josAlba/Arka-db" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-github"/></svg> Ver el código
+          </a>
+        </div>
+        <p class="hero__meta">
+          Gratis y de código abierto (GPL-3.0) · macOS, Windows y Linux · <a class="link" href="#descargar">Todas las descargas</a>
+        </p>
+        <ul class="db-engines" aria-label="Motores compatibles">
+          <li><span class="db-engines__dot engine-postgres"></span>PostgreSQL</li>
+          <li><span class="db-engines__dot engine-mysql"></span>MySQL</li>
+          <li><span class="db-engines__dot engine-mariadb"></span>MariaDB</li>
+          <li><span class="db-engines__dot engine-sqlite"></span>SQLite</li>
+          <li><span class="db-engines__dot engine-redis"></span>Redis</li>
+          <li><span class="db-engines__dot engine-influx"></span>InfluxDB 2</li>
+        </ul>
+      </div>
+
+      <div class="container db-hero__media">
+        <figure class="db-hero__figure" aria-labelledby="db-shot-caption">
+          <div class="window db-hero__window">
+            <div class="window__bar" aria-hidden="true">
+              <div class="window__lights"><span></span><span></span><span></span></div>
+              <div class="window__tabs">
+                <span aria-current="page">Inicio</span><span>Conexiones</span><span>Grafo</span><span>Asistente</span>
+              </div>
+            </div>
+            <img src="/assets/screenshots/db/server-map.webp" width="1600" height="1000" fetchpriority="high" alt="Inicio de Arka DB: mapa con una tarjeta por servidor, su estado, latencia y bases de datos">
+          </div>
+          <figcaption class="db-hero__caption" id="db-shot-caption">Arka DB · cada servidor con su estado, latencia y bases de datos</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: flow ═══════════ -->
+    <section class="section flow" id="como-funciona" data-module="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Cómo funciona</p>
+          <h2 class="section__title" id="flow-title">Del servidor a la tabla en tres pasos.</h2>
+          <p class="section__lead">Conecta, mira el mapa y entra en una base. Arka DB dibuja lo que hay sin que tengas que escribir una consulta.</p>
+        </header>
+        <ol class="flow__steps">
+          <li class="flow__step" data-reveal>
+            <span class="flow__num mono">01</span>
+            <h3>Conecta en cuatro pasos</h3>
+            <p>Motor, datos de conexión, aspecto y prueba. Con TLS, túnel SSH y un color e icono propios para reconocer cada conexión.</p>
+            <ul class="flow__tags"><li>Motor</li><li>Datos</li><li>Aspecto</li><li>Prueba</li></ul>
+          </li>
+          <li class="flow__step" data-reveal>
+            <span class="flow__num mono">02</span>
+            <h3>Míralo todo de un vistazo</h3>
+            <p>La pantalla de inicio muestra cada servidor con su estado, latencia y bases de datos. Con cinco conexiones o más, las tarjetas se compactan.</p>
+            <ul class="flow__tags"><li>Estado</li><li>Latencia</li><li>Bases</li></ul>
+          </li>
+          <li class="flow__step" data-reveal>
+            <span class="flow__num mono">03</span>
+            <h3>Entra en el esquema</h3>
+            <p>Pulsa una base y verás sus tablas y relaciones como un grafo, con la cardinalidad de cada una.</p>
+            <ul class="flow__tags"><li>1:1</li><li>1:N</li><li>N:M</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: features ═══════════ -->
+    <section class="section features" id="funciones" data-module="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Funciones</p>
+          <h2 class="section__title" id="features-title">Tus bases, dibujadas.</h2>
+          <p class="section__lead">Hoy Arka DB sirve para conectarse y explorar la estructura. El editor SQL y la edición de datos llegarán en próximas versiones.</p>
+        </header>
+
+        <div class="spot" data-reveal>
+          <div class="spot__text">
+            <h3>Todo de un vistazo</h3>
+            <p>La pantalla de inicio muestra cada servidor con su estado, latencia y bases de datos, sin líneas entre ellos. A partir de cinco conexiones las tarjetas se compactan para que sigan cabiendo.</p>
+            <ul class="spot__list">
+              <li>Tarjeta animada por servidor</li>
+              <li>Conexiones de producción marcadas como <strong>solo lectura</strong></li>
+              <li>Árbol: entorno → conexión → bases → tablas → columnas</li>
+              <li>Zoom del mapa hacia el grafo de la base</li>
+            </ul>
+          </div>
+          <a class="spot__shot" href="/assets/screenshots/db/server-map-many.webp" data-lightbox="Diez conexiones en tarjetas compactas">
+            <img src="/assets/screenshots/db/server-map-many.webp" width="1600" height="1000" loading="lazy" alt="Inicio de Arka DB con diez conexiones en tarjetas compactas">
+          </a>
+        </div>
+
+        <div class="spot spot--flip" data-reveal>
+          <div class="spot__text">
+            <h3>El esquema como grafo</h3>
+            <p>Pulsa una base y entra en ella: tablas y relaciones con cardinalidad <code>1:1</code>, <code>1:N</code> y <code>N:M</code>. La tabla elegida se pinta en naranja intenso, sus relacionadas en naranja suave y el resto en gris. La columna izquierda la despliega a la vez.</p>
+            <ul class="spot__list">
+              <li>Claves primarias y foráneas en cada tabla</li>
+              <li>Tamaño de tabla en MySQL, MariaDB y PostgreSQL</li>
+              <li><kbd>Esc</kbd> quita la selección o vuelve al mapa</li>
+            </ul>
+          </div>
+          <a class="spot__shot" href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Grafo del esquema con la tabla orders seleccionada">
+            <img src="/assets/screenshots/db/schema-graph.webp" width="1600" height="1000" loading="lazy" alt="Grafo del esquema en Arka DB con la tabla orders seleccionada y sus relaciones 1:N">
+          </a>
+        </div>
+
+        <div class="spot" data-reveal>
+          <div class="spot__text">
+            <h3>Un asistente que solo ve el esquema</h3>
+            <p>El asistente de IA es opcional y no hace ninguna llamada hasta que lo configuras con tu clave de OpenRouter y un modelo. Propone; no ejecuta: las respuestas son sugerencias que tú revisas.</p>
+            <ul class="spot__list">
+              <li>Se envía tu mensaje y los nombres, tipos y claves de las tablas</li>
+              <li>No se envían filas, contraseñas ni direcciones de servidores</li>
+              <li>Puedes ver el contexto antes de enviar</li>
+              <li>Un círculo estima cuánto contexto del modelo usas</li>
+            </ul>
+          </div>
+          <a class="spot__shot" href="/assets/screenshots/db/assistant.webp" data-lightbox="Asistente IA junto al grafo">
+            <img src="/assets/screenshots/db/assistant.webp" width="1600" height="1000" loading="lazy" alt="Asistente IA de Arka DB proponiendo SQL junto al grafo del esquema">
+          </a>
+        </div>
+
+        <h3 class="features__subtitle" data-reveal>Siempre a mano</h3>
+        <div class="features__grid">
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-plug"/></svg>Conexiones</h4>
+            <ul>
+              <li>Asistente en cuatro pasos para los seis motores</li>
+              <li>TLS y túnel SSH</li>
+              <li>Contraseña guardada en el llavero del sistema</li>
+              <li>Color e icono propios por conexión</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-map"/></svg>Inicio y árbol</h4>
+            <ul>
+              <li>Mapa animado con estado y latencia</li>
+              <li>Tarjetas compactas a partir de cinco conexiones</li>
+              <li>Árbol de entorno, conexión, bases, tablas y columnas</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-graph"/></svg>Grafo de tablas</h4>
+            <ul>
+              <li>Relaciones <code>1:1</code>, <code>1:N</code> y <code>N:M</code></li>
+              <li>Foco en la tabla elegida y sus relacionadas</li>
+              <li>Zoom y ajuste a la vista</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-search"/></svg>Búsqueda global</h4>
+            <ul>
+              <li>Salta a cualquier conexión, base o tabla</li>
+              <li><kbd>Ctrl/⌘ K</kbd> desde cualquier pantalla</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-bell"/></svg>Avisos y perfil</h4>
+            <ul>
+              <li>Las conexiones que no responden, con el motivo</li>
+              <li>Nombre local y avatar de Gravatar opcional</li>
+            </ul>
+          </article>
+          <article class="feat card" data-reveal>
+            <h4><svg aria-hidden="true"><use href="#i-spark"/></svg>Asistente IA opcional</h4>
+            <ul>
+              <li>OpenRouter, con la clave en el llavero</li>
+              <li><kbd>Ctrl/⌘ I</kbd> abre o cierra; <kbd>Ctrl/⌘ Intro</kbd> envía</li>
+              <li>Credenciales redactadas antes de enviar</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: sources (motores y estado) ═══════════ -->
+    <section class="section sources" id="compatibilidad" data-module="sources" aria-labelledby="sources-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Motores y estado</p>
+          <h2 class="section__title" id="sources-title">Qué conecta hoy y qué viene.</h2>
+          <p class="section__lead">Arka DB está en desarrollo. Esto es lo que ya funciona y lo que está previsto, tal como lo cuenta el README.</p>
+        </header>
+        <div class="sources__grid">
+          <div class="sources__col" data-reveal>
+            <h3>Disponibles</h3>
+            <ul class="sources__list">
+              <li>PostgreSQL · TLS · SSH</li><li>MySQL · TLS · SSH</li><li>MariaDB · TLS · SSH</li><li>SQLite · archivo local</li><li>Redis · AUTH · TLS · SSH</li><li>InfluxDB 2 · token</li>
+            </ul>
+          </div>
+          <div class="sources__col" data-reveal>
+            <h3>Previstos (v1.x)</h3>
+            <ul class="sources__list">
+              <li>SQL Server</li><li>MongoDB</li>
+            </ul>
+          </div>
+          <div class="sources__col" data-reveal>
+            <h3>Hoja de ruta</h3>
+            <ul class="db-status">
+              <li><span class="chip chip--ok">Hecho</span>Fundaciones</li>
+              <li><span class="chip chip--warn">En curso</span>Mapa de inicio y árbol</li>
+              <li><span class="chip chip--warn">En curso</span>Grafo: filtros, layouts y exportación</li>
+              <li><span class="chip chip--warn">En curso</span>Conexiones: editar, borrar, grupos y favoritos</li>
+              <li><span class="chip chip--warn">En curso</span>Asistente: streaming y otros proveedores</li>
+              <li><span class="chip">Previsto</span>Editor SQL y resultados</li>
+              <li><span class="chip">Previsto</span>Edición de datos, DDL y migraciones</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: gallery ═══════════ -->
+    <section class="section gallery" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Capturas</p>
+          <h2 class="section__title" id="gallery-title">Así se ve Arka DB.</h2>
+          <p class="section__lead">Capturas de la interfaz real con datos de ejemplo. Pulsa para ampliar; están también en el <a class="link" href="https://github.com/josAlba/Arka-db/tree/main/docs/screenshots" rel="noopener">repositorio</a>.</p>
+        </header>
+        <div class="gallery__grid" data-gallery>
+          <figure class="shot shot--wide" data-reveal>
+            <a href="/assets/screenshots/db/server-map.webp" data-lightbox="Inicio: una tarjeta por servidor">
+              <img src="/assets/screenshots/db/server-map.webp" width="1600" height="1000" loading="lazy" alt="Inicio de Arka DB con una tarjeta animada por servidor">
+            </a>
+            <figcaption>Inicio</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Grafo del esquema">
+              <img src="/assets/screenshots/db/schema-graph.webp" width="1600" height="1000" loading="lazy" alt="Grafo de tablas de Arka DB con relaciones y cardinalidad">
+            </a>
+            <figcaption>Grafo del esquema</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/db/new-connection.webp" data-lightbox="Nueva conexión: elegir motor">
+              <img src="/assets/screenshots/db/new-connection.webp" width="1600" height="1000" loading="lazy" alt="Asistente de nueva conexión de Arka DB en el paso de elegir motor">
+            </a>
+            <figcaption>Nueva conexión</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/db/server-map-many.webp" data-lightbox="Diez conexiones en tarjetas compactas">
+              <img src="/assets/screenshots/db/server-map-many.webp" width="1600" height="1000" loading="lazy" alt="Mapa de Arka DB con diez conexiones en tarjetas compactas">
+            </a>
+            <figcaption>Muchas conexiones</figcaption>
+          </figure>
+          <figure class="shot" data-reveal>
+            <a href="/assets/screenshots/db/assistant.webp" data-lightbox="Asistente IA">
+              <img src="/assets/screenshots/db/assistant.webp" width="1600" height="1000" loading="lazy" alt="Asistente IA de Arka DB proponiendo SQL junto al grafo">
+            </a>
+            <figcaption>Asistente IA</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <dialog class="lightbox" data-lightbox-dialog aria-label="Captura ampliada">
+        <form method="dialog" class="lightbox__bar">
+          <p class="lightbox__title" data-lightbox-title></p>
+          <span class="lightbox__count mono" data-lightbox-count></span>
+          <button class="btn btn--sm btn--ghost" type="button" data-lightbox-prev aria-label="Anterior">←</button>
+          <button class="btn btn--sm btn--ghost" type="button" data-lightbox-next aria-label="Siguiente">→</button>
+          <button class="btn btn--sm" value="close" aria-label="Cerrar">Cerrar</button>
+        </form>
+        <img data-lightbox-img alt="">
+      </dialog>
+    </section>
+
+    <!-- ═══════════ Módulo: security ═══════════ -->
+    <section class="section security" id="seguridad" data-module="security" aria-labelledby="security-title">
+      <div class="container security__inner">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Seguridad y privacidad</p>
+          <h2 class="section__title" id="security-title">Tus datos se quedan en tu máquina.</h2>
+          <p class="section__lead">Sin cuentas de Arka ni telemetría. La app es local y el asistente, opcional.</p>
+        </header>
+        <ul class="security__list">
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-key"/></svg>
+            <h3>Credenciales en el llavero</h3>
+            <p>Las contraseñas, frases de paso y claves de API se guardan en el llavero del sistema.</p>
+          </li>
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-lock"/></svg>
+            <h3>Producción en solo lectura</h3>
+            <p>Las conexiones de producción se abren en solo lectura.</p>
+          </li>
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-eye"/></svg>
+            <h3>Sin telemetría</h3>
+            <p>Gravatar solo se consulta si escribes tu correo en el perfil.</p>
+          </li>
+          <li data-reveal>
+            <svg aria-hidden="true"><use href="#i-spark"/></svg>
+            <h3>La IA solo ve el esquema</h3>
+            <p>Nunca filas, valores por defecto, contraseñas ni direcciones. Y nunca ejecuta nada por su cuenta.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════ Módulo: download ═══════════ -->
+    <section class="section download" id="descargar" data-module="download" aria-labelledby="download-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__eyebrow">Descargar</p>
+          <h2 class="section__title" id="download-title">Arka DB <span data-version>v0.2.0</span> para tu sistema.</h2>
+          <p class="section__lead">Versión preliminar. Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka-db/releases" rel="noopener">GitHub Releases</a>. <span class="download__live" data-release-status aria-live="polite"></span></p>
+        </header>
+
+        <div class="download__grid db-download__grid">
+          <article class="dl-card card" data-platform="mac" data-reveal>
+            <div class="dl-card__head">
+              <svg aria-hidden="true"><use href="#i-apple"/></svg>
+              <div><h3>macOS</h3><p class="dim">Apple Silicon e Intel</p></div>
+              <span class="chip chip--ok dl-card__you">Tu sistema</span>
+            </div>
+            <div class="db-dl">
+              <div class="db-dl__row" data-asset-box>
+                <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_aarch64.dmg" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_aarch64.dmg</span>
+                </a>
+                <p class="dl-card__meta mono"><span data-asset-size>.dmg Apple Silicon</span></p>
+              </div>
+              <div class="db-dl__row" data-asset-box>
+                <a class="btn dl-card__btn" data-asset="macIntel" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_x64.dmg" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_x64.dmg</span>
+                </a>
+                <p class="dl-card__meta mono"><span data-asset-size>.dmg Intel</span></p>
+              </div>
+            </div>
+            <details class="dl-card__help">
+              <summary>Primera vez que lo abres</summary>
+              <p>Arrastra Arka DB a <em>Aplicaciones</em>. El instalador no está firmado: si macOS avisa, ve a <strong>Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente</strong>.</p>
+            </details>
+          </article>
+
+          <article class="dl-card card" data-platform="win" data-reveal>
+            <div class="dl-card__head">
+              <svg aria-hidden="true"><use href="#i-windows"/></svg>
+              <div><h3>Windows</h3><p class="dim">x64</p></div>
+              <span class="chip chip--ok dl-card__you">Tu sistema</span>
+            </div>
+            <div class="db-dl">
+              <div class="db-dl__row" data-asset-box>
+                <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_x64-setup.exe" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_x64-setup.exe</span>
+                </a>
+                <p class="dl-card__meta mono"><span data-asset-size>instalador x64</span></p>
+              </div>
+              <div class="db-dl__row" data-asset-box>
+                <a class="btn dl-card__btn" data-asset="msi" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_x64_en-US.msi" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_x64_en-US.msi</span>
+                </a>
+                <p class="dl-card__meta mono"><span data-asset-size>.msi x64</span></p>
+              </div>
+            </div>
+            <details class="dl-card__help">
+              <summary>Primera vez que lo abres</summary>
+              <p>El instalador no está firmado. Si aparece SmartScreen, pulsa <strong>Más información</strong> → <strong>Ejecutar de todas formas</strong>.</p>
+            </details>
+          </article>
+
+          <article class="dl-card card" data-platform="linux" data-reveal>
+            <div class="dl-card__head">
+              <svg aria-hidden="true"><use href="#i-linux"/></svg>
+              <div><h3>Linux</h3><p class="dim">x86_64</p></div>
+              <span class="chip chip--ok dl-card__you">Tu sistema</span>
+            </div>
+            <div class="db-dl">
+              <div class="db-dl__row" data-asset-box>
+                <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_amd64.AppImage" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_amd64.AppImage</span>
+                </a>
+                <p class="dl-card__meta mono"><span data-asset-size>AppImage x86_64</span></p>
+              </div>
+              <div class="db-dl__row" data-asset-box>
+                <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_amd64.deb" rel="noopener">
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_amd64.deb</span>
+                </a>
+                <p class="dl-card__meta mono"><span data-asset-size>.deb x86_64</span></p>
+              </div>
+            </div>
+            <details class="dl-card__help">
+              <summary>Cómo instalarlo</summary>
+              <pre><code>chmod +x Arka.DB_*.AppImage
+./Arka.DB_*.AppImage
+
+sudo apt install ./Arka.DB_*.deb</code></pre>
+              <p>Necesita las bibliotecas de WebKitGTK. Para túneles SSH, un cliente <code>ssh</code>.</p>
+            </details>
+          </article>
+        </div>
+
+        <p class="download__note">
+          Comprueba la descarga con <a class="link" data-asset="sums" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/SHA256SUMS" rel="noopener"><code>SHA256SUMS</code></a>. Los instaladores no están firmados, así que el sistema pedirá confirmación al abrirlos.
+        </p>
+        <p class="download__note">
+          Limitaciones conocidas de v0.2.0: aún no se pueden editar ni borrar conexiones, «Verificar certificado» TLS no funciona a través de un túnel SSH y el asistente no responde en streaming.
+        </p>
+
+        <div class="releases" data-reveal>
+          <div class="releases__head">
+            <h3>Versiones publicadas</h3>
+            <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka-db/releases" rel="noopener">Todas las releases <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+          <ol class="releases__list" data-releases-list>
+            <li><a href="https://github.com/josAlba/Arka-db/releases/tag/v0.2.0" rel="noopener"><b class="mono">v0.2.0</b><span>Primera versión con instaladores: conexiones, inicio animado, grafo y asistente</span><span class="chip chip--ok">Última</span><time datetime="2026-12-08">8 dic 2026</time></a></li>
+          </ol>
+          <p class="releases__foot"><a class="link" href="https://github.com/josAlba/Arka-db/blob/main/CHANGELOG.md" rel="noopener">Leer el CHANGELOG completo</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ Módulo: footer ═══════════ -->
+  <footer class="footer" data-module="footer">
+    <div class="container footer__inner">
+      <div class="footer__oss">
+        <h2>Código abierto, escrito en Rust.</h2>
+        <p>Arka DB es Tauri 2 + Rust + Leptos: la interfaz es Rust compilado a WASM y habla con el motor por un contrato IPC tipado. Sin JVM, JDBC, Node ni TypeScript. Licencia GPL-3.0.</p>
+        <pre class="footer__code"><code><span class="dim"># ejecutar desde el código</span>
+git clone https://github.com/josAlba/Arka-db
+rustup target add wasm32-unknown-unknown
+cargo install trunk --locked
+cd Arka-db/ui &amp;&amp; trunk serve     <span class="dim"># en otra terminal:</span>
+cargo run -p arka-db-app</code></pre>
+        <div class="footer__links">
+          <a class="btn btn--sm" href="https://github.com/josAlba/Arka-db" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Repositorio</a>
+          <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka-db/issues" rel="noopener">Reportar un problema</a>
+          <a class="btn btn--sm btn--ghost" href="/backup/"><svg aria-hidden="true"><use href="#i-db"/></svg> Arka Backup</a>
+          <a class="btn btn--sm btn--ghost" href="/git/"><svg aria-hidden="true"><use href="#i-git"/></svg> Arka Git</a>
+          <a class="btn btn--sm btn--ghost" href="/">Suite Arka</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <a class="nav__brand" href="/db/"><img src="/assets/brand/arka-db-icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>Arka DB</span></a>
+        <p class="dim">GPL-3.0 · Parte de la suite Arka · <a class="link" href="https://github.com/josAlba/arka-landing" rel="noopener">Código de esta web</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

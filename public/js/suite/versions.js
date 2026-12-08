@@ -19,7 +19,9 @@ function writeCache(data) {
 async function fetchOne(source) {
   const res = await fetch(source.api, { headers: { Accept: 'application/vnd.github+json' } });
   if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-  const json = await res.json();
+  const body = await res.json();
+  const json = Array.isArray(body) ? body[0] : body; // la lista /releases (Arka DB) o /releases/latest
+  if (!json) throw new Error('sin releases');
   return { key: source.key, tag: json.tag_name, url: json.html_url, date: json.published_at };
 }
 

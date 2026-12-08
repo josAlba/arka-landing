@@ -1,0 +1,13 @@
+/*
+ * Identidad de la landing de Arka Backup: el cian → azul de su logo
+ * en lugar del verde genérico. Solo redefine tokens; las piezas viven en sections/.
+ */
+.page--backup {
+  --accent: var(--backup-accent);
+  --line-active: var(--backup-accent);
+  --line-active-glow: color-mix(in oklab, var(--backup-accent) 40%, transparent);
+  --accent-fg: var(--backup-accent-fg);
+  --tint-ok: color-mix(in oklab, var(--backup-accent) 12%, transparent);
+  --hero-glow: color-mix(in oklab, var(--backup-accent) 11%, transparent);
+  --nav-progress: linear-gradient(90deg, var(--backup-accent), var(--backup-accent-2));
+}
