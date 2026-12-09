@@ -38,3 +38,20 @@
   font-size: var(--text-sm);
 }
 .footer__bottom .dim { color: var(--fg-3); }
+
+.footer__author {
+  color: var(--db-accent);
+  font-weight: 700;
+}
+.footer__author span {
+  color: var(--git-brand-accent);
+}
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .footer__author span {
+      background: linear-gradient(110deg, var(--backup-accent), var(--git-brand-accent));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
