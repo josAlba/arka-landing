@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arka Backup — Backups de bases de datos y ficheros</title>
-  <meta name="description" content="Arka copia las bases de datos y los ficheros de tus servidores a tu equipo, los verifica, los cifra y los guarda en tus destinos, con un esquema animado en vivo. Gratis y de código abierto para macOS, Windows y Linux.">
+  <title>Arka Backup — Copias de seguridad de bases de datos y archivos</title>
+  <meta name="description" content="Copia las bases de datos y los archivos de tus servidores, verifica cada copia y cífrala antes de guardarla. Gratis para Windows, macOS y Linux.">
   <link rel="canonical" href="https://arka-dev.com/backup/">
   <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://arka-dev.com/backup/">
-  <meta property="og:title" content="Arka Backup — Backups de bases de datos y ficheros">
-  <meta property="og:description" content="Bases de datos y ficheros de tus servidores, copiados a tu equipo y a tus destinos, con un esquema animado en vivo. macOS, Windows y Linux.">
+  <meta property="og:title" content="Arka Backup — Copias de seguridad de bases de datos y archivos">
+  <meta property="og:description" content="Copia las bases de datos y los archivos de tus servidores, verifica cada copia y cífrala antes de guardarla. Gratis para Windows, macOS y Linux.">
   <meta property="og:image" content="https://arka-dev.com/assets/brand/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
@@ -23,10 +23,6 @@
   <link rel="apple-touch-icon" href="/assets/brand/arka-apple-touch-icon.png">
   <link rel="manifest" href="/backup/site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
-  <link rel="preconnect" href="https://api.github.com" crossorigin>
 
   <!-- Base -->
   <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
@@ -46,12 +42,76 @@
   <link rel="stylesheet" href="/css/sections/gallery.css">
   <link rel="stylesheet" href="/css/sections/security.css">
   <link rel="stylesheet" href="/css/sections/download.css">
-  <link rel="stylesheet" href="/css/sections/footer.css">
   <!-- Identidad de Arka Backup (colores del logo) -->
   <link rel="stylesheet" href="/css/backup/backup.css">
 
+  <link rel="modulepreload" href="/js/modules/nav.js">
   <script type="module" src="/js/nav-boot.js"></script>
   <script type="module" src="/js/main.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://arka-dev.com/backup/#webpage",
+      "url": "https://arka-dev.com/backup/",
+      "name": "Arka Backup — Copias de seguridad de bases de datos y archivos",
+      "description": "Copia las bases de datos y los archivos de tus servidores, verifica cada copia y cífrala antes de guardarla. Gratis para Windows, macOS y Linux.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://arka-dev.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://arka-dev.com/backup/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://arka-dev.com/backup/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://arka-dev.com/backup/#app",
+      "name": "Arka Backup",
+      "url": "https://arka-dev.com/backup/",
+      "description": "Copia las bases de datos y los archivos de tus servidores, verifica cada copia y cífrala antes de guardarla. Gratis para Windows, macOS y Linux.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "image": "https://arka-dev.com/assets/brand/arka-icon-512.png",
+      "screenshot": "https://arka-dev.com/assets/screenshots/16x-schematic-destinations.webp",
+      "sameAs": "https://github.com/josAlba/Arka",
+      "downloadUrl": "https://github.com/josAlba/Arka/releases",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://arka-dev.com/backup/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Arka Suite",
+          "item": "https://arka-dev.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Arka Backup",
+          "item": "https://arka-dev.com/backup/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="page--backup">
   <!-- Iconos (sprite) -->
@@ -734,6 +794,7 @@
   </main>
 
   <!-- ═══════════ Módulo: footer ═══════════ -->
+  <link rel="stylesheet" href="/css/sections/footer.css">
   <footer class="footer" data-module="footer">
     <div class="container footer__inner">
       <div class="footer__oss">

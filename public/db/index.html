@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arka DB — El gestor de bases de datos que se ve</title>
-  <meta name="description" content="Arka DB es un gestor de bases de datos visual y local escrito en Rust: tus servidores en un mapa y tus tablas en un grafo. PostgreSQL, MySQL, MariaDB, SQLite, Redis e InfluxDB. Gratis y de código abierto.">
+  <title>Arka DB — Gestor visual de bases de datos con mapa de servidores</title>
+  <meta name="description" content="Explora tus servidores en un mapa y las relaciones entre tablas en un grafo. Arka DB es un gestor local de código abierto para PostgreSQL, MySQL, MariaDB y SQLite.">
   <link rel="canonical" href="https://arka-dev.com/db/">
   <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://arka-dev.com/db/">
-  <meta property="og:title" content="Arka DB — El gestor de bases de datos que se ve">
-  <meta property="og:description" content="Tus servidores en un mapa, tus tablas en un grafo. Una app de escritorio local, escrita en Rust, gratis y de código abierto.">
+  <meta property="og:title" content="Arka DB — Gestor visual de bases de datos con mapa de servidores">
+  <meta property="og:description" content="Explora tus servidores en un mapa y las relaciones entre tablas en un grafo. Arka DB es un gestor local de código abierto para PostgreSQL, MySQL, MariaDB y SQLite.">
   <meta property="og:image" content="https://arka-dev.com/assets/brand/og-db.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
@@ -23,10 +23,6 @@
   <link rel="apple-touch-icon" href="/assets/brand/arka-db-apple-touch-icon.png">
   <link rel="manifest" href="/db/site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
-  <link rel="preconnect" href="https://api.github.com" crossorigin>
 
   <!-- Base -->
   <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
@@ -45,12 +41,76 @@
   <link rel="stylesheet" href="/css/sections/gallery.css">
   <link rel="stylesheet" href="/css/sections/security.css">
   <link rel="stylesheet" href="/css/sections/download.css">
-  <link rel="stylesheet" href="/css/sections/footer.css">
   <!-- Identidad y piezas propias de Arka DB -->
   <link rel="stylesheet" href="/css/db/db.css">
 
+  <link rel="modulepreload" href="/js/modules/nav.js">
   <script type="module" src="/js/nav-boot.js"></script>
   <script type="module" src="/js/db/main.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://arka-dev.com/db/#webpage",
+      "url": "https://arka-dev.com/db/",
+      "name": "Arka DB — Gestor visual de bases de datos con mapa de servidores",
+      "description": "Explora tus servidores en un mapa y las relaciones entre tablas en un grafo. Arka DB es un gestor local de código abierto para PostgreSQL, MySQL, MariaDB y SQLite.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://arka-dev.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://arka-dev.com/db/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://arka-dev.com/db/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://arka-dev.com/db/#app",
+      "name": "Arka DB",
+      "url": "https://arka-dev.com/db/",
+      "description": "Explora tus servidores en un mapa y las relaciones entre tablas en un grafo. Arka DB es un gestor local de código abierto para PostgreSQL, MySQL, MariaDB y SQLite.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "image": "https://arka-dev.com/assets/brand/arka-db-icon-512.png",
+      "screenshot": "https://arka-dev.com/assets/screenshots/db/schema-graph.webp",
+      "sameAs": "https://github.com/josAlba/Arka-db",
+      "downloadUrl": "https://github.com/josAlba/Arka-db/releases",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://arka-dev.com/db/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Arka Suite",
+          "item": "https://arka-dev.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Arka DB",
+          "item": "https://arka-dev.com/db/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="page--db">
   <!-- Iconos (sprite) -->
@@ -560,6 +620,7 @@ sudo apt install ./Arka.DB_*.deb</code></pre>
   </main>
 
   <!-- ═══════════ Módulo: footer ═══════════ -->
+  <link rel="stylesheet" href="/css/sections/footer.css">
   <footer class="footer" data-module="footer">
     <div class="container footer__inner">
       <div class="footer__oss">

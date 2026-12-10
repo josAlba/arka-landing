@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arka Git — Cliente git visual, guiado y con IA</title>
-  <meta name="description" content="Arka Git es un cliente git de escritorio visual, guiado y con IA: grafo de commits, worktrees, terminales, GitHub, conflictos en tres paneles y asistente opcional. Gratis y de código abierto para macOS, Windows y Linux.">
+  <title>Arka Git — Cliente Git visual con grafo de commits e IA</title>
+  <meta name="description" content="Revisa cambios, sigue ramas y gestiona worktrees y pull requests de GitHub desde un cliente Git de escritorio con asistente de IA opcional.">
   <link rel="canonical" href="https://arka-dev.com/git/">
   <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://arka-dev.com/git/">
-  <meta property="og:title" content="Arka Git — Cliente git visual, guiado y con IA">
-  <meta property="og:description" content="Grafo de commits, worktrees, terminales, GitHub y una IA que propone; tú decides. Escrito en Rust, gratis y de código abierto.">
+  <meta property="og:title" content="Arka Git — Cliente Git visual con grafo de commits e IA">
+  <meta property="og:description" content="Revisa cambios, sigue ramas y gestiona worktrees y pull requests de GitHub desde un cliente Git de escritorio con asistente de IA opcional.">
   <meta property="og:image" content="https://arka-dev.com/assets/brand/og-git.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
@@ -23,10 +23,6 @@
   <link rel="apple-touch-icon" href="/assets/brand/arka-git-apple-touch-icon.png">
   <link rel="manifest" href="/git/site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
-  <link rel="preconnect" href="https://api.github.com" crossorigin>
 
   <!-- Base -->
   <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
@@ -44,12 +40,76 @@
   <link rel="stylesheet" href="/css/sections/gallery.css">
   <link rel="stylesheet" href="/css/sections/security.css">
   <link rel="stylesheet" href="/css/sections/download.css">
-  <link rel="stylesheet" href="/css/sections/footer.css">
   <!-- Identidad y piezas propias de Arka Git -->
   <link rel="stylesheet" href="/css/git/git.css">
 
+  <link rel="modulepreload" href="/js/modules/nav.js">
   <script type="module" src="/js/nav-boot.js"></script>
   <script type="module" src="/js/git/main.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://arka-dev.com/git/#webpage",
+      "url": "https://arka-dev.com/git/",
+      "name": "Arka Git — Cliente Git visual con grafo de commits e IA",
+      "description": "Revisa cambios, sigue ramas y gestiona worktrees y pull requests de GitHub desde un cliente Git de escritorio con asistente de IA opcional.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://arka-dev.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://arka-dev.com/git/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://arka-dev.com/git/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://arka-dev.com/git/#app",
+      "name": "Arka Git",
+      "url": "https://arka-dev.com/git/",
+      "description": "Revisa cambios, sigue ramas y gestiona worktrees y pull requests de GitHub desde un cliente Git de escritorio con asistente de IA opcional.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "image": "https://arka-dev.com/assets/brand/arka-git-icon-512.png",
+      "screenshot": "https://arka-dev.com/assets/screenshots/git/historial.webp",
+      "sameAs": "https://github.com/josAlba/Arka-git",
+      "downloadUrl": "https://github.com/josAlba/Arka-git/releases",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://arka-dev.com/git/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Arka Suite",
+          "item": "https://arka-dev.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Arka Git",
+          "item": "https://arka-dev.com/git/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body class="page--git">
   <!-- Iconos (sprite) -->
@@ -626,6 +686,7 @@ sudo apt install ./Arka-Git-*.deb</code></pre>
   </main>
 
   <!-- ═══════════ Módulo: footer ═══════════ -->
+  <link rel="stylesheet" href="/css/sections/footer.css">
   <footer class="footer" data-module="footer">
     <div class="container footer__inner">
       <div class="footer__oss">

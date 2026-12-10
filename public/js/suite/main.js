@@ -3,13 +3,11 @@
 
 import * as reveal from '/js/modules/reveal.js';
 import * as showcase from './showcase.js';
-import * as versions from './versions.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
 const modules = [
   [showcase, '.suite-hero'],
-  [versions, 'body'],
   [reveal, 'body'],
 ];
 
@@ -22,3 +20,16 @@ for (const [mod, selector] of modules) {
     console.error(`[arka suite] fallo al iniciar ${selector}`, err);
   }
 }
+
+// Las versiones ya están en el HTML. GitHub se consulta tras la carga inicial.
+async function refreshVersions() {
+  try {
+    const versions = await import('./versions.js');
+    await versions.init(document.body);
+  } catch (err) {
+    console.warn('[arka suite] se mantienen las versiones publicadas', err);
+  }
+}
+
+if (document.readyState === 'complete') refreshVersions();
+else window.addEventListener('load', refreshVersions, { once: true });

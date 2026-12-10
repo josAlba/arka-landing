@@ -24,6 +24,9 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
   async function fetchReleases() {
     const cached = readCache();
     if (cached) return cached;
+    if (document.readyState !== 'complete') {
+      await new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+    }
     const res = await fetch(releasesApi, { headers: { Accept: 'application/vnd.github+json' } });
     if (!res.ok) throw new Error(`GitHub API ${res.status}`);
     const json = await res.json();
@@ -111,7 +114,7 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
         status.innerHTML = '';
         const a = document.createElement('a');
         a.className = 'link';
-        a.href = `${repoUrl}/releases/latest`;
+        a.href = `${repoUrl}/releases`;
         a.textContent = 'Comprueba la última versión en GitHub';
         status.append(a, '.');
       }
