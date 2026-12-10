@@ -71,6 +71,7 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = r.url;
+      a.target = '_blank';
       a.rel = 'noopener';
 
       const tag = document.createElement('b');
@@ -115,6 +116,8 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
         const a = document.createElement('a');
         a.className = 'link';
         a.href = `${repoUrl}/releases`;
+        a.target = '_blank';
+        a.rel = 'noopener';
         a.textContent = 'Comprueba la última versión en GitHub';
         status.append(a, '.');
       }
