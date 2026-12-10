@@ -96,7 +96,7 @@
 }
 
 .nav__toggle {
-  display: inline-grid;
+  display: none;
   place-content: center;
   gap: 5px;
   width: 40px; height: 40px;
@@ -110,6 +110,24 @@
 .nav__toggle span { display: block; width: 16px; height: 1.5px; background: var(--fg-1); transition: transform 0.2s; }
 .nav__toggle[aria-expanded='true'] span:first-child { transform: translateY(3.25px) rotate(45deg); }
 .nav__toggle[aria-expanded='true'] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+
+/* Hasta que el menú sea interactivo, sus enlaces quedan en el flujo de la página. */
+@media (width < 900px) {
+  .nav:not(.is-ready) { position: relative; height: auto; }
+  .nav:not(.is-ready) .nav__inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding-block: 8px;
+  }
+  .nav:not(.is-ready) .nav__menu {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    order: 1;
+  }
+  .nav.is-ready .nav__toggle { display: inline-grid; }
+}
 
 /* Menú móvil desplegado */
 .nav.is-open .nav__menu {
@@ -162,29 +180,4 @@
   }
   .nav.is-open .nav__menu a { padding: 6px 12px; }
   .nav__toggle { display: none; }
-}
-
-.nav__menu .nav__product {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-@media (min-width: 900px) and (max-width: 1099px) {
-  .nav__inner:has(.nav__product) .nav__gh { display: none; }
-}
-
-@media (min-width: 900px) {
-  .nav__menu:has(.nav__product) {
-    align-items: center;
-  }
-  .nav__menu:has(.nav__product) > a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    white-space: nowrap;
-  }
-  .nav__product img {
-    flex: none;
-  }
 }

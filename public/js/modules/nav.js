@@ -14,14 +14,23 @@ export function init(root) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   };
-  toggle.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
+  toggle.addEventListener('click', () => {
+    const open = !root.classList.contains('is-open');
+    setOpen(open);
+    if (open) menu.querySelector('a')?.focus();
+  });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && root.classList.contains('is-open')) setOpen(false);
+    if (e.key === 'Escape' && root.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
   });
   // Al pasar a escritorio, el menú móvil deja de tener sentido.
   const desktop = window.matchMedia('(min-width: 900px)');
   desktop.addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+
+  root.classList.add('is-ready');
 
   // Marca el enlace de la sección visible
   const links = new Map([...menu.querySelectorAll('a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
