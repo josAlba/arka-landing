@@ -31,6 +31,7 @@
   <!-- Base -->
   <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
   <link rel="expect" href="#inicio" blocking="render">
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components/buttons.css">
@@ -93,6 +94,12 @@
         <a href="#seguridad">Seguridad</a>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="theme-switch" data-theme-switch hidden aria-label="Cambiar tema">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path class="theme-switch__moon" d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/>
+          </svg>
+        </button>
         <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba/Arka" rel="noopener">
           <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
         </a>
@@ -123,7 +130,7 @@
           Arka copia las <strong>bases de datos</strong> y los <strong>ficheros</strong> de tus servidores, los comprime, los verifica y los guarda como versiones en <strong>tus destinos</strong>: este equipo, un disco, un NAS o la nube, cifradas si quieres. Y todo se ve en un esquema vivo.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_universal.dmg" data-hero-download rel="noopener">
+          <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
             <svg aria-hidden="true"><use href="#i-download"/></svg>
             <span data-hero-label>Descargar Arka</span>
             <span class="btn__meta" data-version>v0.4.2</span>
@@ -266,7 +273,7 @@
           <div class="sch__dock" aria-hidden="true">
             <div class="sch__dock-run">
               <svg class="copy spin" aria-hidden="true"><use href="#i-sync"/></svg>
-              <b>shop</b><span class="dim">web-01</span>
+              <b>shop</b><span class="dim">web-01 → Este equipo</span>
               <span class="sch__dock-bar"><span data-sch-dockbar></span></span>
               <span class="mono" data-sch-dockpct>39 %</span>
               <span class="sch__dock-phase" data-sch-dockphase>Extrayendo</span>
@@ -637,9 +644,9 @@
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
             <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_universal.dmg" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_universal.dmg</span>
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span>Mac · instalador universal</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>.dmg universal</span> · <a class="link" data-asset-sha="mac" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_universal.dmg.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka_0.4.2_universal.dmg</span> · <span data-asset-size>.dmg universal</span> · <a class="link" data-asset-sha="mac" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_universal.dmg.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Primera vez que lo abres</summary>
               <p>Arrastra Arka a <em>Aplicaciones</em>. La primera vez: clic derecho → <strong>Abrir</strong> → <strong>Abrir</strong>. Si dice que «está dañada»:</p>
@@ -655,9 +662,9 @@
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
             <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_x64-setup.exe" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_x64-setup.exe</span>
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span>Windows x64</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>instalador por usuario</span> · <a class="link" data-asset-sha="win" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_x64-setup.exe.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka_0.4.2_x64-setup.exe</span> · <span data-asset-size>instalador por usuario</span> · <a class="link" data-asset-sha="win" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_x64-setup.exe.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Primera vez que lo abres</summary>
               <p>Si aparece SmartScreen, pulsa <strong>Más información</strong> → <strong>Ejecutar de todas formas</strong>. No pide permisos de administrador.</p>
@@ -671,9 +678,9 @@
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
             <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.AppImage" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_amd64.AppImage</span>
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span>Linux x64 · AppImage</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>AppImage</span> · <a class="link" data-asset-sha="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.AppImage.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka_0.4.2_amd64.AppImage</span> · <span data-asset-size>AppImage</span> · <a class="link" data-asset-sha="appimage" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.AppImage.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Cómo ejecutarlo</summary>
               <pre><code>chmod +x Arka_*_amd64.AppImage
@@ -689,9 +696,9 @@
               <span class="chip chip--ok dl-card__you">Tu sistema</span>
             </div>
             <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.deb" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka_0.4.2_amd64.deb</span>
+              <svg aria-hidden="true"><use href="#i-download"/></svg><span>Debian y Ubuntu · x64</span>
             </a>
-            <p class="dl-card__meta mono"><span data-asset-size>paquete .deb</span> · <a class="link" data-asset-sha="deb" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.deb.sha256" rel="noopener">sha256</a></p>
+            <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka_0.4.2_amd64.deb</span> · <span data-asset-size>paquete .deb</span> · <a class="link" data-asset-sha="deb" href="https://github.com/josAlba/Arka/releases/download/v0.4.2/Arka_0.4.2_amd64.deb.sha256" rel="noopener">sha256</a></p>
             <details class="dl-card__help">
               <summary>Cómo instalarlo</summary>
               <pre><code>sudo apt install ./Arka_*_amd64.deb</code></pre>

@@ -50,9 +50,9 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
       const btn = root.querySelector(`[data-asset="${key}"]`);
       if (!asset || !btn) continue;
       btn.href = asset.url;
-      const name = btn.querySelector('[data-asset-name]');
-      if (name) name.textContent = asset.name;
       const box = btn.closest('[data-asset-box]') || btn.closest('.dl-card');
+      const name = box?.querySelector('[data-asset-name]');
+      if (name) name.textContent = asset.name;
       const size = box?.querySelector('[data-asset-size]');
       if (size) size.textContent = formatSize(asset.size);
       const sha = latest.assets.find((a) => a.name === `${asset.name}.sha256`);

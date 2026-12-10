@@ -123,3 +123,7 @@
     transform-origin: 50% 0;
   }
 }
+
+.hero__demo { margin-top: 12px; }
+.hero__demo summary { cursor: pointer; color: var(--accent); padding-block: 10px; }
+.hero__demo img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }

@@ -4,62 +4,62 @@
  */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 
   /* Superficies */
-  --bg-0: #0a0d12;
-  --bg-1: #10141b;
-  --bg-2: #161b24;
-  --grid-dot: #1c222d;
+  --bg-0: light-dark(#f5f6f8, #0a0d12);
+  --bg-1: light-dark(#ffffff, #10141b);
+  --bg-2: light-dark(#ffffff, #161b24);
+  --grid-dot: light-dark(#e3e6eb, #1c222d);
 
   /* Texto */
-  --fg-1: #e8ebf0;
-  --fg-2: #a0a8b8;
-  --fg-3: #687083;
+  --fg-1: light-dark(#0e1218, #e8ebf0);
+  --fg-2: light-dark(#485062, #a0a8b8);
+  --fg-3: light-dark(#586375, #687083);
 
   /* Líneas y estados */
-  --line-active: #34d399;
-  --line-active-glow: #34d39966;
-  --line-warn: #fbbf24;
-  --line-err: #f87171;
-  --line-off: #3a4150;
-  --accent: #34d399;
-  --info: #60a5fa;
+  --line-active: light-dark(#0e9f6e, #34d399);
+  --line-active-glow: light-dark(#0e9f6e40, #34d39966);
+  --line-warn: light-dark(#8a5a0f, #fbbf24);
+  --line-err: light-dark(#dc2626, #f87171);
+  --line-off: light-dark(#c5cad3, #3a4150);
+  --accent: light-dark(#08734f, #34d399);
+  --info: light-dark(#2058d2, #60a5fa);
 
   /* Identidad (grupos/servidores) */
-  --id-indigo: #8c9bec;
-  --id-violet: #a792e4;
-  --id-fuchsia: #ca86c7;
+  --id-indigo: light-dark(#5b6bd6, #8c9bec);
+  --id-violet: light-dark(#7c5fd0, #a792e4);
+  --id-fuchsia: light-dark(#b0479f, #ca86c7);
   --id-cyan: #15b5cb;
   --id-teal: #14b9b2;
 
   /* Identidad de Arka Git (landing /git) */
-  --git-accent: #7aa2f7;
-  --git-accent-2: #bb9af7;
-  --git-accent-fg: #0b0e14;
-  --suite-gradient: linear-gradient(100deg, #34d399, #7aa2f7);
-  --suite-btn-fg: #0b0e14;
-  --lane-0: #7aa2f7;
-  --lane-1: #9ece6a;
-  --lane-2: #e0af68;
-  --lane-3: #f7768e;
-  --lane-4: #bb9af7;
-  --lane-5: #2ac3de;
-  --lane-6: #ff9e64;
-  --lane-7: #73daca;
+  --git-accent: light-dark(#3b5bdb, #7aa2f7);
+  --git-accent-2: light-dark(#7048e8, #bb9af7);
+  --git-accent-fg: light-dark(#ffffff, #0b0e14);
+  --suite-gradient: linear-gradient(100deg, light-dark(#0b6b4a, #34d399), var(--git-accent));
+  --suite-btn-fg: light-dark(#ffffff, #0b0e14);
+  --lane-0: light-dark(#3b5bdb, #7aa2f7);
+  --lane-1: light-dark(#2b8a3e, #9ece6a);
+  --lane-2: light-dark(#b7791f, #e0af68);
+  --lane-3: light-dark(#c92a2a, #f7768e);
+  --lane-4: light-dark(#7048e8, #bb9af7);
+  --lane-5: light-dark(#0b7285, #2ac3de);
+  --lane-6: light-dark(#d9480f, #ff9e64);
+  --lane-7: light-dark(#087f5b, #73daca);
 
   /* Color de cada producto, tomado de su logo (solo en su landing; la portada no cambia). */
-  --backup-accent: #2cd3e1;      /* cian del logo (#04cbd3 → #42f3f9) */
-  --backup-accent-2: #3b8ee8;    /* azul del logo (#0056ad), aclarado para fondo oscuro */
-  --backup-accent-fg: #03161a;
-  --git-brand-accent: #9d87f7;        /* violeta del logo (#5735cd), aclarado para fondo oscuro */
-  --git-brand-accent-2: #c4b5fd;
-  --git-brand-accent-fg: #140b33;
-  --db-accent: #ff7a18;          /* brand-500 de Arka DB (logo ámbar → rojo) */
-  --db-accent-2: #ffb020;        /* ámbar del logo */
-  --db-accent-3: #e5484d;        /* rojo del logo */
-  --db-accent-fg: #1f0d02;
-  --db-ok: #2fbf71;              /* --ok de Arka DB */
+  --backup-accent: light-dark(#0a69b4, #2cd3e1);      /* cian del logo (#04cbd3 → #42f3f9) */
+  --backup-accent-2: light-dark(#04889e, #3b8ee8);    /* azul del logo (#0056ad), aclarado para fondo oscuro */
+  --backup-accent-fg: light-dark(#ffffff, #03161a);
+  --git-brand-accent: light-dark(#5735cd, #9d87f7);        /* violeta del logo (#5735cd), aclarado para fondo oscuro */
+  --git-brand-accent-2: light-dark(#7c3aed, #c4b5fd);
+  --git-brand-accent-fg: light-dark(#ffffff, #140b33);
+  --db-accent: light-dark(#a83c00, #ff7a18);          /* brand-500 de Arka DB (logo ámbar → rojo) */
+  --db-accent-2: light-dark(#a15c00, #ffb020);        /* ámbar del logo */
+  --db-accent-3: light-dark(#b21e1e, #e5484d);        /* rojo del logo */
+  --db-accent-fg: light-dark(#ffffff, #1f0d02);
+  --db-ok: light-dark(#0b6b39, #2fbf71);              /* --ok de Arka DB */
   /* Motores en Arka DB (docs/brand/tokens.css de Arka-db) */
   --engine-postgres: #4c8dff;
   --engine-mysql: #f29111;
@@ -69,13 +69,13 @@
   --engine-influx: #c08a5a;
 
   /* Derivados */
-  --accent-fg: #04120c;
+  --accent-fg: light-dark(#ffffff, #04120c);
   --border-1: color-mix(in oklab, var(--fg-1) 8%, transparent);
   --border-2: color-mix(in oklab, var(--fg-1) 14%, transparent);
   --surface-glass: color-mix(in oklab, var(--bg-1) 78%, transparent);
   --surface-hover: color-mix(in oklab, var(--fg-1) 6%, transparent);
-  --shadow-node: 0 1px 0 0 color-mix(in oklab, var(--fg-1) 5%, transparent) inset, 0 8px 24px -12px #000000cc;
-  --shadow-float: 0 1px 0 0 color-mix(in oklab, var(--fg-1) 6%, transparent) inset, 0 24px 48px -16px #000000e6;
+  --shadow-node: 0 1px 0 0 light-dark(#0e121814, color-mix(in oklab, var(--fg-1) 5%, transparent)) inset, 0 8px 24px -12px light-dark(#0e121833, #000000cc);
+  --shadow-float: 0 1px 0 0 light-dark(#0e121814, color-mix(in oklab, var(--fg-1) 6%, transparent)) inset, 0 24px 48px -16px light-dark(#0e121840, #000000e6);
   --tint-ok: color-mix(in oklab, var(--line-active) 12%, transparent);
   --tint-warn: color-mix(in oklab, var(--line-warn) 12%, transparent);
   --tint-err: color-mix(in oklab, var(--line-err) 12%, transparent);
@@ -83,10 +83,10 @@
   --tint-indigo: color-mix(in oklab, var(--id-indigo) 10%, transparent);
   --tint-fuchsia: color-mix(in oklab, var(--id-fuchsia) 8%, transparent);
   --ring-track: color-mix(in oklab, var(--fg-1) 7%, transparent);
-  --mac-body: color-mix(in oklab, var(--fg-1) 20%, var(--bg-2));
+  --mac-body: light-dark(color-mix(in oklab, var(--fg-1) 14%, var(--bg-2)), color-mix(in oklab, var(--fg-1) 20%, var(--bg-2)));
   --mac-edge: color-mix(in oklab, var(--fg-1) 38%, transparent);
-  --scrim: #000000c2;
-  --hero-glow: color-mix(in oklab, var(--line-active) 9%, transparent);
+  --scrim: light-dark(#0e1218b3, #000000c2);
+  --hero-glow: light-dark(color-mix(in oklab, var(--line-active) 7%, transparent), color-mix(in oklab, var(--line-active) 9%, transparent));
 
   /* Tipografía */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -113,55 +113,5 @@
   :root { --gutter: 24px; }
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg-0: #f5f6f8;
-    --bg-1: #ffffff;
-    --bg-2: #ffffff;
-    --grid-dot: #e3e6eb;
-    --fg-1: #0e1218;
-    --fg-2: #485062;
-    --fg-3: #586375;
-    --line-active: #0e9f6e;
-    --line-active-glow: #0e9f6e40;
-    --line-warn: #8a5a0f;
-    --line-err: #dc2626;
-    --line-off: #c5cad3;
-    --accent: #08734f;
-    --info: #2058d2;
-    --id-indigo: #5b6bd6;
-    --id-violet: #7c5fd0;
-    --id-fuchsia: #b0479f;
-    --git-accent: #3b5bdb;
-    --git-accent-2: #7048e8;
-    --git-accent-fg: #ffffff;
-    --suite-gradient: linear-gradient(100deg, #0b6b4a, #3b5bdb);
-    --suite-btn-fg: #ffffff;
-    --lane-0: #3b5bdb;
-    --lane-1: #2b8a3e;
-    --lane-2: #b7791f;
-    --lane-3: #c92a2a;
-    --lane-4: #7048e8;
-    --lane-5: #0b7285;
-    --lane-6: #d9480f;
-    --lane-7: #087f5b;
-    --accent-fg: #ffffff;
-    --backup-accent: #0a69b4;
-    --backup-accent-2: #04889e;
-    --backup-accent-fg: #ffffff;
-    --git-brand-accent: #5735cd;
-    --git-brand-accent-2: #7c3aed;
-    --git-brand-accent-fg: #ffffff;
-    --db-accent: #a83c00;
-    --db-accent-2: #a15c00;
-    --db-accent-3: #b21e1e;
-    --db-accent-fg: #ffffff;
-    --db-ok: #0b6b39;
-    --shadow-node: 0 1px 2px #0e121814, 0 8px 24px -12px #0e121833;
-    --shadow-float: 0 1px 2px #0e121814, 0 24px 48px -16px #0e121840;
-    --mac-body: color-mix(in oklab, var(--fg-1) 14%, var(--bg-2));
-    --scrim: #0e1218b3;
-    --hero-glow: color-mix(in oklab, var(--line-active) 7%, transparent);
-  }
-}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }

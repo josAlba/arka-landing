@@ -30,6 +30,7 @@
 
   <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
   <link rel="expect" href="#inicio" blocking="render">
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components/buttons.css">
@@ -65,6 +66,12 @@
         <a href="#descargas">Descargas</a>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="theme-switch" data-theme-switch hidden aria-label="Cambiar tema">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path class="theme-switch__moon" d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/>
+          </svg>
+        </button>
         <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba" rel="noopener">
           <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
         </a>
@@ -83,31 +90,12 @@
     <section class="suite-hero" id="inicio" data-module="hero" aria-labelledby="suite-title">
       <div class="container">
         <div class="suite-hero__inner">
-          <p class="suite-eyebrow"><span class="dot"></span>La suite Arka <span class="suite-eyebrow__tag mono">3 apps disponibles</span></p>
-          <h1 class="suite-hero__title" id="suite-title">
-            Tus servidores y tu código,<br>
-            <span class="suite-gradient">en las mismas manos.</span>
-          </h1>
-          <p class="suite-hero__lead">
-            <strong>Arka Backup</strong> cuida los backups de tus servidores. <strong>Arka Git</strong> te ayuda a entender y mover tu código. <strong>Arka DB</strong> dibuja tus bases de datos. Tres apps locales, verificables y sin cuentas, con la misma forma de trabajar.
-          </p>
-          <div class="suite-hero__ctas">
-            <a class="btn btn--primary" href="#productos">
-              Explorar la suite <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-            <a class="btn" href="#descargas">
-              <svg aria-hidden="true"><use href="#i-download"/></svg> Descargar
-            </a>
-          </div>
-          <ul class="suite-hero__facts">
-            <li>GPL-3.0</li>
-            <li>Rust + Tauri 2</li>
-            <li>macOS · Windows · Linux</li>
-            <li>Sin cuentas ni telemetría</li>
-          </ul>
+          <h1 class="suite-hero__title" id="suite-title">Servidores,<br>código y datos<span class="suite-gradient"> en local.</span></h1>
+          <p class="suite-hero__lead">Haz copias de seguridad, sigue tus ramas y explora tus bases de datos. Elige una app para verla por dentro.</p>
+          <div class="suite-picker" role="group" aria-label="Vista previa del producto" hidden></div>
         </div>
 
-        <div class="suite-showcase">
+        <div class="suite-showcase" id="productos" data-module="products">
           <a class="suite-window suite-window--arka" href="/backup/" aria-label="Ver Arka Backup, backups de servidores">
             <div class="suite-window__head">
               <img src="/assets/brand/arka-icon-256.webp" width="36" height="36" alt="" loading="lazy">
@@ -118,11 +106,11 @@
               <span class="chip chip--ok" data-suite-version="arka">v0.4.2</span>
             </div>
             <div class="suite-window__media">
-              <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" alt="Esquema de Arka Backup con servidores, este equipo y los destinos" loading="lazy">
+              <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" alt="Esquema de Arka Backup con servidores, este equipo y los destinos" fetchpriority="high">
             </div>
             <div class="suite-window__foot">
-              <span>Backups, destinos y restauración</span>
-              <span class="suite-window__go">Ver producto <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span>Copia tus servidores y restaura desde tu equipo.</span>
+              <span class="suite-window__go">Abrir Backup <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </div>
           </a>
 
@@ -139,8 +127,8 @@
               <img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" alt="Historial de Arka Git con grafo de commits y worktrees" loading="lazy">
             </div>
             <div class="suite-window__foot">
-              <span>Grafo, worktrees e IA</span>
-              <span class="suite-window__go">Ver producto <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span>Sigue tus ramas y revisa los cambios en el código.</span>
+              <span class="suite-window__go">Abrir Git <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </div>
           </a>
 
@@ -154,11 +142,11 @@
               <span class="chip chip--warn" data-suite-version="db">v0.2.0</span>
             </div>
             <div class="suite-window__media">
-              <img src="/assets/screenshots/db/server-map.webp" width="1600" height="1000" alt="Inicio de Arka DB con una tarjeta por servidor, su estado, latencia y bases de datos" loading="lazy">
+              <img src="/assets/screenshots/db/schema-graph.webp" width="1600" height="1000" alt="Grafo de tablas con sus relaciones en Arka DB" loading="lazy">
             </div>
             <div class="suite-window__foot">
-              <span>Mapa, grafo de tablas e IA</span>
-              <span class="suite-window__go">Ver producto <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span>Explora tus servidores y las relaciones entre tablas.</span>
+              <span class="suite-window__go">Abrir DB <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </div>
           </a>
         </div>
@@ -166,97 +154,6 @@
     </section>
 
     <!-- ═══════════ Productos ═══════════ -->
-    <section class="section suite-products" id="productos" data-module="products" aria-labelledby="products-title">
-      <div class="container">
-        <header class="section__head" data-reveal>
-          <p class="section__eyebrow">Productos</p>
-          <h2 class="section__title" id="products-title">Elige la app que necesitas.</h2>
-          <p class="section__lead">Son independientes: instala solo la que uses. Comparten idioma visual, atajos y la misma obsesión por no hacer nada sin explicarlo.</p>
-        </header>
-
-        <div class="suite-products__grid">
-          <article class="product-panel product-panel--arka card" data-reveal>
-            <div class="product-panel__head">
-              <img src="/assets/brand/arka-icon-256.webp" width="44" height="44" alt="" loading="lazy">
-              <div>
-                <h3>Arka Backup</h3>
-                <p>Backups de bases de datos y ficheros</p>
-              </div>
-              <span class="chip chip--ok">Servidores</span>
-            </div>
-            <p>Backups verificados de tus servidores a discos, NAS o la nube. Restaura cuando lo necesites, también sin la app.</p>
-            <ul class="product-panel__list">
-              <li>MySQL, PostgreSQL, SQLite, MongoDB, Redis y Docker</li>
-              <li>SFTP, FTP/FTPS, carpetas locales y volúmenes</li>
-              <li>Discos, NAS, S3/R2/B2/Wasabi/MinIO y WebDAV</li>
-              <li>Restauración verificada y <code>arka-restore</code></li>
-            </ul>
-            <div class="product-panel__actions">
-              <a class="btn btn--primary" href="/backup/">Ver Arka Backup <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn" href="/backup/#descargar">Descargar</a>
-            </div>
-            <p class="product-panel__foot">
-              <span data-suite-version="arka">v0.4.2</span> ·
-              <a class="link" data-suite-release-link="arka" href="https://github.com/josAlba/Arka/releases/latest" rel="noopener">Notas de la versión</a>
-            </p>
-          </article>
-
-          <article class="product-panel product-panel--git card" data-reveal>
-            <div class="product-panel__head">
-              <img src="/assets/brand/arka-git-icon-256.webp" width="44" height="44" alt="" loading="lazy">
-              <div>
-                <h3>Arka Git</h3>
-                <p>Cliente git visual, guiado y con IA</p>
-              </div>
-              <span class="chip chip--info">Código</span>
-            </div>
-            <p>Grafo de commits, operaciones que se explican antes de ejecutarse y un asistente que propone; tú decides.</p>
-            <ul class="product-panel__list">
-              <li>Grafo, filtros, blame, worktrees y terminales</li>
-              <li>Staging por hunk/línea, rebase y conflictos</li>
-              <li>GitHub: PRs con checks, issues y notificaciones</li>
-              <li>IA opcional con claves en el llavero</li>
-            </ul>
-            <div class="product-panel__actions">
-              <a class="btn btn--primary" href="/git/">Ver Arka Git <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn" href="/git/#descargar">Descargar</a>
-            </div>
-            <p class="product-panel__foot">
-              <span data-suite-version="git">v0.9.0</span> ·
-              <a class="link" data-suite-release-link="git" href="https://github.com/josAlba/Arka-git/releases/latest" rel="noopener">Notas de la versión</a>
-            </p>
-          </article>
-
-          <article class="product-panel product-panel--db card" data-reveal>
-            <div class="product-panel__head">
-              <img src="/assets/brand/arka-db-icon-256.webp" width="44" height="44" alt="" loading="lazy">
-              <div>
-                <h3>Arka DB</h3>
-                <p>Gestor de bases de datos visual</p>
-              </div>
-              <span class="chip chip--warn">Datos</span>
-            </div>
-            <p>Tus servidores en un mapa y tus tablas en un grafo. Hoy sirve para conectarse y explorar la estructura de las bases.</p>
-            <ul class="product-panel__list">
-              <li>PostgreSQL, MySQL, MariaDB, SQLite, Redis e InfluxDB</li>
-              <li>Conexiones en cuatro pasos con TLS y túnel SSH</li>
-              <li>Grafo de tablas con relaciones 1:1, 1:N y N:M</li>
-              <li>IA opcional que solo ve el esquema</li>
-            </ul>
-            <div class="product-panel__actions">
-              <a class="btn btn--primary" href="/db/">Ver Arka DB <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn" href="/db/#descargar">Descargar</a>
-            </div>
-            <p class="product-panel__foot">
-              <span data-suite-version="db">v0.2.0</span> ·
-              <a class="link" data-suite-release-link="db" href="https://github.com/josAlba/Arka-db/releases/tag/v0.2.0" rel="noopener">Notas de la versión</a>
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ Filosofía ═══════════ -->
     <section class="section suite-principles" id="filosofia" data-module="principles" aria-labelledby="principles-title">
       <div class="container">
         <header class="section__head" data-reveal>
@@ -377,9 +274,6 @@
           <a class="btn btn--sm" href="https://github.com/josAlba/Arka" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Arka Backup</a>
           <a class="btn btn--sm" href="https://github.com/josAlba/Arka-git" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Arka Git</a>
           <a class="btn btn--sm" href="https://github.com/josAlba/Arka-db" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Arka DB</a>
-          <a class="btn btn--sm btn--ghost" href="/backup/">Producto de backups</a>
-          <a class="btn btn--sm btn--ghost" href="/git/">Producto de Git</a>
-          <a class="btn btn--sm btn--ghost" href="/db/">Producto de bases de datos</a>
         </div>
       </div>
       <div class="footer__bottom">

@@ -2,8 +2,6 @@
 // convierte el botón principal del hero en «Descargar para …».
 
 const LABELS = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
-const PRIMARY_ASSET = { mac: 'mac', win: 'win', linux: 'appimage' };
-
 export function detectPlatform() {
   const ua = navigator.userAgent;
   const hint = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
@@ -19,22 +17,23 @@ export function init(root) {
   const hero = root.querySelector('[data-hero-download]');
   const heroLabel = root.querySelector('[data-hero-label]');
 
-  root.querySelectorAll(`.dl-card[data-platform="${os}"]`).forEach((card) => card.classList.add('is-current'));
+  const cards = [...root.querySelectorAll('.dl-card[data-platform]')];
+  const current = cards.filter(card => card.dataset.platform === os);
+  if (hero && heroLabel) {
+    hero.href = '#descargar';
+    heroLabel.textContent = current.length ? `Elegir instalador para ${LABELS[os]}` : 'Ver instaladores';
+  }
+  if (!current.length) return;
+  current.forEach(card => card.classList.add('is-current'));
 
-  const sync = () => {
-    if (!hero) return;
-    const asset = PRIMARY_ASSET[os];
-    const source = asset && root.querySelector(`[data-asset="${asset}"]`);
-    if (source) {
-      hero.href = source.href;
-      heroLabel.textContent = `Descargar para ${LABELS[os]}`;
-    } else {
-      // Móvil o sistema desconocido: llevar a la sección de descargas
-      hero.href = '#descargar';
-      heroLabel.textContent = os === 'mobile' ? 'Ver descargas para escritorio' : 'Elegir descarga';
-    }
-  };
-
-  sync();
-  document.addEventListener('arka:release', sync);
+  const grid = current[0].parentElement;
+  const details = document.createElement('details');
+  details.className = 'download__others';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Otros sistemas y formatos';
+  const alternatives = document.createElement('div');
+  alternatives.className = grid.className;
+  details.append(summary, alternatives);
+  cards.filter(card => card.dataset.platform !== os).forEach(card => alternatives.append(card));
+  grid.after(details);
 }

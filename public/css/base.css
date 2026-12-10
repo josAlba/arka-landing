@@ -136,3 +136,22 @@ code {
 ::view-transition-new(brand-word) { animation: 0.35s ease-out 0.12s both page-in; }
 @keyframes page-out { to { opacity: 0; scale: 0.985; } }
 @keyframes page-in { from { opacity: 0; } }
+
+.theme-switch:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid var(--border-2);
+  border-radius: 50%;
+  color: var(--fg-1);
+  background: var(--bg-1);
+  cursor: pointer;
+}
+.theme-switch:hover { background: var(--surface-hover); }
+.theme-switch svg { width: 20px; height: 20px; }
+[data-theme="dark"] .theme-switch__moon,
+[data-theme="light"] .theme-switch__sun { display: none; }
+@media (pointer: coarse) { .theme-switch:not([hidden]) { width: 44px; height: 44px; } }

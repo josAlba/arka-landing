@@ -76,3 +76,9 @@
   .releases__list .chip { grid-column: 3; grid-row: 1; }
 }
 .releases__foot { padding: 14px 20px; border-top: 1px solid var(--border-1); font-size: var(--text-sm); }
+
+.download__others { margin-top: 20px; }
+.download__others summary { padding-block: 12px; cursor: pointer; color: var(--accent); }
+.dl-card__filename { overflow-wrap: anywhere; }
+
+.download__grid:has(> .is-current) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
