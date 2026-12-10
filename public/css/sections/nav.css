@@ -181,3 +181,11 @@
   .nav.is-open .nav__menu a { padding: 6px 12px; }
   .nav__toggle { display: none; }
 }
+
+@media (max-width: 639px) {
+  .nav__inner { gap: 6px; }
+  .nav__actions { gap: 4px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .nav__actions .nav__gh { display: none; }
+}

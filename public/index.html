@@ -30,6 +30,7 @@
 
   <!-- Transición entre páginas: no pinta hasta tener el primer pantallazo. -->
   <link rel="expect" href="#inicio" blocking="render">
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components/buttons.css">
@@ -65,6 +66,12 @@
         <a href="#descargas">Descargas</a>
       </nav>
       <div class="nav__actions">
+        <button type="button" class="theme-switch" data-theme-switch hidden aria-label="Cambiar tema">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path class="theme-switch__moon" d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/>
+          </svg>
+        </button>
         <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba" rel="noopener">
           <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
         </a>
@@ -83,8 +90,9 @@
     <section class="suite-hero" id="inicio" data-module="hero" aria-labelledby="suite-title">
       <div class="container">
         <div class="suite-hero__inner">
-          <h1 class="suite-hero__title" id="suite-title">Backups, Git y bases de datos <span class="suite-gradient">desde tu equipo.</span></h1>
-          <p class="suite-hero__lead">Tres aplicaciones de escritorio de código abierto para macOS, Windows y Linux.</p>
+          <h1 class="suite-hero__title" id="suite-title">Servidores,<br>código y datos<span class="suite-gradient"> en local.</span></h1>
+          <p class="suite-hero__lead">Haz copias de seguridad, sigue tus ramas y explora tus bases de datos. Elige una app para verla por dentro.</p>
+          <div class="suite-picker" role="group" aria-label="Vista previa del producto" hidden></div>
         </div>
 
         <div class="suite-showcase" id="productos" data-module="products">
@@ -98,11 +106,11 @@
               <span class="chip chip--ok" data-suite-version="arka">v0.4.2</span>
             </div>
             <div class="suite-window__media">
-              <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" alt="Esquema de Arka Backup con servidores, este equipo y los destinos" loading="lazy">
+              <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" alt="Esquema de Arka Backup con servidores, este equipo y los destinos" fetchpriority="high">
             </div>
             <div class="suite-window__foot">
               <span>Copia tus servidores y restaura desde tu equipo.</span>
-              <span class="suite-window__go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="suite-window__go">Abrir Backup <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </div>
           </a>
 
@@ -120,7 +128,7 @@
             </div>
             <div class="suite-window__foot">
               <span>Sigue tus ramas y revisa los cambios en el código.</span>
-              <span class="suite-window__go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="suite-window__go">Abrir Git <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </div>
           </a>
 
@@ -138,7 +146,7 @@
             </div>
             <div class="suite-window__foot">
               <span>Explora tus servidores y las relaciones entre tablas.</span>
-              <span class="suite-window__go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="suite-window__go">Abrir DB <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </div>
           </a>
         </div>
