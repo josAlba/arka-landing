@@ -119,7 +119,7 @@
       <div class="container hero__inner">
         <a class="hero__badge" href="https://github.com/josAlba/Arka-db/releases/tag/v0.2.0" rel="noopener" data-release-link>
           <span class="chip chip--ok"><span class="dot"></span>Nuevo</span>
-          <span><span data-version>v0.2.0</span> · primera versión con instaladores</span>
+          <span><span data-version>v0.2.0</span> · versión preliminar</span>
           <svg aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <h1 class="hero__title" id="hero-title">
@@ -130,9 +130,9 @@
           Tus servidores en un mapa, tus tablas en un grafo. Arka DB es una <strong>app de escritorio local, escrita en Rust</strong>, para conectarte a tus bases y entender su estructura de un vistazo.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_aarch64.dmg" data-hero-download rel="noopener">
+          <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
             <svg aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-hero-label>Descargar Arka DB</span>
+            <span data-hero-label>Elegir instalador de Arka DB</span>
             <span class="btn__meta" data-version>v0.2.0</span>
           </a>
           <a class="btn" href="https://github.com/josAlba/Arka-db" rel="noopener">
@@ -164,6 +164,12 @@
             <img src="/assets/screenshots/db/server-map.webp" width="1600" height="1000" fetchpriority="high" alt="Inicio de Arka DB: mapa con una tarjeta por servidor, su estado, latencia y bases de datos">
           </div>
           <figcaption class="db-hero__caption" id="db-shot-caption">Arka DB · cada servidor con su estado, latencia y bases de datos</figcaption>
+          <details class="hero__demo">
+            <summary>Ver el esquema</summary>
+            <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Tablas conectadas en el grafo del esquema">
+              <img src="/assets/screenshots/db/schema-graph.webp" width="1600" height="1000" loading="lazy" alt="Tablas conectadas en el grafo del esquema. Ampliar captura">
+            </a>
+          </details>
         </figure>
       </div>
     </section>
@@ -438,7 +444,7 @@
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Descargar</p>
           <h2 class="section__title" id="download-title">Arka DB <span data-version>v0.2.0</span> para tu sistema.</h2>
-          <p class="section__lead">Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka-db/releases" rel="noopener">GitHub Releases</a>. <span class="download__live" data-release-status aria-live="polite"></span></p>
+          <p class="section__lead">Versión preliminar. Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka-db/releases" rel="noopener">GitHub Releases</a>. <span class="download__live" data-release-status aria-live="polite"></span></p>
         </header>
 
         <div class="download__grid db-download__grid">
@@ -451,15 +457,15 @@
             <div class="db-dl">
               <div class="db-dl__row" data-asset-box>
                 <a class="btn btn--primary dl-card__btn" data-asset="mac" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_aarch64.dmg" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_aarch64.dmg</span>
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span>Mac con chip de Apple</span>
                 </a>
-                <p class="dl-card__meta mono"><span data-asset-size>.dmg Apple Silicon</span></p>
+                <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka.DB_0.2.0_aarch64.dmg</span> · <span data-asset-size>.dmg Apple Silicon</span></p>
               </div>
               <div class="db-dl__row" data-asset-box>
                 <a class="btn dl-card__btn" data-asset="macIntel" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_x64.dmg" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_x64.dmg</span>
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span>Mac con Intel</span>
                 </a>
-                <p class="dl-card__meta mono"><span data-asset-size>.dmg Intel</span></p>
+                <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka.DB_0.2.0_x64.dmg</span> · <span data-asset-size>.dmg Intel</span></p>
               </div>
             </div>
             <details class="dl-card__help">
@@ -477,15 +483,15 @@
             <div class="db-dl">
               <div class="db-dl__row" data-asset-box>
                 <a class="btn btn--primary dl-card__btn" data-asset="win" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_x64-setup.exe" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_x64-setup.exe</span>
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span>Windows x64</span>
                 </a>
-                <p class="dl-card__meta mono"><span data-asset-size>instalador x64</span></p>
+                <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka.DB_0.2.0_x64-setup.exe</span> · <span data-asset-size>instalador x64</span></p>
               </div>
               <div class="db-dl__row" data-asset-box>
                 <a class="btn dl-card__btn" data-asset="msi" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_x64_en-US.msi" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_x64_en-US.msi</span>
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span>Windows x64 · MSI</span>
                 </a>
-                <p class="dl-card__meta mono"><span data-asset-size>.msi x64</span></p>
+                <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka.DB_0.2.0_x64_en-US.msi</span> · <span data-asset-size>.msi x64</span></p>
               </div>
             </div>
             <details class="dl-card__help">
@@ -503,15 +509,15 @@
             <div class="db-dl">
               <div class="db-dl__row" data-asset-box>
                 <a class="btn btn--primary dl-card__btn" data-asset="appimage" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_amd64.AppImage" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_amd64.AppImage</span>
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span>Linux x64 · AppImage</span>
                 </a>
-                <p class="dl-card__meta mono"><span data-asset-size>AppImage x86_64</span></p>
+                <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka.DB_0.2.0_amd64.AppImage</span> · <span data-asset-size>AppImage x86_64</span></p>
               </div>
               <div class="db-dl__row" data-asset-box>
                 <a class="btn dl-card__btn" data-asset="deb" href="https://github.com/josAlba/Arka-db/releases/download/v0.2.0/Arka.DB_0.2.0_amd64.deb" rel="noopener">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg><span data-asset-name>Arka.DB_0.2.0_amd64.deb</span>
+                  <svg aria-hidden="true"><use href="#i-download"/></svg><span>Debian y Ubuntu · x64</span>
                 </a>
-                <p class="dl-card__meta mono"><span data-asset-size>.deb x86_64</span></p>
+                <p class="dl-card__meta mono"><span class="dl-card__filename" data-asset-name>Arka.DB_0.2.0_amd64.deb</span> · <span data-asset-size>.deb x86_64</span></p>
               </div>
             </div>
             <details class="dl-card__help">
