@@ -5,7 +5,7 @@
 export const REPO = 'josAlba/Arka-db';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=8`;
-export const FALLBACK_VERSION = 'v0.2.0';
+export const FALLBACK_VERSION = 'v0.7.1';
 
 // Instalador de cada enlace (data-asset) → patrón del fichero en la release.
 // Las claves mac/win/appimage son las que usa platform.js para el botón del hero.
@@ -21,6 +21,8 @@ export const ASSETS = {
 
 // Resumen de cada versión (del CHANGELOG de Arka-db).
 export const RELEASE_SUMMARIES = {
+  'v0.7.1': 'Arreglos de conexiones, copias y capturas del rediseño Atlas estelar',
+  'v0.7.0': 'Atlas estelar: mapa, grafo, consulta flexible, datos y migraciones',
   'v0.2.0': 'Primera versión con instaladores: conexiones, inicio animado, grafo y asistente',
 };
 
