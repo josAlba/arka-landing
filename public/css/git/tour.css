@@ -1,0 +1,331 @@
+/*
+ * Módulo tour (#recorrido) de Arka Git.
+ * Una ventana de la app se queda fija mientras los capítulos pasan a su lado:
+ * cada capítulo es un commit en un carril, cambia la vista de la ventana y la
+ * cámara se acerca a la zona que explica. Comportamiento en js/git/tour.js.
+ * Sin JS o por debajo de 900 px: cada capítulo con su captura, en columna.
+ */
+
+.tour { border-top: 1px solid var(--border-1); }
+
+.tour [data-lane="0"] { --lane: var(--lane-0); }
+.tour [data-lane="1"] { --lane: var(--lane-1); }
+.tour [data-lane="2"] { --lane: var(--lane-2); }
+.tour [data-lane="3"] { --lane: var(--lane-3); }
+.tour [data-lane="4"] { --lane: var(--lane-4); }
+.tour [data-lane="5"] { --lane: var(--lane-5); }
+.tour [data-lane="6"] { --lane: var(--lane-6); }
+.tour [data-lane="7"] { --lane: var(--lane-7); }
+
+/* ─────────── Capítulos y carril ─────────── */
+.tour__steps {
+  position: relative;
+  list-style: none;
+  display: grid;
+  gap: clamp(48px, 8vw, 72px);
+  padding-left: 36px;
+}
+/* El carril: una línea de grafo que se va llenando con el scroll. */
+.tour__steps::before,
+.tour__steps::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border-2);
+}
+.tour__steps::after {
+  background: linear-gradient(180deg, var(--lane-0), var(--lane-1), var(--lane-2), var(--lane-3), var(--lane-4), var(--lane-5), var(--lane-6));
+  transform-origin: top;
+  transform: scaleY(var(--tour-p, 0));
+  opacity: 0;
+}
+.tour.is-enhanced .tour__steps::after { opacity: 1; }
+
+.tour__step { position: relative; scroll-margin-top: 22vh; }
+
+.tour__node {
+  position: absolute;
+  left: -36px;
+  top: 50%;
+  margin-top: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--lane);
+  background: var(--bg-0);
+  z-index: 1;
+  transition: background-color 0.3s ease, box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), scale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tour__step.is-done .tour__node { background: var(--lane); }
+.tour__step.is-active .tour__node {
+  background: var(--lane);
+  scale: 1.15;
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--lane) 22%, transparent);
+}
+
+.tour__view {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.tour__view b { color: var(--lane); font-weight: 600; }
+.tour__step h3 {
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.tour__step > p {
+  margin-top: 14px;
+  max-width: 46ch;
+  color: var(--fg-2);
+  font-size: var(--text-lg);
+}
+.tour__step strong { color: var(--fg-1); font-weight: 600; }
+.tour__facts {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--fg-2);
+}
+.tour__facts li { position: relative; padding-left: 20px; }
+.tour__facts li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--lane);
+}
+.tour__facts kbd { font-size: 0.85em; }
+
+/* Captura propia de cada capítulo (móvil y sin JS). */
+.tour__inline {
+  margin-top: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-2);
+  overflow: hidden;
+  box-shadow: var(--shadow-node);
+  background: var(--bg-1);
+}
+.tour__inline img { display: block; width: 100%; height: auto; }
+
+/* ─────────── Escenario fijo ─────────── */
+.tour__stage { --lane: var(--lane-0); display: none; }
+
+@media (min-width: 900px) {
+  .tour.is-enhanced .tour__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(32px, 4vw, 64px);
+  }
+  .tour.is-enhanced .tour__inline { display: none; }
+  .tour.is-enhanced .tour__steps { gap: 0; }
+  .tour.is-enhanced .tour__step {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 12vh;
+  }
+  /* El capítulo que no está en foco se apaga un poco: lees uno cada vez. */
+  .tour.is-enhanced .tour__step > :not(.tour__view),
+  .tour.is-enhanced .tour__view b {
+    transition: opacity 0.5s ease;
+    opacity: 0.45;
+  }
+  .tour.is-enhanced .tour__step.is-active > :not(.tour__view),
+  .tour.is-enhanced .tour__step.is-active .tour__view b { opacity: 1; }
+
+  .tour.is-enhanced .tour__stage {
+    display: grid;
+    place-items: center;
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    min-width: 0;
+  }
+}
+
+.tour__window {
+  position: relative;
+  width: 100%;
+  transition: box-shadow 0.6s ease;
+}
+/* El halo de la ventana toma el color del carril del capítulo activo. */
+.tour__window::after {
+  content: '';
+  position: absolute;
+  inset: 12% 8% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--lane) 26%, transparent), transparent);
+  filter: blur(40px);
+  opacity: 0.7;
+  transition: background 0.6s ease;
+}
+
+.tour__tabs {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tour__tabs button {
+  position: relative;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.tour__tabs button:hover { color: var(--fg-1); background: var(--surface-hover); }
+.tour__tabs button[aria-current] { color: var(--fg-1); background: var(--surface-hover); }
+.tour__tabs button::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lane);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tour__tabs button[aria-current]::after { transform: scaleX(1); }
+.tour__tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.tour__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+/* Cada vista es una capa; la activa entra enfocándose, la anterior se va. */
+.tour__layer {
+  --t: 0;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(10px);
+  scale: 1.04;
+  transition:
+    opacity 0.45s cubic-bezier(0.4, 0, 1, 1),
+    filter 0.45s ease,
+    scale 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.45s;
+}
+.tour__layer.is-past { scale: 0.97; }
+.tour__layer.is-active {
+  opacity: 1;
+  visibility: visible;
+  filter: none;
+  scale: 1;
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s;
+}
+.tour__layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transform-origin: var(--fx, 50%) var(--fy, 50%);
+  transform: scale(calc(1 + (var(--z, 1) - 1) * var(--t)));
+  will-change: transform;
+}
+
+/* Marca del punto que explica el capítulo: aro + nota. */
+.tour__pin {
+  position: absolute;
+  left: var(--fx, 50%);
+  top: var(--fy, 50%);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tour__pin::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--lane);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--lane) 18%, transparent);
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 0.3s ease, scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tour__note {
+  position: absolute;
+  top: -15px;
+  left: 34px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--lane) 50%, transparent);
+  background: color-mix(in oklab, var(--bg-1) 92%, var(--lane));
+  color: var(--fg-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -10px #000000b3;
+  opacity: 0;
+  translate: -8px 0;
+  transition: opacity 0.35s ease 0.08s, translate 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+}
+.tour__layer[data-side="left"] .tour__note { left: auto; right: 34px; translate: 8px 0; }
+
+.tour__layer.is-focused .tour__pin::before { opacity: 1; scale: 1; }
+.tour__layer.is-focused .tour__note { opacity: 1; translate: 0 0; }
+.tour__layer.is-focused .tour__pin::before { animation: tour-ping 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.5s infinite; }
+
+@keyframes tour-ping {
+  0%, 60%, 100% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--lane) 18%, transparent); }
+  30% { box-shadow: 0 0 0 14px color-mix(in oklab, var(--lane) 0%, transparent); }
+}
+
+.tour__caption {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+/* Menos movimiento: sin cámara ni latido; las vistas cambian con un fundido corto. */
+@media (prefers-reduced-motion: reduce) {
+  .tour__layer,
+  .tour__layer.is-active {
+    filter: none;
+    scale: 1;
+    transition: opacity 0.2s linear !important;
+  }
+  .tour__layer img { transform: none; }
+  .tour__layer.is-focused .tour__pin::before { animation: none; }
+  .tour__steps::after { transition: none; }
+}

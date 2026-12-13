@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arka Git manual — Install, configure and use</title>
+  <meta name="description" content="Arka Git manual: installation, identity, GitHub, GitLab and Bitbucket, AI, history, changes, branches, worktrees, Memory, Health, shortcuts and troubleshooting.">
+  <link rel="canonical" href="https://arka-dev.com/en/git/manual/">
+  <link rel="alternate" hreflang="es" href="https://arka-dev.com/git/manual/">
+  <link rel="alternate" hreflang="en" href="https://arka-dev.com/en/git/manual/">
+  <link rel="alternate" hreflang="x-default" href="https://arka-dev.com/git/manual/">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://arka-dev.com/en/git/manual/">
+  <meta property="og:title" content="Arka Git manual">
+  <meta property="og:description" content="How to install, configure and use Arka Git, step by step.">
+  <meta property="og:image" content="https://arka-dev.com/assets/brand/og-git.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/git/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/brand/arka-git-apple-touch-icon.png">
+  <link rel="manifest" href="/git/site.webmanifest">
+
+  <link rel="expect" href="#contenido" blocking="render">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/cards.css">
+  <link rel="stylesheet" href="/css/sections/nav.css">
+  <link rel="stylesheet" href="/css/sections/footer.css">
+  <link rel="stylesheet" href="/css/git/git.css">
+  <link rel="stylesheet" href="/css/git/manual.css">
+
+  <link rel="modulepreload" href="/js/modules/nav.js">
+  <script type="module" src="/js/nav-boot.js"></script>
+  <script type="module" src="/js/git/manual.js"></script>
+</head>
+<body class="page--git">
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Skip to content</a>
+
+  <header class="nav" data-module="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="/en/git/" aria-label="Arka Git, product page">
+        <img class="nav__mark" src="/assets/brand/arka-git-icon-256.webp" width="28" height="28" alt="">
+        <span class="nav__name">Arka</span>
+        <span class="nav__word">Git</span>
+      </a>
+      <nav class="nav__menu" id="nav-menu" aria-label="Main">
+        <a class="nav__suite" href="/en/">Arka Suite</a>
+        <a href="/en/git/">Arka Git</a>
+        <a href="#install">Install</a>
+        <a href="#configure">Configure</a>
+        <div class="nav__more">
+          <button type="button" class="nav__more-btn" aria-expanded="false" aria-controls="nav-more">Use <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav__more-panel" id="nav-more">
+            <a href="#history">History and graph</a>
+            <a href="#changes">Changes and commits</a>
+            <a href="#branches">Branches and undo</a>
+            <a href="#assistant">AI assistant</a>
+            <a href="#memory">Memory</a>
+            <a href="#health">Health</a>
+            <a href="#shortcuts">Shortcuts</a>
+            <a href="#troubleshooting">Troubleshooting</a>
+          </div>
+        </div>
+        <a class="nav__menu-lang" href="/git/manual/" hreflang="es" lang="es">Español</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__lang" href="/git/manual/" hreflang="es" lang="es" title="Leer en español" aria-label="Versión en español">ES</a>
+        <button type="button" class="theme-switch" data-theme-switch hidden aria-label="Change theme">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path class="theme-switch__moon" d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/>
+          </svg>
+        </button>
+        <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba/Arka-git" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+        </a>
+        <a class="btn btn--primary btn--sm" href="/en/git/#descargar">Download</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="manual container" data-module="manual">
+    <header class="manual__head">
+      <nav class="manual__crumbs" aria-label="Breadcrumb">
+        <a href="/en/">Arka Suite</a><span aria-hidden="true">/</span><a href="/en/git/">Arka Git</a><span aria-hidden="true">/</span><span>Manual</span>
+      </nav>
+      <h1 class="manual__title">Arka Git manual</h1>
+      <p class="manual__lead">Everything you need to install Arka Git, set it up the way you like and get the most out of it every day: from your first repository to Memory and Health.</p>
+      <p class="manual__meta">Written for version 0.18 · Based on the project <a class="link" href="https://github.com/josAlba/Arka-git#readme" target="_blank" rel="noopener">README</a> and <a class="link" href="https://github.com/josAlba/Arka-git/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a></p>
+    </header>
+
+    <div class="manual__layout">
+      <details class="manual__toc" open>
+        <summary>Contents</summary>
+        <div class="manual__toc-body">
+          <label class="sr-only" for="manual-filter">Search the contents</label>
+          <input class="manual__filter" id="manual-filter" type="search" placeholder="Search the contents…" autocomplete="off" data-manual-filter hidden>
+          <nav aria-label="Manual contents">
+            <ol>
+              <li><a href="#install">Install</a>
+                <ol>
+                  <li><a href="#requirements">Requirements</a></li>
+                  <li><a href="#download">Download the installer</a></li>
+                  <li><a href="#first-launch">First launch</a></li>
+                </ol>
+              </li>
+              <li><a href="#getting-started">Getting started</a>
+                <ol>
+                  <li><a href="#add-repository">Add a repository</a></li>
+                  <li><a href="#interface">The interface</a></li>
+                </ol>
+              </li>
+              <li><a href="#configure">Configure</a>
+                <ol>
+                  <li><a href="#identity">Identity and profiles</a></li>
+                  <li><a href="#accounts">GitHub, GitLab and Bitbucket</a></li>
+                  <li><a href="#ai">Artificial intelligence</a></li>
+                  <li><a href="#ssh">SSH keys and remotes</a></li>
+                  <li><a href="#git-config">git configuration</a></li>
+                  <li><a href="#general">General and appearance</a></li>
+                </ol>
+              </li>
+              <li><a href="#history">History and graph</a></li>
+              <li><a href="#changes">Changes and commits</a></li>
+              <li><a href="#branches">Branches, integrating and undo</a></li>
+              <li><a href="#worktrees">Worktrees and terminals</a></li>
+              <li><a href="#github">GitHub and code review</a></li>
+              <li><a href="#assistant">AI assistant</a></li>
+              <li><a href="#memory">Memory</a></li>
+              <li><a href="#health">Health and maintenance</a></li>
+              <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ol>
+          </nav>
+          <p class="manual__empty" data-manual-empty hidden>No section matches.</p>
+        </div>
+      </details>
+
+      <article class="manual__body">
+        <section id="install" aria-labelledby="h-install">
+          <h2 id="h-install">Install</h2>
+          <p>Arka Git is a desktop app for Windows, macOS and Linux. It is free and open source (GPL-3.0): installers are published on GitHub Releases.</p>
+
+          <h3 id="requirements">Requirements</h3>
+          <ul>
+            <li><strong>git 2.30 or later</strong> installed on your system. Arka Git uses your git; it does not ship its own.</li>
+            <li><code>gh</code> (GitHub CLI) is <strong>optional</strong>: it is only needed for the GitHub features that go through <code>gh</code>.</li>
+            <li>Windows 10/11, macOS 11 or later, or Linux x86_64 / ARM64.</li>
+            <li>On Linux: WebKitGTK and an unlocked keychain (GNOME Keyring or KWallet) to store keys and tokens.</li>
+          </ul>
+
+          <h3 id="download">Download the installer</h3>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">System</th><th scope="col">File</th></tr></thead>
+              <tbody>
+                <tr><td>Windows 10/11</td><td><code>Arka-Git-x.y.z-win-setup-x64.exe</code> or <code>…-arm64.exe</code></td></tr>
+                <tr><td>macOS 11+</td><td><code>Arka-Git-x.y.z-mac-arm64.dmg</code> (Apple Silicon) or <code>…-mac-x64.dmg</code> (Intel)</td></tr>
+                <tr><td>Linux</td><td><code>.AppImage</code>, <code>.deb</code> or <code>.rpm</code> for x86_64 and arm64</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>All the links, always up to date, are in the <a href="/en/git/#descargar">downloads section</a>. On Linux:</p>
+          <pre><code>chmod +x Arka-Git-*.AppImage
+./Arka-Git-*.AppImage
+
+# or on Debian/Ubuntu
+sudo apt install ./Arka-Git-*.deb</code></pre>
+
+          <h3 id="first-launch">First launch</h3>
+          <p>The macOS and Windows installers are not signed or notarised yet, so the system will warn you the first time.</p>
+          <ul>
+            <li><strong>macOS:</strong> drag Arka Git to <em>Applications</em>. If it warns about an unidentified developer, go to <span class="manual__path">System Settings → Privacy &amp; Security → Open Anyway</span>. If it says the app “is damaged”, run <code>xattr -cr "/Applications/Arka Git.app"</code>.</li>
+            <li><strong>Windows:</strong> if SmartScreen appears, press <span class="manual__path">More info → Run anyway</span>.</li>
+          </ul>
+          <div class="manual__note"><p>Signed auto-update is already in <span class="manual__path">Settings → General → Check for updates</span>, but it will only work once releases are published with their keys. Until then it says updates are not configured.</p></div>
+        </section>
+
+        <section id="getting-started" aria-labelledby="h-start">
+          <h2 id="h-start">Getting started</h2>
+
+          <h3 id="add-repository">Add a repository</h3>
+          <p>The first time you open Arka Git, Home offers three paths: <strong>Open</strong>, <strong>Clone</strong> and <strong>Scan</strong>. After that, the sidebar’s <span class="manual__path">Add repository</span> button opens a dialog with every option:</p>
+          <ol>
+            <li><strong>Open</strong> a folder that is already a git repository.</li>
+            <li><strong>Clone</strong> step by step: pick the account (<code>gh</code>, a connected account or a URL), search among your repositories and public ones, choose the destination folder and follow progress by phase. You can cancel and retry. For monorepos there is <strong>partial clone and sparse checkout</strong>.</li>
+            <li><strong>Create</strong> a new repository, on GitHub too, either empty or publishing a local folder.</li>
+            <li><strong>Scan</strong> a folder to the depth you choose and add every repository it finds in one go.</li>
+          </ol>
+          <figure>
+            <img src="/assets/screenshots/git/clonar-cuenta.webp" width="1440" height="900" loading="lazy" alt="Clone wizard on the Account step, with gh, connected accounts or a manual URL">
+            <figcaption>Step-by-step cloning: first you pick the account.</figcaption>
+          </figure>
+
+          <h3 id="interface">The interface</h3>
+          <ul>
+            <li><strong>Home</strong>: “Continue” with your latest repositories and what is pending in each, metrics, activity, PRs and issues, suggested tasks and Memory coverage.</li>
+            <li><strong>Repository tabs</strong>: the main views are <em>History</em>, <em>Changes</em>, <em>GitHub</em> and <em>Health</em>; the rest (Memory, Compare, Reflog, Hooks, Dependencies…) live under <span class="manual__path">Tools</span>.</li>
+            <li><strong>Toolbar</strong>, grouped: Undo · Sync (Fetch, Pull, Push) · Branch · Stash · Integrate · Panels.</li>
+            <li><strong>Sidebar</strong> with stashes, local and remote branches, tags and worktrees. It collapses and resizes.</li>
+            <li><strong>Command palette</strong> with <kbd>Ctrl/Cmd</kbd>+<kbd>K</kbd>: views, actions, branches, commits and changed files.</li>
+          </ul>
+          <div class="manual__note"><p>The app speaks English and Spanish. Switch the language at any time in Settings; the literal git command always appears in the preview before you confirm.</p></div>
+        </section>
+
+        <section id="configure" aria-labelledby="h-configure">
+          <h2 id="h-configure">Configure</h2>
+          <p>Everything is configured from <span class="manual__path">Settings</span> (the cog in the top bar). None of it is mandatory: Arka Git works with your local git from the very first minute.</p>
+
+          <h3 id="identity">Identity and profiles</h3>
+          <p>Avoid commits with the wrong email by setting up profiles in <span class="manual__path">Settings → Profiles</span>:</p>
+          <ol>
+            <li>Import your global git identity or create a profile (name and email).</li>
+            <li>Mark a <strong>global active profile</strong>; it stays in sync with your <code>.gitconfig</code>.</li>
+            <li>Create <strong>rules per folder or per remote</strong>, for example: everything under <code>~/work</code> uses the company email.</li>
+          </ol>
+          <p>The commit form shows the identity that will be used, and Arka Git warns you before committing if it does not match.</p>
+
+          <h3 id="accounts">GitHub, GitLab and Bitbucket</h3>
+          <p>There are two ways to connect, and they work together:</p>
+          <ul>
+            <li><strong><code>gh</code></strong> (<span class="manual__path">Settings → GitHub</span>): GitHub CLI status and authentication for PRs, checks, issues, notifications and “My repos”.</li>
+            <li><strong>Integrations</strong> (<span class="manual__path">Settings → Integrations</span>): GitHub (Enterprise too), GitLab (self-managed too) and Bitbucket Cloud accounts with a token. The token is verified against the API and stored <strong>only in the system keychain</strong>.</li>
+          </ul>
+          <p>With an account connected, git uses it to clone, fetch and push over HTTPS without you typing credentials: the token arrives through the environment, never in the URL, arguments or logs.</p>
+          <figure>
+            <img src="/assets/screenshots/git/integraciones.webp" width="1440" height="900" loading="lazy" alt="Integrations settings with gh status and GitHub, GitLab and Bitbucket cards">
+            <figcaption>Settings → Integrations.</figcaption>
+          </figure>
+
+          <h3 id="ai">Artificial intelligence</h3>
+          <p>AI is <strong>optional</strong>. If you do not set it up, nothing is sent to any provider.</p>
+          <ol>
+            <li>Open <span class="manual__path">Settings → Artificial intelligence</span>.</li>
+            <li>Add a provider: <strong>OpenRouter</strong>, <strong>Claude</strong> or <strong>OpenAI</strong>, with its key. The key is stored in the keychain, never in plain text.</li>
+            <li>Press <strong>Test connection</strong>. Each provider card can be edited later.</li>
+            <li>Pick the model. Next to every AI action there is also a “Provider · model” chip that opens a search with one tab per provider; changing it there does not touch the key.</li>
+          </ol>
+          <div class="manual__note"><p>What is sent: only the context you attach. Diffs go through a deny-list and secrets are redacted (private PEM keys too) before leaving. AI suggestions are always reviewed before they are applied.</p></div>
+
+          <h3 id="ssh">SSH keys and remotes</h3>
+          <ul>
+            <li><span class="manual__path">Settings → SSH keys</span> lists the public keys in <code>~/.ssh</code>; you can create, import, load into the agent (passphrase-protected ones too), delete and test the connection with your forge.</li>
+            <li><span class="manual__path">Home → SSH remotes</span> connects to servers step by step (server, authentication with ssh-agent, a key or an alias from <code>~/.ssh/config</code>, test and summary). Arka never asks for or stores passwords. From there you browse remote folders, find repositories and open an <code>ssh -t</code> terminal.</li>
+          </ul>
+
+          <h3 id="git-config">git configuration</h3>
+          <p><span class="manual__path">Settings → git configuration</span> shows git entries in <em>Global</em> and <em>Local</em> tabs (with a repository open), with their value and source file. You can search, edit inline, add and delete, with shortcuts for <code>core.autocrlf</code>, <code>core.editor</code>, <code>pull.rebase</code>, <code>fetch.prune</code>, <code>diff.tool</code> and <code>merge.tool</code>. Sensitive values are redacted before they reach the interface.</p>
+
+          <h3 id="general">General and appearance</h3>
+          <ul>
+            <li><strong>Appearance:</strong> dark, light or system theme, and English or Spanish with instant switching.</li>
+            <li><strong>Automatic fetch:</strong> the open repository runs <code>git fetch --all --prune</code> every 5 minutes by default. Change the interval (off, 1, 5, 10, 15, 30 or 60 min) in <span class="manual__path">Settings → General</span>. It never asks for credentials.</li>
+            <li><strong>When closing the window:</strong> by default Arka keeps running in the background with a tray icon; fetch, Memory, maintenance, notifications and terminals keep working. Quit from the tray or with <kbd>Cmd/Ctrl</kbd>+<kbd>Q</kbd>.</li>
+            <li><strong>System notifications</strong> when a clone or another long task finishes or fails, if the window is not in front.</li>
+          </ul>
+        </section>
+
+        <section id="history" aria-labelledby="h-history">
+          <h2 id="h-history">History and graph</h2>
+          <p>History is the central view: a virtualised graph with one coloured lane per branch, the “Branch / Tag” column, worktrees, unpushed commits and commits that only exist on the remote.</p>
+          <ul>
+            <li><strong>Uncommitted changes</strong> are the first row of the graph. Select it to see the pending changes and the commit form; its context menu offers <em>Discard changes…</em> with confirmation.</li>
+            <li><strong>Filters</strong> by message, author or email, branch, dates, path, merges and hash, with a summary of the active filters.</li>
+            <li><strong>Columns</strong>: choose which columns to show and the graph size (60–160%).</li>
+            <li><strong>Commit detail</strong> with files, notes, signature and “Explain with AI”. Close it with the X in its header; <kbd>Enter</kbd> opens it again.</li>
+            <li><strong>Drag branches</strong>: drag a branch label onto another branch or commit to choose fast-forward, merge, rebase or reset. Each option opens its wizard already filled in.</li>
+            <li><strong>Guided bisect</strong>: in a commit’s menu, <em>Find regression from here (bisect)…</em>. Mark each step Good, Bad or Skip until you find the first bad commit.</li>
+            <li><strong>Compare</strong> two branches, tags or commits, <strong>blame</strong> grouped by commit and <strong>file history</strong> that follows renames.</li>
+            <li><strong>GPG/SSH signatures</strong>: a subtle badge marks verified commits; amber if the key is not trusted, red if the signature is invalid.</li>
+          </ul>
+          <h3 id="immersive-graph">Immersive graph</h3>
+          <p>Press <kbd>G</kbd> to see the history full screen, metro or topological style: wheel zoom, inertial panning, a minimap and filters that dim whatever does not match. Pin a commit card to open its detail, follow its route or check it out. <kbd>0</kbd> fits, <kbd>F</kbd> goes full screen and <kbd>Esc</kbd> closes.</p>
+          <figure>
+            <img src="/assets/screenshots/git/grafo-inmersivo-filtros.webp" width="1600" height="1000" loading="lazy" alt="Immersive graph with filters that dim the commits that do not match">
+            <figcaption>Immersive graph with active filters.</figcaption>
+          </figure>
+        </section>
+
+        <section id="changes" aria-labelledby="h-changes">
+          <h2 id="h-changes">Changes and commits</h2>
+          <ol>
+            <li>Open the <strong>Changes</strong> tab. <em>Unstaged</em> files are at the top; <em>staged</em> ones below.</li>
+            <li>Stage by <strong>file</strong> (the + button), by <strong>hunk</strong> or by <strong>line</strong>: tick the diff lines and press <em>Stage selection</em>. Discarding works the same way and asks for confirmation; if the file changed in the meantime, Arka notices.</li>
+            <li>Write the summary (72-character counter) and, if you like, the description. The AI button generates title and description, streamed.</li>
+            <li>Check the active identity and the hooks that will run, turn on <em>Amend last</em> if you need to, and press <strong>Commit</strong>.</li>
+          </ol>
+          <ul>
+            <li><strong>Ignore</strong>: right-click an unstaged file and choose the root <code>.gitignore</code> or the folder’s one.</li>
+            <li><strong>Images and binaries</strong> are previewed in the diff.</li>
+            <li><strong>Patches</strong>: export commits as a patch from History and import them later.</li>
+          </ul>
+          <h3 id="conflicts">Conflicts</h3>
+          <p>Conflicts are resolved in a three-pane editor (ours, base, theirs) with the result below and block navigation. The AI can suggest a resolution per block or “Resolve all with AI”; you always review it before it is applied.</p>
+        </section>
+
+        <section id="branches" aria-labelledby="h-branches">
+          <h2 id="h-branches">Branches, integrating and undo</h2>
+          <p>Every operation that can rewrite history or lose work goes through a step-by-step wizard: it shows what moves, which commits and files change and the exact git command, and does nothing until you confirm.</p>
+          <ul>
+            <li><strong>Branches</strong>: create, check out, rename and delete, with ahead/behind for local and remote ones. Also from a commit’s menu or the sidebar. You can <em>Archive…</em> branches and tags.</li>
+            <li><strong>Integrate</strong>: merge <code>ff-only</code>, <code>no-ff</code> or <code>squash</code>; visual interactive rebase; cherry-pick and revert.</li>
+            <li><strong>Reset</strong> shows the affected commits and files before you confirm; hard mode is labelled “Discard changes and reset”.</li>
+            <li>Full <strong>stash</strong>: create, list, view diff, apply, pop and drop.</li>
+            <li>Lightweight and annotated <strong>tags</strong>, with remote push and delete.</li>
+            <li><strong>Force push</strong> only with <code>--force-with-lease</code> and explicit confirmation.</li>
+          </ul>
+          <h3 id="undo">Undo</h3>
+          <p>The toolbar’s <strong>Undo</strong> button reverts the last action. To go further back, the <strong>Reflog</strong> tab lists HEAD moves with their changes; “Restore state” takes you back to any of them through a wizard.</p>
+        </section>
+
+        <section id="worktrees" aria-labelledby="h-worktrees">
+          <h2 id="h-worktrees">Worktrees and terminals</h2>
+          <ul>
+            <li>The <strong>worktree picker</strong> in the repository bar shows the active one and opens a panel with terminal, colour, lock, delete and “Clean up orphans”.</li>
+            <li>Each worktree has a <strong>stable colour</strong> you can change and its own base folder (global or per repository), with a low-space warning and disconnected-drive detection.</li>
+            <li><kbd>Ctrl/Cmd</kbd>+<kbd>J</kbd> opens the <strong>terminal panel</strong>: a real PTY per worktree with the shell you configure, or “open in the system terminal”.</li>
+          </ul>
+        </section>
+
+        <section id="github" aria-labelledby="h-github">
+          <h2 id="h-github">GitHub and code review</h2>
+          <ul>
+            <li>The <strong>GitHub</strong> tab lists PRs with checks and reviewers; you can create a PR, check one out, browse issues, create one and create a branch from an issue.</li>
+            <li>Home shows <strong>PRs and issues from all your repositories</strong>, favourites and recent ones, plus notifications.</li>
+            <li><strong>Review</strong> on a PR (or <em>Review branch</em> in a branch’s menu) opens the <strong>Review</strong> tab: it compares <code>base...head</code> and lets you tick each file as “Reviewed”; if the file changes, it goes back to pending.</li>
+          </ul>
+        </section>
+
+        <section id="assistant" aria-labelledby="h-assistant">
+          <h2 id="h-assistant">AI assistant</h2>
+          <p>Open the assistant from the toolbar (the sparkle icon). It docks to the side and resizes, or opens in its own window per repository.</p>
+          <ul>
+            <li><strong>Context</strong>: answers with what you attach as chips (staged, unstaged, commit, branch, file, PR, conflicts), with a token preview.</li>
+            <li><strong>Investigate</strong>: a read-only agent walks the repository and summarises its research inside the answer.</li>
+            <li><strong>Plan</strong>: proposes steps you can download as Markdown.</li>
+          </ul>
+          <p><kbd>Enter</kbd> sends and <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a new line. Prompts can be saved and conversations stay in the history. The assistant never runs operations: if it proposes one, it opens it in its step-by-step wizard.</p>
+          <h3 id="improvements">AI code improvements</h3>
+          <p>In a commit’s menu, <em>Analyse improvements with AI…</em> reviews the change and shows progress by phase (prepared, reasoning, responding, improvements found) with input, output and reasoning tokens, speed and time.</p>
+        </section>
+
+        <section id="memory" aria-labelledby="h-memory">
+          <h2 id="h-memory">Memory</h2>
+          <p>Memory is a local index (SQLite) per repository with symbols, relationships, tests and commit notes. It feeds the chat, the context feature and an <strong>MCP server</strong> for external assistants. Indexing sends nothing off your machine.</p>
+          <ul>
+            <li>It indexes in the background and incrementally: only changed files are re-parsed. You can pause, reindex, compact or delete it. It respects <code>.gitignore</code> and <code>.arkaignore</code>.</li>
+            <li><strong>Map</strong>: modules grouped by crate; size shows the symbols and colour the health (untested functions, risks and ambiguous edges). Click a module to see its detail and dependencies.</li>
+            <li><strong>History</strong>: a timeline of the main branch with the AI note for each commit.</li>
+            <li><strong>AI commit notes</strong> (optional per repository, with a daily cap): for every new commit the AI records a summary, intent, decisions and risks. You can also review older commits by hand after seeing a token estimate.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Memory module map with the detail of a module and the index status">
+            <figcaption>Memory → Map, with a module’s detail.</figcaption>
+          </figure>
+        </section>
+
+        <section id="health" aria-labelledby="h-health">
+          <h2 id="h-health">Health and maintenance</h2>
+          <p>The <strong>Health</strong> tab scores the repository and tells you what to do: integrity, stale remote branches, orphan worktrees and pending maintenance.</p>
+          <ul>
+            <li><strong>Optimise</strong> runs <code>git gc --prune=now</code> and shows the size before and after (with an optional <code>--aggressive</code> mode). It also writes the commit-graph that speeds up History.</li>
+            <li><strong>Prune</strong> stale remote branches and <strong>delete worktrees</strong>, orphaned ones or every secondary one.</li>
+            <li><strong>Verify integrity</strong> runs <code>git fsck</code> and interprets it. It changes nothing.</li>
+            <li><strong>Clear lock</strong> removes an orphaned <code>index.lock</code> that leaves git stuck.</li>
+            <li><strong>Size over time</strong> for the last 7, 30 or 90 days and <strong>scheduled maintenance</strong> with <code>git maintenance</code>.</li>
+            <li><strong>Dependencies</strong> (under Tools): submodules and Git LFS with their status and actions.</li>
+          </ul>
+        </section>
+
+        <section id="shortcuts" aria-labelledby="h-shortcuts">
+          <h2 id="h-shortcuts">Keyboard shortcuts</h2>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Ctrl/Cmd</kbd>+<kbd>K</kbd></td><td>Command palette: views, actions, branches, commits and files</td></tr>
+                <tr><td><kbd>Ctrl/Cmd</kbd>+<kbd>J</kbd></td><td>Open or close the terminal panel</td></tr>
+                <tr><td><kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Fetch</td></tr>
+                <tr><td><kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>Pull</td></tr>
+                <tr><td><kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Push; creates the upstream if missing</td></tr>
+                <tr><td><kbd>G</kbd></td><td>Immersive graph</td></tr>
+                <tr><td><kbd>0</kbd> · <kbd>F</kbd> · <kbd>Esc</kbd></td><td>In the immersive graph: fit, full screen and close</td></tr>
+                <tr><td><kbd>Enter</kbd></td><td>Open the selected commit’s detail; in the chat, send</td></tr>
+                <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>New line in the assistant chat</td></tr>
+                <tr><td><kbd>Cmd/Ctrl</kbd>+<kbd>Q</kbd></td><td>Quit (asks for confirmation if operations are running)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><kbd>Mod</kbd> is <kbd>Cmd</kbd> on macOS and <kbd>Ctrl</kbd> on Windows and Linux. The app includes a keyboard help screen with every shortcut.</p>
+        </section>
+
+        <section id="troubleshooting" aria-labelledby="h-troubleshooting">
+          <h2 id="h-troubleshooting">Troubleshooting</h2>
+          <h3 id="t-macos">macOS says the app “is damaged”</h3>
+          <p>That is the quarantine applied to an app that is not notarised. Run:</p>
+          <pre><code>xattr -cr "/Applications/Arka Git.app"</code></pre>
+          <h3 id="t-keychain">Linux: AI keys or tokens are not saved</h3>
+          <p>Arka Git stores secrets in the system keychain. Make sure GNOME Keyring or KWallet is installed and unlocked. Without a keychain, the AI settings explain it instead of failing silently.</p>
+          <h3 id="t-slow">History takes a long time in a huge repository</h3>
+          <p>A fresh clone has no commit-graph, so git has to walk the whole history. Go to <span class="manual__path">Health → Optimise</span> (or turn on <code>git maintenance</code>) to write it: on Linux the first page drops from about 12 s to under 2 s.</p>
+          <h3 id="t-lock">git says another process is using the repository</h3>
+          <p>It is usually an <code>index.lock</code> left behind after an unexpected exit. Use <span class="manual__path">Health → Clear lock</span>. git operations also have time limits (60 s locally, 120 s without output on the network, 30 min for long ones) and cancelling stops the whole process group.</p>
+          <h3 id="t-ai">The assistant says AI is not configured</h3>
+          <p>Add a provider and its key in <span class="manual__path">Settings → Artificial intelligence</span> and press <em>Test connection</em>. With reasoning models, reasoning shows up as progress and the analysis stops with a clear error if it takes too long.</p>
+          <h3 id="t-gh">No PRs or issues show up</h3>
+          <p>The GitHub features use <code>gh</code>. Install it, sign in with <code>gh auth login</code> and check its status in <span class="manual__path">Settings → GitHub</span>.</p>
+          <h3 id="t-more">Anything else?</h3>
+          <p>Open an <a href="https://github.com/josAlba/Arka-git/issues" target="_blank" rel="noopener">issue on GitHub</a> with your system, the Arka Git version and the steps to reproduce it. The command audit (with secrets redacted) helps to see what git ran.</p>
+        </section>
+
+        <aside class="manual__next" aria-label="Next step">
+          <p>Ready to try it?</p>
+          <div>
+            <a class="btn btn--primary btn--sm" href="/en/git/#descargar">Download Arka Git</a>
+            <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka-git" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Source on GitHub</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer" data-module="footer">
+    <div class="container footer__inner">
+      <div class="footer__bottom">
+        <a class="nav__brand" href="/en/git/"><img src="/assets/brand/arka-git-icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>Arka Git</span></a>
+        <a class="footer__author" href="https://github.com/josAlba" target="_blank" rel="noopener"><span>by</span> JosAlba</a>
+        <p class="dim">GPL-3.0 · Part of the Arka suite · <a class="link" href="https://github.com/josAlba/arka-landing" target="_blank" rel="noopener">Source of this site</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

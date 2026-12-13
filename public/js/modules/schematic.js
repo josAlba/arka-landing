@@ -1,6 +1,7 @@
 // Esquema vivo: dibuja las líneas entre nodos según su posición real y simula una copia
 // en curso (extraer → comprimir → verificar → guardar → entregar a la nube), como en Arka.
 // Con prefers-reduced-motion las líneas quedan fijas y sin partículas (igual que la app).
+import { t } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -23,10 +24,10 @@ const WIRES_TALL = [
 ];
 
 const PHASES = [
-  [55, 'Extrayendo'],
-  [75, 'Comprimiendo'],
-  [90, 'Verificando'],
-  [101, 'Guardando'],
+  [55, t.phaseExtract],
+  [75, t.phaseCompress],
+  [90, t.phaseVerify],
+  [101, t.phaseSave],
 ];
 
 const COPY_MS = 14000;
@@ -198,22 +199,22 @@ export function init(root) {
       versions += 1;
       ui.versions.textContent = String(versions);
       ui.shop.classList.replace('is-copying', 'is-done');
-      ui.phase.textContent = 'Copiada ahora';
+      ui.phase.textContent = t.copiedNow;
       ui.pct.textContent = '';
       ui.speed.textContent = '';
       ui.dockPct.textContent = '100 %';
-      ui.dockPhase.textContent = 'Entregando a R2';
+      ui.dockPhase.textContent = t.deliveringR2;
       ui.bar.style.width = '100%';
       ui.dockBar.style.width = '100%';
       ui.r2.classList.add('is-delivering');
-      ui.r2Status.lastChild.textContent = ' Entregando…';
+      ui.r2Status.lastChild.textContent = ` ${t.delivering}`;
       ui.ringArka.style.strokeDasharray = '7 100';
       if (shop) setWireState(shop, 'ok');
       if (r2) setWireState(r2, 'deliver');
       placeLabel();
     } else if (next === 'rest') {
       ui.r2.classList.remove('is-delivering');
-      ui.r2Status.lastChild.textContent = ' Al día';
+      ui.r2Status.lastChild.textContent = ` ${t.upToDate}`;
       if (r2) setWireState(r2, 'ok');
     } else if (next === 'copy') {
       ui.shop.classList.replace('is-done', 'is-copying');

@@ -14,7 +14,10 @@
       meta.media = meta.content === (theme === 'dark' ? '#0a0d12' : '#f5f6f8') ? 'all' : 'not all';
     });
     if (button) {
-      button.title = theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+      const en = root.lang.toLowerCase().startsWith('en');
+      button.title = theme === 'dark'
+        ? (en ? 'Switch to light theme' : 'Cambiar a tema claro')
+        : (en ? 'Switch to dark theme' : 'Cambiar a tema oscuro');
       button.setAttribute('aria-label', button.title);
     }
   }

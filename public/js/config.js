@@ -29,5 +29,20 @@ export const RELEASE_SUMMARIES = {
   'v0.1.0': 'Primera versión pública',
 };
 
+// Los mismos resúmenes para /en/backup/ (releases.js elige por el idioma de la página).
+export const RELEASE_SUMMARIES_EN = {
+  'v0.4.2': 'macOS no longer asks for keychain access several times in a row, and an icon on Apple’s grid',
+  'v0.4.1': 'Scheduling follows the system time zone and the SFTP bastion works in terminal, git and databases',
+  'v0.4.0': 'New logo, SFTP through a bastion, a single keychain on macOS and a much lighter start-up',
+  'v0.3.3': 'Much faster SFTP backups on large sites, network drives on Windows and real MySQL database size',
+  'v0.3.2': 'Guided server setup, safe restore by default and pinned TLS certificates for databases',
+  'v0.3.1': 'Deduplicated incremental backups, arka-restore and bandwidth limit',
+  'v0.2.1': 'Exported configuration includes destinations, Radial schematic mode and a Servers menu',
+  'v0.2.0': 'Cloud destinations, restore tests, SQLite, MongoDB, Redis and Docker volumes',
+  'v0.1.4': 'Detail views, Git and Databases tabs, easier SSH tunnel',
+  'v0.1.1': 'Fast panel on high-density screens and an icon without flicker',
+  'v0.1.0': 'First public release',
+};
+
 export const CACHE_KEY = 'arka:releases';
 export const CACHE_TTL_MS = 10 * 60 * 1000;

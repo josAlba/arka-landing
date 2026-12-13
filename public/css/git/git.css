@@ -77,6 +77,24 @@
 
 .git-hero__window img { width: 100%; height: auto; }
 
+/* La ventana llega inclinada, como una pantalla que se levanta, y se endereza
+   con los primeros 60vh de scroll. Solo donde hay timelines de scroll. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+    .git-hero__figure { perspective: 1600px; }
+    .git-hero__window {
+      transform-origin: 50% 0;
+      animation: git-hero-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60vh;
+    }
+  }
+}
+@keyframes git-hero-lift {
+  from { transform: rotateX(16deg) scale(0.93); }
+  to { transform: none; }
+}
+
 .git-hero__caption {
   margin-top: 10px;
   text-align: center;

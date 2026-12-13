@@ -4,7 +4,7 @@
 export const REPO = 'josAlba/Arka-git';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=8`;
-export const FALLBACK_VERSION = 'v0.9.0';
+export const FALLBACK_VERSION = 'v0.18.0';
 
 // Instalador de cada enlace (data-asset) → patrón del fichero en la release.
 // Las claves mac/win/appimage son las que usa platform.js para el botón del hero.
@@ -23,6 +23,15 @@ export const ASSETS = {
 
 // Resumen de cada versión (el cuerpo de las releases solo trae descargas).
 export const RELEASE_SUMMARIES = {
+  'v0.18.0': 'Benchmarks reproducibles, Memoria incremental real y git con límites de tiempo',
+  'v0.17.0': 'Selector de modelo de IA junto a cada acción y progreso del análisis de mejoras',
+  'v0.16.0': 'La IA revisa los commits y los guarda en la Memoria, con vistas Mapa e Historia',
+  'v0.15.0': 'Errores que enseñan, paleta ampliada, reset con vista previa y un solo sistema de diseño',
+  'v0.14.0': 'Bisect guiado, parches, sparse checkout, Git LFS y mejoras de código con IA',
+  'v0.13.0': 'Revisión de código, hooks, firmas GPG/SSH, comparar ramas y claves SSH',
+  'v0.12.0': 'Salud como panel, fetch automático, remotos por SSH, reflog y submódulos',
+  'v0.11.0': 'Arrastrar ramas en el grafo y Memoria a todo el ancho',
+  'v0.10.0': 'Añadir repositorio: abrir, clonar, crear o escanear desde un solo diálogo',
   'v0.9.0': 'Nuevo Inicio, integraciones con GitHub, GitLab y Bitbucket y clonado por pasos',
   'v0.8.0': 'Cambios sin commit dentro del grafo y botón de terminal',
   'v0.7.0': 'Asistente redimensionable o en ventana aparte y barra lateral plegable',
@@ -41,3 +50,22 @@ export const RELEASE_SUMMARIES = {
 
 export const CACHE_KEY = 'arka-git:releases';
 export const CACHE_TTL_MS = 10 * 60 * 1000;
+
+// Los mismos resúmenes para /en/git/ (main.js elige por el idioma de la página).
+export const RELEASE_SUMMARIES_EN = {
+  'v0.18.0': 'Reproducible benchmarks, truly incremental Memory and time limits for git',
+  'v0.17.0': 'AI model picker next to every action and progress for the improvements analysis',
+  'v0.16.0': 'AI reviews commits and stores them in Memory, with Map and History views',
+  'v0.15.0': 'Errors that teach, a larger palette, reset preview and a single design system',
+  'v0.14.0': 'Guided bisect, patches, sparse checkout, Git LFS and AI code improvements',
+  'v0.13.0': 'Code review, hooks, GPG/SSH signatures, branch comparison and SSH keys',
+  'v0.12.0': 'Health dashboard, automatic fetch, SSH remotes, reflog and submodules',
+  'v0.11.0': 'Drag branches in the graph and full-width Memory',
+  'v0.10.0': 'Add repository: open, clone, create or scan from a single dialog',
+  'v0.9.0': 'New Home, GitHub, GitLab and Bitbucket integrations and step-by-step cloning',
+  'v0.8.0': 'Uncommitted changes inside the graph and a terminal button',
+  'v0.7.0': 'Resizable assistant or in its own window, and a collapsible sidebar',
+  'v0.6.0': 'Immersive metro-style graph, resizable panels and a new logo',
+  'v0.5.1': 'Read-only internal agent and Plan mode with Markdown download',
+  'v0.5.0': 'Repository memory in the chat, avatars in the graph and configurable columns',
+};

@@ -22,7 +22,9 @@ Una **suite de landings 100 % estáticas** (HTML, CSS y JavaScript nativo, sin f
 
 - **`/`** — portada de la suite: presenta **Arka Backup**, **Arka Git** y **Arka DB**, sus principios comunes y las descargas de cada producto.
 - **`/backup/`** — landing de Arka Backup: el **esquema animado** de servidores → equipo → destinos, funciones, capturas y descargas de [GitHub Releases](https://github.com/josAlba/Arka/releases).
-- **`/git/`** — landing de [Arka Git](https://github.com/josAlba/Arka-git): grafo de commits, worktrees, terminales, GitHub, IA opcional y descargas por sistema.
+- **`/git/`** — landing de [Arka Git](https://github.com/josAlba/Arka-git): recorrido por scroll de la app, funciones, benchmarks frente a git, capturas y descargas por sistema.
+- **`/git/manual/`** — manual de Arka Git: instalar, configurar, usar y solución de problemas.
+- **`/en/`**, **`/en/backup/`**, **`/en/git/`**, **`/en/git/manual/`** y **`/en/db/`** — las mismas páginas en inglés.
 - **`/db/`** — landing de [Arka DB](https://github.com/josAlba/Arka-db): mapa de servidores, grafo de tablas, motores, hoja de ruta y descargas (versiones preliminares).
 - Cada landing de producto usa los colores de su logo: cian → azul (Backup), violeta (Git) y ámbar → rojo (DB). La portada mantiene el verde y el azul de la suite.
 - Las cuatro leen la última versión de la API de GitHub y detectan el sistema operativo; sin JavaScript, los enlaces y versiones estáticos siguen funcionando.
@@ -106,8 +108,8 @@ npx wrangler deploy
 
 ## Nueva versión de Arka Git
 
-1. Cambia `FALLBACK_VERSION` y añade el resumen en `RELEASE_SUMMARIES` (`public/js/git/config.js`).
-2. Sustituye la versión anterior en `public/git/index.html` (textos `data-version` y enlaces de descarga).
+1. Cambia `FALLBACK_VERSION` y añade el resumen en `RELEASE_SUMMARIES` y `RELEASE_SUMMARIES_EN` (`public/js/git/config.js`).
+2. Sustituye la versión anterior en `public/git/index.html` y `public/en/git/index.html` (textos `data-version` y enlaces de descarga).
 3. Actualiza la versión estática de la portada: `data-suite-version="git"` en `public/index.html`.
 4. Si hay funciones nuevas, añádelas a partir del [README](https://github.com/josAlba/Arka-git/blob/main/README.md) y el [CHANGELOG](https://github.com/josAlba/Arka-git/blob/main/CHANGELOG.md).
 

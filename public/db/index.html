@@ -6,6 +6,9 @@
   <title>Arka DB — Gestor visual de bases de datos con mapa de servidores</title>
   <meta name="description" content="Explora tus servidores en un mapa y las relaciones entre tablas en un grafo. Arka DB es un gestor local de código abierto para PostgreSQL, MySQL, MariaDB y SQLite.">
   <link rel="canonical" href="https://arka-dev.com/db/">
+  <link rel="alternate" hreflang="es" href="https://arka-dev.com/db/">
+  <link rel="alternate" hreflang="en" href="https://arka-dev.com/en/db/">
+  <link rel="alternate" hreflang="x-default" href="https://arka-dev.com/db/">
   <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 
@@ -157,10 +160,18 @@
         <a class="nav__suite" href="/">Suite Arka</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#funciones">Funciones</a>
-        <a href="#capturas">Capturas</a>
-        <a href="#seguridad">Seguridad</a>
+        <div class="nav__more">
+          <button type="button" class="nav__more-btn" aria-expanded="false" aria-controls="nav-more">Más <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav__more-panel" id="nav-more">
+            <a href="#capturas">Capturas</a>
+            <a href="#seguridad">Seguridad</a>
+            <a href="#descargar">Descargas</a>
+          </div>
+        </div>
+        <a class="nav__menu-lang" href="/en/db/" hreflang="en" lang="en">English</a>
       </nav>
       <div class="nav__actions">
+        <a class="nav__lang" href="/en/db/" hreflang="en" lang="en" title="Read in English" aria-label="English version">EN</a>
         <button type="button" class="theme-switch" data-theme-switch hidden aria-label="Cambiar tema">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
             <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>

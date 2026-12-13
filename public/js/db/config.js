@@ -26,5 +26,12 @@ export const RELEASE_SUMMARIES = {
   'v0.2.0': 'Primera versión con instaladores: conexiones, inicio animado, grafo y asistente',
 };
 
+// Los mismos resúmenes para /en/db/ (main.js elige por el idioma de la página).
+export const RELEASE_SUMMARIES_EN = {
+  'v0.7.1': 'Fixes for connections, backups and screenshots of the Star Atlas redesign',
+  'v0.7.0': 'Star Atlas: map, graph, flexible query, data and migrations',
+  'v0.2.0': 'First release with installers: connections, animated home, graph and assistant',
+};
+
 export const CACHE_KEY = 'arka-db:releases';
 export const CACHE_TTL_MS = 10 * 60 * 1000;

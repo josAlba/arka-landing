@@ -1,11 +1,12 @@
 // Lee las releases de GitHub y actualiza versión, enlaces de descarga, tamaños y la lista
 // de versiones. Si la API falla, se quedan los enlaces estáticos del HTML (que ya funcionan).
 // `createReleases` permite reutilizar el módulo con la configuración de cada producto.
+import { t, locale, lang } from './i18n.js';
 
-import { RELEASES_API, ASSETS, RELEASE_SUMMARIES, CACHE_KEY, CACHE_TTL_MS, REPO_URL } from '../config.js';
+import { RELEASES_API, ASSETS, RELEASE_SUMMARIES, RELEASE_SUMMARIES_EN, CACHE_KEY, CACHE_TTL_MS, REPO_URL } from '../config.js';
 
-const dateFmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
-const formatSize = (bytes) => `${(bytes / 1024 / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1 })} MB`;
+const dateFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+const formatSize = (bytes) => `${(bytes / 1024 / 1024).toLocaleString(locale, { maximumFractionDigits: 1 })} MB`;
 
 export function createReleases({ releasesApi, assets, summaries, cacheKey, cacheTtlMs, repoUrl }) {
   function readCache() {
@@ -79,7 +80,7 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
       tag.textContent = r.tag;
 
       const summary = document.createElement('span');
-      summary.textContent = summaries[r.tag] || 'Notas de la versión en GitHub';
+      summary.textContent = summaries[r.tag] || t.releaseNotes;
 
       const time = document.createElement('time');
       time.dateTime = r.date;
@@ -89,7 +90,7 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
       if (r === latest || r.prerelease) {
         const chip = document.createElement('span');
         chip.className = r === latest ? 'chip chip--ok' : 'chip chip--warn';
-        chip.textContent = r === latest ? 'Última' : 'Preliminar';
+        chip.textContent = r === latest ? t.latest : t.prerelease;
         a.append(chip);
       }
       a.append(time);
@@ -107,7 +108,7 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
       if (!latest) return;
       applyLatest(root, latest);
       renderList(root, releases, latest);
-      if (status) status.textContent = `Última versión: ${latest.tag}, publicada el ${dateFmt.format(new Date(latest.date))}.`;
+      if (status) status.textContent = t.latestStatus(latest.tag, dateFmt.format(new Date(latest.date)));
       document.dispatchEvent(new CustomEvent('arka:release', { detail: latest }));
     } catch (err) {
       console.warn('[arka] releases sin conexión con GitHub; se usan los enlaces estáticos.', err);
@@ -118,7 +119,7 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
         a.href = `${repoUrl}/releases`;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.textContent = 'Comprueba la última versión en GitHub';
+        a.textContent = t.checkLatest;
         status.append(a, '.');
       }
     }
@@ -128,7 +129,7 @@ export function createReleases({ releasesApi, assets, summaries, cacheKey, cache
 export const init = createReleases({
   releasesApi: RELEASES_API,
   assets: ASSETS,
-  summaries: RELEASE_SUMMARIES,
+  summaries: lang === 'en' ? RELEASE_SUMMARIES_EN : RELEASE_SUMMARIES,
   cacheKey: CACHE_KEY,
   cacheTtlMs: CACHE_TTL_MS,
   repoUrl: REPO_URL,

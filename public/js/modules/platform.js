@@ -1,5 +1,6 @@
 // Detecta el sistema operativo del visitante: resalta su tarjeta de descarga y
 // convierte el botón principal del hero en «Descargar para …».
+import { t } from './i18n.js';
 
 const LABELS = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
 export function detectPlatform() {
@@ -21,7 +22,7 @@ export function init(root) {
   const current = cards.filter(card => card.dataset.platform === os);
   if (hero && heroLabel) {
     hero.href = '#descargar';
-    heroLabel.textContent = current.length ? `Elegir instalador para ${LABELS[os]}` : 'Ver instaladores';
+    heroLabel.textContent = current.length ? t.pickInstaller(LABELS[os]) : t.seeInstallers;
   }
   if (!current.length) return;
   current.forEach(card => card.classList.add('is-current'));
@@ -30,7 +31,7 @@ export function init(root) {
   const details = document.createElement('details');
   details.className = 'download__others';
   const summary = document.createElement('summary');
-  summary.textContent = 'Otros sistemas y formatos';
+  summary.textContent = t.otherSystems;
   const alternatives = document.createElement('div');
   alternatives.className = grid.className;
   details.append(summary, alternatives);

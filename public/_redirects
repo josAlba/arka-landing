@@ -5,6 +5,8 @@
 /arka         /backup/                                         301
 /git          /git/                                            301
 /arka-git     /git/                                            301
+/manual       /git/manual/                                     301
+/git-manual   /git/manual/                                     301
 /github       https://github.com/josAlba/Arka                 302
 /releases     https://github.com/josAlba/Arka/releases        302
 /latest       https://github.com/josAlba/Arka/releases/latest 302
