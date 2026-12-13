@@ -2,6 +2,7 @@
 // navega con ← → y cierra con Escape devolviendo el foco. Sin JS, el enlace abre la imagen.
 
 export function init(root) {
+  initGroups(root);
   const dialog = root.querySelector('[data-lightbox-dialog]');
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
@@ -41,4 +42,25 @@ export function init(root) {
   // Clic fuera de la imagen (en el fondo) cierra
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { img.removeAttribute('src'); opener?.focus(); });
+}
+
+// Cada familia de capturas tiene su propio selector. Sin JS se ven todas.
+function initGroups(root) {
+  for (const group of root.querySelectorAll('[data-shots]')) {
+    const menu = group.querySelector('.shots__choices');
+    const shots = [...group.querySelectorAll('figure')];
+    const select = index => shots.forEach((shot, i) => {
+      shot.hidden = index !== i;
+      menu.children[i].setAttribute('aria-pressed', String(index === i));
+    });
+    shots.forEach((shot, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = shot.querySelector('figcaption').textContent;
+      button.addEventListener('click', () => select(i));
+      menu.append(button);
+    });
+    select(0);
+    menu.hidden = false;
+  }
 }

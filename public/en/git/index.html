@@ -39,14 +39,13 @@
   <!-- Módulos reutilizados -->
   <link rel="stylesheet" href="/css/sections/nav.css">
   <link rel="stylesheet" href="/css/sections/hero.css">
-  <link rel="stylesheet" href="/css/sections/flow.css">
   <link rel="stylesheet" href="/css/sections/features.css">
   <link rel="stylesheet" href="/css/sections/gallery.css">
   <link rel="stylesheet" href="/css/sections/security.css">
   <link rel="stylesheet" href="/css/sections/download.css">
   <!-- Identidad y piezas propias de Arka Git -->
   <link rel="stylesheet" href="/css/git/git.css">
-  <link rel="stylesheet" href="/css/git/tour.css">
+  <link rel="stylesheet" href="/css/sections/tour.css">
   <link rel="stylesheet" href="/css/git/perf.css">
 
   <link rel="modulepreload" href="/js/modules/nav.js">
@@ -160,7 +159,6 @@
         <div class="nav__more">
           <button type="button" class="nav__more-btn" aria-expanded="false" aria-controls="nav-more">More <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="nav__more-panel" id="nav-more">
-            <a href="#como-funciona">How it works</a>
             <a href="#rendimiento">Performance</a>
             <a href="#capturas">Screenshots</a>
             <a href="#seguridad">Security</a>
@@ -192,227 +190,137 @@
 
   <main id="contenido">
     <!-- ═══════════ Módulo: hero ═══════════ -->
-    <section class="hero git-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <a class="hero__badge" href="https://github.com/josAlba/Arka-git/releases/latest" target="_blank" rel="noopener" data-release-link>
-          <span class="chip chip--info"><span class="dot"></span>New</span>
-          <span><span data-version>v0.18.0</span> · benchmarks against git, incremental Memory and time limits for git</span>
-          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-        <h1 class="hero__title" id="hero-title">
-          Follow your branches.<br>
-          <span class="hero__accent">Review every change.</span>
-        </h1>
-        <p class="hero__lead">
-          Arka Git is a desktop git client that <strong>shows what will happen before it happens</strong>: commit graph, guided operations, worktrees, terminals, GitHub, a memory of your code and an AI assistant that suggests. You decide.
-        </p>
-        <div class="hero__ctas">
-          <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
-            <svg aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-hero-label>Download Arka Git</span>
-            <span class="btn__meta" data-version>v0.18.0</span>
+    <section class="hero product-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
+      <div class="container product-hero__intro">
+        <svg class="product-hero__graph" viewBox="0 0 480 450" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+          <g class="product-hero__branch">
+            <path d="M214 470V-20"/>
+            <circle cx="214" cy="372" r="8"/><circle cx="214" cy="270" r="8"/>
+            <circle cx="214" cy="106" r="10"/><circle cx="214" cy="106" r="21" opacity=".35"/>
+            <text x="248" y="112">main</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M214 418C214 360 354 374 354 300V210"/>
+            <circle cx="354" cy="280" r="7"/><circle cx="354" cy="210" r="9"/>
+            <text x="376" y="216">fix</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M214 330C214 286 74 298 74 227V162C74 96 214 168 214 106"/>
+            <circle cx="74" cy="224" r="8"/><circle cx="74" cy="162" r="8"/>
+            <text x="22" y="205">dev</text>
+          </g>
+        </svg>
+        <div class="hero__inner">
+          <a class="product-hero__release mono" href="https://github.com/josAlba/Arka-git/releases/latest" target="_blank" rel="noopener" data-release-link>
+            Arka Git <span data-version>v0.18.0</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn" href="https://github.com/josAlba/Arka-git" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-github"/></svg> View the source
-          </a>
-        </div>
-        <p class="hero__meta">
-          Free and open source (GPL-3.0) · macOS 11+, Windows 10/11 and Linux · git 2.30+ · <a class="link" href="#descargar">All downloads</a>
-        </p>
-        <ul class="git-pills" aria-label="What Arka Git includes">
-          <li><span class="git-pills__dot lane-0"></span>Graph</li>
-          <li><span class="git-pills__dot lane-1"></span>Worktrees</li>
-          <li><span class="git-pills__dot lane-2"></span>Terminals</li>
-          <li><span class="git-pills__dot lane-3"></span>GitHub</li>
-          <li><span class="git-pills__dot lane-4"></span>Optional AI</li>
-          <li><span class="git-pills__dot lane-5"></span>Memory</li>
-          <li><span class="git-pills__dot lane-6"></span>Health</li>
-        </ul>
-      </div>
-
-      <div class="container git-hero__media">
-        <figure class="git-hero__figure" aria-labelledby="git-shot-caption">
-          <div class="window git-hero__window">
-            <img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" fetchpriority="high" alt="Arka Git immersive graph with commits by lane and the selected commit’s details">
-          </div>
-          <figcaption class="git-hero__caption" id="git-shot-caption">Arka Git · immersive graph with lanes and commit details</figcaption>
-          <details class="hero__demo">
-            <summary>See the diff</summary>
-            <a href="/assets/screenshots/git/cambios.webp" data-lightbox="Modified files and line-by-line changes">
-              <img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Modified files and line-by-line changes. Enlarge screenshot">
+          <h1 class="hero__title" id="hero-title">
+            Git at a glance.<br>
+            <span class="hero__accent">Branch by branch.</span>
+          </h1>
+          <p class="hero__lead">Explore the commit graph, review changes line by line and ask AI about your code.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-hero-label>Download Arka Git</span>
             </a>
-          </details>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ═══════════ Módulo: flow ═══════════ -->
-    <section class="section flow" id="como-funciona" data-module="flow" aria-labelledby="flow-title">
-      <div class="container">
-        <header class="section__head" data-reveal>
-          <p class="section__eyebrow">See before you act</p>
-          <h2 class="section__title" id="flow-title">Every risky operation is explained before it runs.</h2>
-          <p class="section__lead">Merge, rebase, reset, cherry-pick or force push stop being scary: Arka Git shows the effect, the equivalent command and waits for your confirmation.</p>
-        </header>
-        <ol class="flow__steps">
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">01</span>
-            <h3>Pick the operation</h3>
-            <p>A step-by-step wizard for actions that can rewrite history or lose work.</p>
-            <ul class="flow__tags"><li>Merge</li><li>Rebase</li><li>Reset</li><li>Cherry-pick</li><li>Force push</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">02</span>
-            <h3>Read the summary</h3>
-            <p>Which branches move, which commits come in, which files change and the exact git command that will run.</p>
-            <ul class="flow__tags"><li>Effects</li><li>Diagrams</li><li>git command</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">03</span>
-            <h3>Confirm</h3>
-            <p>Nothing is applied without your OK. The AI can suggest a resolution or a message; you always review it first.</p>
-            <ul class="flow__tags"><li>Confirmation</li><li>Reversible</li><li>Reviewable AI</li></ul>
-          </li>
-        </ol>
+            <a class="btn btn--ghost" href="#recorrido">Take the tour <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="hero__meta"><a class="link" href="https://github.com/josAlba/Arka-git" target="_blank" rel="noopener">Open source</a> · macOS, Windows and Linux</p>
+        </div>
       </div>
     </section>
 
     <!-- ═══════════ Módulo: tour ═══════════ -->
-    <section class="section tour" id="recorrido" data-module="tour" aria-labelledby="tour-title">
-      <div class="container">
-        <header class="section__head" data-reveal>
-          <h2 class="section__title" id="tour-title">A walk through a real repository.</h2>
-          <p class="section__lead">Scroll slowly: the window stays with you, switches views and zooms into what matters in each one.</p>
-        </header>
-
-        <div class="tour__grid">
-          <ol class="tour__steps">
-            <li class="tour__step" data-tour-step data-lane="0">
-              <p class="tour__view"><span class="tour__node" aria-hidden="true"></span><b>Home</b> all your repositories</p>
-              <h3>Pick up where you left off.</h3>
-              <p>“Continue” shows your latest repositories and <strong>what is pending in each</strong>: uncommitted changes, commits to push or to pull. Below: metrics, activity, PRs and suggested tasks.</p>
-              <ul class="tour__facts">
-                <li>Open, clone, create or scan a folder</li>
-                <li><kbd>Ctrl/Cmd+K</kbd> search and a terminal in the top bar</li>
-              </ul>
-              <figure class="tour__inline"><img src="/assets/screenshots/git/inicio.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Home with the Continue section, metrics, repository table, activity, pull requests and suggested tasks"></figure>
-            </li>
-            <li class="tour__step" data-tour-step data-lane="1">
-              <p class="tour__view"><span class="tour__node" aria-hidden="true"></span><b>History</b> arka-git · develop</p>
-              <h3>One coloured lane per branch.</h3>
-              <p>Local and remote branches, tags, worktrees and unpushed commits in a virtualised graph. <strong>Uncommitted changes</strong> are the first row, with the commit form right next to them.</p>
-              <ul class="tour__facts">
-                <li>Drag a branch onto another: fast-forward, merge, rebase or reset</li>
-                <li>Guided bisect and comparing two branches, tags or commits</li>
-                <li>GPG/SSH signatures verified on every commit</li>
-              </ul>
-              <figure class="tour__inline"><img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" loading="lazy" alt="Arka Git history with a lane-based commit graph, branch labels and the commit detail panel"></figure>
-            </li>
-            <li class="tour__step" data-tour-step data-lane="2">
-              <p class="tour__view"><span class="tour__node" aria-hidden="true"></span><b>Immersive graph</b> key <kbd>G</kbd></p>
-              <h3>Your history as a metro map.</h3>
-              <p>Full screen with zoom, inertial panning and a minimap. Pin a <strong>commit card</strong>, follow its route or check it out without leaving the map.</p>
-              <ul class="tour__facts">
-                <li>Filters that dim whatever does not match</li>
-                <li>Full keyboard support: wheel, drag, <kbd>0</kbd> to fit</li>
-              </ul>
-              <figure class="tour__inline"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Metro-style immersive graph with a pinned commit card and the minimap"></figure>
-            </li>
-            <li class="tour__step" data-tour-step data-lane="3">
-              <p class="tour__view"><span class="tour__node" aria-hidden="true"></span><b>Changes</b> 1 unstaged</p>
-              <h3>Stage a single line if you want.</h3>
-              <p>Stage and discard by file, hunk or line. The commit form shows the <strong>active identity</strong>, the hooks that will run and a 72-character counter.</p>
-              <ul class="tour__facts">
-                <li>Title and description generated by AI, streamed</li>
-                <li>Three-pane conflicts: ours, base, theirs and result</li>
-                <li>Images and binaries previewed in the diff</li>
-              </ul>
-              <figure class="tour__inline"><img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Changes view with an unstaged file, line-by-line diff and the commit form with identity and hooks"></figure>
-            </li>
-            <li class="tour__step" data-tour-step data-lane="4">
-              <p class="tour__view"><span class="tour__node" aria-hidden="true"></span><b>Assistant</b> OpenRouter · Claude · OpenAI</p>
-              <h3>Ask the repository. You decide.</h3>
-              <p>Three modes: <strong>Context</strong> answers with what you attach, <strong>Investigate</strong> walks the code read-only and <strong>Plan</strong> proposes steps you can export to Markdown.</p>
-              <ul class="tour__facts">
-                <li>Pick provider and model next to every action</li>
-                <li>Diffs go through a deny-list with secrets redacted before leaving</li>
-                <li>Docked and resizable, or in its own window</li>
-              </ul>
-              <figure class="tour__inline"><img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="AI assistant docked next to the history with suggested questions and the Context, Investigate and Plan modes"></figure>
-            </li>
-            <li class="tour__step" data-tour-step data-lane="5">
-              <p class="tour__view"><span class="tour__node" aria-hidden="true"></span><b>Memory</b> local code index</p>
-              <h3>A map of your code that remembers why.</h3>
-              <p>Modules grouped by crate: size is the number of symbols and colour is their health. The AI leaves <strong>a note per commit</strong> with intent, decisions and risks.</p>
-              <ul class="tour__facts">
-                <li>Incremental SQLite index, pausable and in the background</li>
-                <li>Feeds the chat and an MCP server for external assistants</li>
-              </ul>
-              <figure class="tour__inline"><img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Memory with a module map by crate, dependencies, risks and index status"></figure>
-            </li>
-            <li class="tour__step" data-tour-step data-lane="6">
-              <p class="tour__view"><span class="tour__node" aria-hidden="true"></span><b>Health</b> maintenance</p>
-              <h3>Know when your repository needs something.</h3>
-              <p>A score with what is wrong and <strong>what to do</strong>: stale remote branches, orphan worktrees, objects to pack. Optimise or prune with the savings in plain sight.</p>
-              <ul class="tour__facts">
-                <li>Size over time, day by day</li>
-                <li>Interpreted <code>git fsck</code> and “Clear lock” for <code>index.lock</code></li>
-              </ul>
-              <figure class="tour__inline"><img src="/assets/screenshots/git/salud.webp" width="1600" height="1000" loading="lazy" alt="Health panel with an 86% score, recommendations, object store and size over time"></figure>
-            </li>
-          </ol>
-
-          <div class="tour__stage" data-tour-stage>
-            <figure class="tour__window">
-              <div class="window">
-                <div class="window__bar">
-                  <div class="window__lights" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="tour__tabs" role="group" aria-label="Tour views">
-                    <button type="button" data-tour-tab>Home</button>
-                    <button type="button" data-tour-tab>History</button>
-                    <button type="button" data-tour-tab>Graph</button>
-                    <button type="button" data-tour-tab>Changes</button>
-                    <button type="button" data-tour-tab>Assistant</button>
-                    <button type="button" data-tour-tab>Memory</button>
-                    <button type="button" data-tour-tab>Health</button>
-                  </div>
-                </div>
-                <div class="tour__screen">
-                  <div class="tour__layer" data-tour-layer data-focus="42 18 1.6">
-                    <img src="/assets/screenshots/git/inicio.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Home: Continue section with what is pending in each repository">
-                    <span class="tour__pin"><span class="tour__note">What is pending in each repo</span></span>
-                  </div>
-                  <div class="tour__layer" data-tour-layer data-focus="27 40 1.7">
-                    <img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" loading="lazy" alt="History: commit graph with one coloured lane per branch">
-                    <span class="tour__pin"><span class="tour__note">Branches, tags and worktrees</span></span>
-                  </div>
-                  <div class="tour__layer" data-tour-layer data-focus="36 26 1.55">
-                    <img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Metro-style immersive graph with a pinned commit card">
-                    <span class="tour__pin"><span class="tour__note">Pinned commit card</span></span>
-                  </div>
-                  <div class="tour__layer" data-tour-layer data-focus="47 27 1.7">
-                    <img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Changes: diff with per-line selection and commit form">
-                    <span class="tour__pin"><span class="tour__note">Stage just this line</span></span>
-                  </div>
-                  <div class="tour__layer" data-tour-layer data-focus="85 55 1.6">
-                    <img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="AI assistant with suggestions and working modes">
-                    <span class="tour__pin"><span class="tour__note">Context, Investigate or Plan</span></span>
-                  </div>
-                  <div class="tour__layer" data-tour-layer data-focus="23 71 1.6">
-                    <img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Memory: module map by crate coloured by health">
-                    <span class="tour__pin"><span class="tour__note">Size = symbols, colour = health</span></span>
-                  </div>
-                  <div class="tour__layer" data-tour-layer data-focus="22 30 1.7">
-                    <img src="/assets/screenshots/git/salud.webp" width="1600" height="1000" loading="lazy" alt="Repository health with score and recommendations">
-                    <span class="tour__pin"><span class="tour__note">Score and what to do</span></span>
-                  </div>
-                </div>
-              </div>
-              <figcaption class="tour__caption">Real Arka Git 0.18 screenshots · press a tab to jump to that view</figcaption>
-            </figure>
-          </div>
+    <section class="tour" id="recorrido" data-module="tour" aria-labelledby="tour-title">
+      <div class="tour__stage" data-tour-stage>
+        <div class="window tour__screen">
+          <div class="tour__layer is-active"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" fetchpriority="high" alt="Arka Git immersive graph with commits by lane and the selected commit’s details"></div>
+          <div class="tour__layer" data-tour-layer data-focus="42 18 1.6" aria-hidden="true"><img src="/assets/screenshots/git/inicio.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Home with the Continue section, metrics, repository table, activity, pull requests and suggested tasks"></div>
+          <div class="tour__layer" data-tour-layer data-focus="27 40 1.7" aria-hidden="true"><img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" loading="lazy" alt="Arka Git history with a lane-based commit graph, branch labels and the commit detail panel"></div>
+          <div class="tour__layer" data-tour-layer data-focus="36 26 1.55" aria-hidden="true"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Metro-style immersive graph with a pinned commit card and the minimap"></div>
+          <div class="tour__layer" data-tour-layer data-focus="47 27 1.7" aria-hidden="true"><img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Changes view with an unstaged file, line-by-line diff and the commit form with identity and hooks"></div>
+          <div class="tour__layer" data-tour-layer data-focus="85 55 1.6" aria-hidden="true"><img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="AI assistant docked next to the history with suggested questions and the Context, Investigate and Plan modes"></div>
+          <div class="tour__layer" data-tour-layer data-focus="23 71 1.6" aria-hidden="true"><img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Memory with a module map by crate, dependencies, risks and index status"></div>
+          <div class="tour__layer" data-tour-layer data-focus="22 30 1.7" aria-hidden="true"><img src="/assets/screenshots/git/salud.webp" width="1600" height="1000" loading="lazy" alt="Health panel with an 86% score, recommendations, object store and size over time"></div>
         </div>
+        <div class="tour__rail" role="group" aria-label="Chapters">
+          <button type="button" data-tour-tab aria-label="1. Home" title="Home"></button>
+          <button type="button" data-tour-tab aria-label="2. History" title="History"></button>
+          <button type="button" data-tour-tab aria-label="3. Immersive graph" title="Immersive graph"></button>
+          <button type="button" data-tour-tab aria-label="4. Changes" title="Changes"></button>
+          <button type="button" data-tour-tab aria-label="5. Assistant" title="Assistant"></button>
+          <button type="button" data-tour-tab aria-label="6. Memory" title="Memory"></button>
+          <button type="button" data-tour-tab aria-label="7. Health" title="Health"></button>
+        </div>
+        <a class="tour__skip" href="#funciones">Skip tour ↓</a>
       </div>
+      <h2 id="tour-title">A walk through a real repository.</h2>
+      <ol class="tour__steps">
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">01 &nbsp; Home</span>
+            <h3>Pick up where you left off.</h3>
+            <p>See which repositories have uncommitted changes or commits to push or pull before opening them.</p>
+            <a class="link" href="/en/git/manual/#getting-started">Read the manual →</a>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/git/inicio.webp" data-lightbox="Home"><img src="/assets/screenshots/git/inicio.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Home with the Continue section, metrics, repository table, activity, pull requests and suggested tasks"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">02 &nbsp; History</span>
+            <h3>Follow a branch.</h3>
+            <p>Each branch has its own lane. Trace a merge back to its source and select a commit to see what changed.</p>
+            <a class="link" href="/en/git/manual/#history">Read the manual →</a>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/git/historial.webp" data-lightbox="History"><img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" loading="lazy" alt="Arka Git history with a lane-based commit graph, branch labels and the commit detail panel"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">03 &nbsp; Immersive graph</span>
+            <h3>See the full picture.</h3>
+            <p>Press G to open the full-screen map. Pin a commit and trace its path through the graph.</p>
+            <a class="link" href="/en/git/manual/#immersive-graph">Read the manual →</a>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/git/grafo-inmersivo.webp" data-lightbox="Immersive graph"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Metro-style immersive graph with a pinned commit card and the minimap"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">04 &nbsp; Changes</span>
+            <h3>Choose what to commit.</h3>
+            <p>Stage a file, a hunk or a single line. Leave the rest for your next commit.</p>
+            <a class="link" href="/en/git/manual/#changes">Read the manual →</a>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/git/cambios.webp" data-lightbox="Changes"><img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Changes view with an unstaged file, line-by-line diff and the commit form with identity and hooks"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">05 &nbsp; Assistant</span>
+            <h3>What does this code do?</h3>
+            <p>Ask the AI to explore your repository in read-only mode and suggest a plan for your changes.</p>
+            <a class="link" href="/en/git/manual/#assistant">Read the manual →</a>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/git/asistente-redimensionable.webp" data-lightbox="Assistant"><img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="AI assistant docked next to the history with suggested questions and the Context, Investigate and Plan modes"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">06 &nbsp; Memory</span>
+            <h3>Find out why it changed.</h3>
+            <p>Explore the module map and read the AI notes on each commit to revisit decisions and risks.</p>
+            <a class="link" href="/en/git/manual/#memory">Read the manual →</a>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/git/memoria-modulo.webp" data-lightbox="Memory"><img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Memory with a module map by crate, dependencies, risks and index status"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">07 &nbsp; Health</span>
+            <h3>Clean up your repository.</h3>
+            <p>Spot stale remote branches and orphaned worktrees. See how much space you could reclaim before optimizing.</p>
+            <a class="link" href="/en/git/manual/#health">Read the manual →</a>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/git/salud.webp" data-lightbox="Health"><img src="/assets/screenshots/git/salud.webp" width="1600" height="1000" loading="lazy" alt="Health panel with an 86% score, recommendations, object store and size over time"></a>
+        </li>
+      </ol>
     </section>
 
     <!-- ═══════════ Módulo: features ═══════════ -->
@@ -537,147 +445,194 @@
     </section>
 
     <!-- ═══════════ Módulo: gallery ═══════════ -->
-    <section class="section gallery" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
+    <section class="section gallery shots" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Screenshots</p>
           <h2 class="section__title" id="gallery-title">This is what Arka Git looks like.</h2>
-          <p class="section__lead">Real screenshots of the app. Press to enlarge; there are more in the <a class="link" href="https://github.com/josAlba/Arka-git/tree/main/docs/images" target="_blank" rel="noopener">repository</a>.</p>
+          <p class="section__lead">Compare light and dark themes in Home and Health. Select any screenshot to enlarge it.</p>
         </header>
-        <div class="gallery__grid" data-gallery>
-          <figure class="shot shot--wide" data-reveal>
-            <a href="/assets/screenshots/git/inicio-claro.webp" data-lightbox="Home in light theme">
-              <img src="/assets/screenshots/git/inicio-claro.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Home in light theme with metrics, repositories, activity and pull requests">
+        <div class="shots__theme" data-theme-picker hidden role="group" aria-label="Page theme">
+          <button type="button" data-theme-choice="light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            Light
+          </button>
+          <button type="button" data-theme-choice="dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/></svg>
+            Dark
+          </button>
+        </div>
+        <div class="shots__pair">
+          <figure class="shot">
+            <a href="/assets/screenshots/git/inicio-claro.webp" data-lightbox="Home" data-dark-src="/assets/screenshots/git/inicio.webp">
+              <img src="/assets/screenshots/git/inicio-claro.webp" width="1600" height="1000" loading="lazy" alt="Arka Git Home with metrics, repositories, activity and pull requests">
             </a>
-            <figcaption>Home in light theme</figcaption>
+            <figcaption>Home</figcaption>
           </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/inicio-prs.webp" data-lightbox="Pull requests from all your repos">
-              <img src="/assets/screenshots/git/inicio-prs.webp" width="1600" height="1000" loading="lazy" alt="Aggregated list of pull requests from every repository with their check status">
+          <figure class="shot">
+            <a href="/assets/screenshots/git/salud-claro.webp" data-lightbox="Repository health" data-dark-src="/assets/screenshots/git/salud.webp">
+              <img src="/assets/screenshots/git/salud-claro.webp" width="1600" height="1000" loading="lazy" alt="Repository Health panel with score and recommendations">
             </a>
-            <figcaption>Pull requests from all your repos</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/inicio-menu.webp" data-lightbox="Quick actions per repository">
-              <img src="/assets/screenshots/git/inicio-menu.webp" width="1600" height="1000" loading="lazy" alt="Repository actions menu on Home: fetch, pull, terminals and file explorer">
-            </a>
-            <figcaption>Quick actions per repository</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/inicio-terminal.webp" data-lightbox="Terminal from the top bar">
-              <img src="/assets/screenshots/git/inicio-terminal.webp" width="1600" height="1000" loading="lazy" alt="Repository picker to open the built-in terminal or the system one">
-            </a>
-            <figcaption>Terminal per repository</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/clonar-cuenta.webp" data-lightbox="Clone: pick the account">
-              <img src="/assets/screenshots/git/clonar-cuenta.webp" width="1440" height="900" loading="lazy" alt="Clone wizard, Account step: gh, connected accounts or a manual URL">
-            </a>
-            <figcaption>Clone: pick the account</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/clonar-buscar.webp" data-lightbox="Clone: search the repository">
-              <img src="/assets/screenshots/git/clonar-buscar.webp" width="1440" height="900" loading="lazy" alt="Clone wizard searching repositories in a connected GitLab account">
-            </a>
-            <figcaption>Clone: search the repository</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/clonar-progreso.webp" data-lightbox="Clone: progress by phase">
-              <img src="/assets/screenshots/git/clonar-progreso.webp" width="1440" height="900" loading="lazy" alt="Clone wizard with a progress bar, current phase and git output">
-            </a>
-            <figcaption>Clone: progress by phase</figcaption>
-          </figure>
-          <figure class="shot shot--wide" data-reveal>
-            <a href="/assets/screenshots/git/memoria-historia.webp" data-lightbox="Memory: history with AI notes">
-              <img src="/assets/screenshots/git/memoria-historia.webp" width="1600" height="1000" loading="lazy" alt="Memory history with the AI note for each commit: summary, decisions, risks and the modules it touches">
-            </a>
-            <figcaption>Memory: history with AI notes</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/memoria-revisar.webp" data-lightbox="Review history with AI">
-              <img src="/assets/screenshots/git/memoria-revisar.webp" width="1600" height="1000" loading="lazy" alt="Dialog to review commits with AI, with scope and a token estimate before confirming">
-            </a>
-            <figcaption>Review history with AI</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/grafo-inmersivo-filtros.webp" data-lightbox="Filters in the immersive graph">
-              <img src="/assets/screenshots/git/grafo-inmersivo-filtros.webp" width="1600" height="1000" loading="lazy" alt="Immersive graph with filters that dim the commits that do not match">
-            </a>
-            <figcaption>Filters in the immersive graph</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/historial-columnas.webp" data-lightbox="History columns">
-              <img src="/assets/screenshots/git/historial-columnas.webp" width="1600" height="1000" loading="lazy" alt="History Columns menu open, with graph size">
-            </a>
-            <figcaption>History columns</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/historial-wip.webp" data-lightbox="Pending changes in the graph">
-              <img src="/assets/screenshots/git/historial-wip.webp" width="1600" height="1000" loading="lazy" alt="History with the uncommitted changes row and its pending changes panel">
-            </a>
-            <figcaption>Pending changes in the graph</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/github.webp" data-lightbox="GitHub: PRs and checks">
-              <img src="/assets/screenshots/git/github.webp" width="1600" height="1000" loading="lazy" alt="GitHub view with pull requests, checks, reviewers and detail">
-            </a>
-            <figcaption>GitHub: PRs and checks</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/integraciones.webp" data-lightbox="Integrations">
-              <img src="/assets/screenshots/git/integraciones.webp" width="1440" height="900" loading="lazy" alt="Integration settings with gh status and GitHub, GitLab and Bitbucket accounts">
-            </a>
-            <figcaption>Integrations</figcaption>
-          </figure>
-          <figure class="shot shot--tall" data-reveal>
-            <a href="/assets/screenshots/git/mejoras-progreso.webp" data-lightbox="AI improvements in progress">
-              <img src="/assets/screenshots/git/mejoras-progreso.webp" width="860" height="592" loading="lazy" alt="AI improvements analysis with its phases, tokens, speed and response time">
-            </a>
-            <figcaption>AI improvements in progress</figcaption>
-          </figure>
-          <figure class="shot shot--tall" data-reveal>
-            <a href="/assets/screenshots/git/selector-modelo.webp" data-lightbox="Pick provider and model">
-              <img src="/assets/screenshots/git/selector-modelo.webp" width="860" height="440" loading="lazy" alt="AI model picker with provider tabs, search and a Free badge">
-            </a>
-            <figcaption>Pick provider and model</figcaption>
-          </figure>
-          <figure class="shot shot--tall" data-reveal>
-            <a href="/assets/screenshots/git/asistente-ventana.webp" data-lightbox="Assistant in its own window">
-              <img src="/assets/screenshots/git/asistente-ventana.webp" width="1600" height="2343" loading="lazy" alt="AI assistant open in its own window">
-            </a>
-            <figcaption>Assistant in its own window</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/salud-claro.webp" data-lightbox="Health in light theme">
-              <img src="/assets/screenshots/git/salud-claro.webp" width="1600" height="1000" loading="lazy" alt="Repository Health panel in light theme with score and recommendations">
-            </a>
-            <figcaption>Health in light theme</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/paleta.webp" data-lightbox="Command palette">
-              <img src="/assets/screenshots/git/paleta.webp" width="1600" height="1000" loading="lazy" alt="Command palette with fuzzy search across views, branches, commits and files">
-            </a>
-            <figcaption>Command palette</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/actividad.webp" data-lightbox="Activity">
-              <img src="/assets/screenshots/git/actividad.webp" width="1600" height="1000" loading="lazy" alt="12-week activity map with streaks and authors">
-            </a>
-            <figcaption>Activity</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/proyectos.webp" data-lightbox="Repositories as cards">
-              <img src="/assets/screenshots/git/proyectos.webp" width="1600" height="1000" loading="lazy" alt="Repositories as cards with branch, changes, last commit and an activity mini-map">
-            </a>
-            <figcaption>Repositories as cards</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/git/ajustes.webp" data-lightbox="Settings">
-              <img src="/assets/screenshots/git/ajustes.webp" width="1600" height="1000" loading="lazy" alt="Arka Git settings grouped into Appearance, Tools, Behaviour and Privacy">
-            </a>
-            <figcaption>Settings</figcaption>
+            <figcaption>Repository health</figcaption>
           </figure>
         </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">01 / 04</span>
+            <h3 id="shots-1">Repositories</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-1" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/git/proyectos.webp" data-lightbox="Repositories as cards">
+                <img src="/assets/screenshots/git/proyectos.webp" width="1600" height="1000" loading="lazy" alt="Repositories as cards with branch, changes, last commit and an activity mini-map">
+              </a>
+              <figcaption>Repositories as cards</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/inicio-prs.webp" data-lightbox="Pull requests from all your repos">
+                <img src="/assets/screenshots/git/inicio-prs.webp" width="1600" height="1000" loading="lazy" alt="Aggregated list of pull requests from every repository with their check status">
+              </a>
+              <figcaption>Pull requests from all your repos</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/inicio-menu.webp" data-lightbox="Quick actions per repository">
+                <img src="/assets/screenshots/git/inicio-menu.webp" width="1600" height="1000" loading="lazy" alt="Repository actions menu on Home: fetch, pull, terminals and file explorer">
+              </a>
+              <figcaption>Quick actions per repository</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/inicio-terminal.webp" data-lightbox="Terminal from the top bar">
+                <img src="/assets/screenshots/git/inicio-terminal.webp" width="1600" height="1000" loading="lazy" alt="Repository picker to open the built-in terminal or the system one">
+              </a>
+              <figcaption>Terminal per repository</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/actividad.webp" data-lightbox="Activity">
+                <img src="/assets/screenshots/git/actividad.webp" width="1600" height="1000" loading="lazy" alt="12-week activity map with streaks and authors">
+              </a>
+              <figcaption>Activity</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">02 / 04</span>
+            <h3 id="shots-2">Clone and connect</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-2" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/git/clonar-cuenta.webp" data-lightbox="Clone: pick the account">
+                <img src="/assets/screenshots/git/clonar-cuenta.webp" width="1440" height="900" loading="lazy" alt="Clone wizard, Account step: gh, connected accounts or a manual URL">
+              </a>
+              <figcaption>Clone: pick the account</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/clonar-buscar.webp" data-lightbox="Clone: search the repository">
+                <img src="/assets/screenshots/git/clonar-buscar.webp" width="1440" height="900" loading="lazy" alt="Clone wizard searching repositories in a connected GitLab account">
+              </a>
+              <figcaption>Clone: search the repository</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/clonar-progreso.webp" data-lightbox="Clone: progress by phase">
+                <img src="/assets/screenshots/git/clonar-progreso.webp" width="1440" height="900" loading="lazy" alt="Clone wizard with a progress bar, current phase and git output">
+              </a>
+              <figcaption>Clone: progress by phase</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/github.webp" data-lightbox="GitHub: PRs and checks">
+                <img src="/assets/screenshots/git/github.webp" width="1600" height="1000" loading="lazy" alt="GitHub view with pull requests, checks, reviewers and detail">
+              </a>
+              <figcaption>GitHub: PRs and checks</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/integraciones.webp" data-lightbox="Integrations">
+                <img src="/assets/screenshots/git/integraciones.webp" width="1440" height="900" loading="lazy" alt="Integration settings with gh status and GitHub, GitLab and Bitbucket accounts">
+              </a>
+              <figcaption>Integrations</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">03 / 04</span>
+            <h3 id="shots-3">History and tools</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-3" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/git/grafo-inmersivo-filtros.webp" data-lightbox="Filters in the immersive graph">
+                <img src="/assets/screenshots/git/grafo-inmersivo-filtros.webp" width="1600" height="1000" loading="lazy" alt="Immersive graph with filters that dim the commits that do not match">
+              </a>
+              <figcaption>Filters in the immersive graph</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/historial-columnas.webp" data-lightbox="History columns">
+                <img src="/assets/screenshots/git/historial-columnas.webp" width="1600" height="1000" loading="lazy" alt="History Columns menu open, with graph size">
+              </a>
+              <figcaption>History columns</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/historial-wip.webp" data-lightbox="Pending changes in the graph">
+                <img src="/assets/screenshots/git/historial-wip.webp" width="1600" height="1000" loading="lazy" alt="History with the uncommitted changes row and its pending changes panel">
+              </a>
+              <figcaption>Pending changes in the graph</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/paleta.webp" data-lightbox="Command palette">
+                <img src="/assets/screenshots/git/paleta.webp" width="1600" height="1000" loading="lazy" alt="Command palette with fuzzy search across views, branches, commits and files">
+              </a>
+              <figcaption>Command palette</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/ajustes.webp" data-lightbox="Settings">
+                <img src="/assets/screenshots/git/ajustes.webp" width="1600" height="1000" loading="lazy" alt="Arka Git settings grouped into Appearance, Tools, Behaviour and Privacy">
+              </a>
+              <figcaption>Settings</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">04 / 04</span>
+            <h3 id="shots-4">Memory and AI</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-4" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/git/memoria-historia.webp" data-lightbox="Memory: history with AI notes">
+                <img src="/assets/screenshots/git/memoria-historia.webp" width="1600" height="1000" loading="lazy" alt="Memory history with the AI note for each commit: summary, decisions, risks and the modules it touches">
+              </a>
+              <figcaption>Memory: history with AI notes</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/memoria-revisar.webp" data-lightbox="Review history with AI">
+                <img src="/assets/screenshots/git/memoria-revisar.webp" width="1600" height="1000" loading="lazy" alt="Dialog to review commits with AI, with scope and a token estimate before confirming">
+              </a>
+              <figcaption>Review history with AI</figcaption>
+            </figure>
+            <figure class="shot shot--tall">
+              <a href="/assets/screenshots/git/mejoras-progreso.webp" data-lightbox="AI improvements in progress">
+                <img src="/assets/screenshots/git/mejoras-progreso.webp" width="860" height="592" loading="lazy" alt="AI improvements analysis with its phases, tokens, speed and response time">
+              </a>
+              <figcaption>AI improvements in progress</figcaption>
+            </figure>
+            <figure class="shot shot--tall">
+              <a href="/assets/screenshots/git/selector-modelo.webp" data-lightbox="Pick provider and model">
+                <img src="/assets/screenshots/git/selector-modelo.webp" width="860" height="440" loading="lazy" alt="AI model picker with provider tabs, search and a Free badge">
+              </a>
+              <figcaption>Pick provider and model</figcaption>
+            </figure>
+            <figure class="shot shot--tall">
+              <a href="/assets/screenshots/git/asistente-ventana.webp" data-lightbox="Assistant in its own window">
+                <img src="/assets/screenshots/git/asistente-ventana.webp" width="1600" height="2343" loading="lazy" alt="AI assistant open in its own window">
+              </a>
+              <figcaption>Assistant in its own window</figcaption>
+            </figure>
+          </div>
+        </div>
+        <a class="link shots__more" href="https://github.com/josAlba/Arka-git/tree/main/docs/images" target="_blank" rel="noopener">More screenshots on GitHub ↗</a>
       </div>
 
       <dialog class="lightbox" data-lightbox-dialog aria-label="Enlarged screenshot">

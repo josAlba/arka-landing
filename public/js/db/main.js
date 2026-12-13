@@ -1,6 +1,7 @@
 // Punto de entrada de la landing de Arka DB. Reutiliza los módulos genéricos
 // de la landing principal y la lista de releases con la configuración de Arka DB.
 
+import * as tour from '/js/modules/tour.js';
 import * as reveal from '/js/modules/reveal.js';
 import * as gallery from '/js/modules/gallery.js';
 import * as platform from '/js/modules/platform.js';
@@ -22,6 +23,7 @@ const initReleases = createReleases({
 });
 
 const modules = [
+  [tour, '[data-module="tour"]'],
   [gallery, 'body'], // el visor recoge los [data-lightbox] de toda la página
   [platform, 'body'],
   [{ init: initReleases }, '[data-module="download"]'],

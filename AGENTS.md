@@ -68,7 +68,7 @@ public/                         ← static assets que sirve el Worker (no hay bu
     suite/home.css              Identidad y piezas propias de la portada de la suite.
     backup/backup.css           Identidad de Arka Backup (cian → azul de su logo).
     git/git.css                 Identidad y piezas propias de Arka Git.
-    git/tour.css                Recorrido por scroll de Arka Git (#recorrido).
+    sections/tour.css           Recorrido compartido de los productos.
     git/perf.css                Benchmarks de Arka Git (#rendimiento).
     git/manual.css              Manual (índice fijo, texto, notas y tablas).
     db/db.css                   Identidad y piezas propias de Arka DB.
@@ -82,7 +82,7 @@ public/                         ← static assets que sirve el Worker (no hay bu
     suite/versions.js           Actualiza versiones y enlaces desde GitHub.
     git/main.js                 Entrada de Arka Git.
     git/config.js               Repositorio, versión, instaladores y resúmenes (ES y EN) de Arka Git.
-    git/tour.js                 Recorrido: ventana fija, cambio de vista y cámara por capítulo.
+    modules/tour.js             Recorrido: ventana fija, cambio de vista y cámara por capítulo.
     git/perf.js                 Selector de repo y barras de los benchmarks.
     git/manual.js               Sección activa en el índice del manual y filtro.
     modules/i18n.js             Textos de los módulos JS según <html lang> (es / en).
@@ -98,7 +98,7 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | `nav` | `<header class="nav">` | `sections/nav.css` | `nav-boot.js` → `modules/nav.js` |
 | `hero` | `#inicio` | `sections/hero.css` | `modules/platform.js` (CTA según SO) |
 | `schematic` | dentro de `#inicio` | `sections/schematic.css` | `modules/schematic.js` |
-| `flow` | `#como-funciona` | `sections/flow.css` | — |
+| `tour` | `#como-funciona` | `sections/tour.css` | `modules/tour.js` |
 | `features` | `#funciones` | `sections/features.css` | — |
 | `sources` | `#compatibilidad` | `sections/sources.css` | — |
 | `gallery` | `#capturas` | `sections/gallery.css` | `modules/gallery.js` |
@@ -119,12 +119,16 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | Configuración (repo, versión, assets, resúmenes) | `public/js/git/config.js` |
 | Capturas WebP | `public/assets/screenshots/git/` |
 | Icono y OG | `public/assets/brand/arka-git-icon-*`, `og-git.jpg` |
-| Recorrido (`tour`, `#recorrido`) | `css/git/tour.css` · `js/git/tour.js` |
+| Recorrido (`tour`, `#recorrido`) | `css/sections/tour.css` · `js/modules/tour.js` |
 | Rendimiento (`perf`, `#rendimiento`) | `css/git/perf.css` · `js/git/perf.js` |
 | Manual | `git/manual/index.html` · `css/git/manual.css` · `js/git/manual.js` |
 | Inglés | `en/git/index.html` · `en/git/manual/index.html` |
 
-**Recorrido (`tour`).** Cada capítulo (`[data-tour-step]`, con `data-lane` = color de carril) tiene su capa en la ventana fija (`[data-tour-layer]`) en el mismo orden. `data-focus="x y zoom"` es el punto de la captura (en %) al que se acerca la cámara y donde aparece la nota (`.tour__note`). Por debajo de 900 px o sin JS cada capítulo enseña su propia captura (`.tour__inline`). Con `prefers-reduced-motion` no hay cámara: las vistas solo funden.
+**Referencia visual para los productos.** Usa Arka Git como modelo para Backup, DB y futuras aplicaciones. Comparte la cabecera de presentación (`.product-hero`), el recorrido y la galería agrupada por tareas (`.shots`). Conserva el color del logo, la ilustración y las capturas propias de cada aplicación. En la portada muestra todos los productos a la vez con enlaces directos.
+
+**Recorrido (`tour`).** Cada capítulo (`[data-tour-step]`) tiene una capa (`[data-tour-layer]`) y un botón (`[data-tour-tab]`) en el mismo orden. `data-focus="x y zoom"` fija el punto de la captura en porcentaje y el aumento. Sin JS, con movimiento reducido o por debajo de 900 × 540 px se muestra la captura de cada capítulo (`.tour__inline`).
+
+**Galería.** Agrupa las capturas relacionadas en `[data-shots]`. El selector de tema acompaña al visitante desde la galería. Usa `data-dark-src` solo cuando haya una captura real alternativa a la versión clara.
 
 **Rendimiento (`perf`).** La tabla del HTML (rust-lang/rust) se lee sin JS; `perf.js` guarda los tres repos y dibuja las barras. Los datos salen de la tabla «Rendimiento» del README de Arka Git: al cambiar, actualiza `DATA` y la tabla en las dos páginas.
 

@@ -39,7 +39,7 @@
   <!-- Módulos reutilizados -->
   <link rel="stylesheet" href="/css/sections/nav.css">
   <link rel="stylesheet" href="/css/sections/hero.css">
-  <link rel="stylesheet" href="/css/sections/flow.css">
+  <link rel="stylesheet" href="/css/sections/tour.css">
   <link rel="stylesheet" href="/css/sections/features.css">
   <link rel="stylesheet" href="/css/sections/sources.css">
   <link rel="stylesheet" href="/css/sections/gallery.css">
@@ -186,87 +186,89 @@
 
   <main id="contenido">
     <!-- ═══════════ Módulo: hero ═══════════ -->
-    <section class="hero db-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <a class="hero__badge" href="https://github.com/josAlba/Arka-db/releases/tag/v0.7.1" target="_blank" rel="noopener" data-release-link> <span class="chip chip--ok"><span class="dot"></span>New</span> <span><span data-version>v0.7.1</span> · pre-release</span>
-          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-        <h1 class="hero__title" id="hero-title">
-          The database manager<br> <span class="hero__accent">you can see.</span>
-        </h1>
-        <p class="hero__lead">
-          Your servers on a map, your tables in a graph. Arka DB is a <strong>local desktop app, written in Rust</strong>, to connect to your databases and understand their structure at a glance.
-        </p>
-        <div class="hero__ctas">
-          <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
-            <svg aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-hero-label>Choose an Arka DB installer</span> <span class="btn__meta" data-version>v0.7.1</span> </a> <a class="btn" href="https://github.com/josAlba/Arka-db" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-github"/></svg> View the code </a>
-        </div>
-        <p class="hero__meta">
-          Free and open source (GPL-3.0) · macOS, Windows and Linux · <a class="link" href="#descargar">All downloads</a>
-        </p>
-        <ul class="db-engines" aria-label="Supported engines">
-          <li><span class="db-engines__dot engine-postgres"></span>PostgreSQL</li>
-          <li><span class="db-engines__dot engine-mysql"></span>MySQL</li>
-          <li><span class="db-engines__dot engine-mariadb"></span>MariaDB</li>
-          <li><span class="db-engines__dot engine-sqlite"></span>SQLite</li>
-          <li><span class="db-engines__dot engine-redis"></span>Redis</li>
-          <li><span class="db-engines__dot engine-influx"></span>InfluxDB 2 · beta</li>
-        </ul>
-      </div>
-
-      <div class="container db-hero__media">
-        <figure class="db-hero__figure" aria-labelledby="db-shot-caption">
-          <div class="window db-hero__window">
-            <div class="window__bar" aria-hidden="true">
-              <div class="window__lights"><span></span><span></span><span></span></div>
-              <div class="window__tabs">
-                <span aria-current="page">Home</span><span>Connections</span><span>Schema</span><span>Query</span>
-              </div>
-            </div>
-            <img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" fetchpriority="high" alt="Arka DB home as a star chart: nine servers with their databases shown as stars">
-          </div>
-          <figcaption class="db-hero__caption" id="db-shot-caption">Arka DB · servers and databases on a star chart</figcaption>
-          <details class="hero__demo">
-            <summary>See the schema</summary>
-            <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Connected tables in the schema graph">
-              <img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Connected tables in the schema graph. Enlarge screenshot">
+    <section class="hero product-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
+      <div class="container product-hero__intro">
+        <svg class="product-hero__graph" viewBox="0 0 480 450" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+          <g class="product-hero__branch">
+            <path d="M100 120H196Q220 120 220 144V290Q220 314 244 314H380"/>
+            <circle cx="100" cy="120" r="10"/><circle cx="220" cy="207" r="10"/><circle cx="380" cy="314" r="10"/>
+            <text x="127" y="97">SQL</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M220 207H340Q364 207 364 183V95"/>
+            <circle cx="364" cy="95" r="10"/>
+            <text x="380" y="140">1:N</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M100 120V288Q100 312 76 312H40"/>
+            <circle cx="40" cy="312" r="10"/>
+            <text x="118" y="264">id</text>
+          </g>
+        </svg>
+        <div class="hero__inner">
+          <a class="product-hero__release mono" href="https://github.com/josAlba/Arka-db/releases/tag/v0.7.1" target="_blank" rel="noopener" data-release-link>
+            Arka DB <span data-version>v0.7.1</span> · Pre-release<svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <h1 class="hero__title" id="hero-title">
+            Your data.<br>
+            <span class="hero__accent">On a map.</span>
+          </h1>
+          <p class="hero__lead">Connect your servers and explore table relationships in an interactive graph.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-hero-label>Download Arka DB</span>
             </a>
-          </details>
-        </figure>
+            <a class="btn btn--ghost" href="#como-funciona">Take the tour <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="hero__meta"><a class="link" href="https://github.com/josAlba/Arka-db" target="_blank" rel="noopener">Open source</a> · macOS, Windows and Linux</p>
+        </div>
       </div>
     </section>
 
-    <!-- ═══════════ Módulo: flow ═══════════ -->
-    <section class="section flow" id="como-funciona" data-module="flow" aria-labelledby="flow-title">
-      <div class="container">
-        <header class="section__head" data-reveal>
-          <p class="section__eyebrow">How it works</p>
-          <h2 class="section__title" id="flow-title">From server to table in three steps.</h2>
-          <p class="section__lead">Connect, look at the map and open a database. Arka DB draws what is there without you writing a query.</p>
-        </header>
-        <ol class="flow__steps">
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">01</span>
+    <!-- ═══════════ Módulo: tour ═══════════ -->
+    <section class="tour" id="como-funciona" data-module="tour" aria-labelledby="tour-title">
+      <div class="tour__stage" data-tour-stage>
+        <div class="window tour__screen">
+          <div class="tour__layer is-active"><img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" fetchpriority="high" alt="Arka DB table graph with relationships and cardinality"></div>
+          <div class="tour__layer" data-tour-layer data-focus="50 45 1.28" aria-hidden="true"><img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Arka DB new connection wizard at the choose-engine step"></div>
+          <div class="tour__layer" data-tour-layer data-focus="50 50 1.25" aria-hidden="true"><img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" loading="lazy" alt="Arka DB star chart with nine servers and their databases"></div>
+          <div class="tour__layer" data-tour-layer data-focus="50 50 1.45" aria-hidden="true"><img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Arka DB table graph with relationships and cardinality"></div>
+        </div>
+        <div class="tour__rail" role="group" aria-label="Chapters">
+          <button type="button" data-tour-tab aria-label="1. Connection" title="Connection"></button>
+          <button type="button" data-tour-tab aria-label="2. Map" title="Map"></button>
+          <button type="button" data-tour-tab aria-label="3. Tables" title="Tables"></button>
+        </div>
+        <a class="tour__skip" href="#funciones">Skip tour ↓</a>
+      </div>
+      <h2 id="tour-title">From server to table.</h2>
+      <ol class="tour__steps">
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">01 &nbsp; Connection</span>
             <h3>Connect in four steps</h3>
             <p>Engine, connection details, appearance and test. With TLS, SSH tunnel and its own colour and icon so you recognise each connection.</p>
-            <ul class="flow__tags"><li>Engine</li><li>Details</li><li>Appearance</li><li>Test</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">02</span>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/db/new-connection.webp" data-lightbox="Connection"><img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Arka DB new connection wizard at the choose-engine step"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">02 &nbsp; Map</span>
             <h3>See it all at a glance</h3>
             <p>The star chart shows each server with its status, latency and databases as stars. You can explore it with zoom and the keyboard.</p>
-            <ul class="flow__tags"><li>Status</li><li>Latency</li><li>Databases</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">03</span>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/db/server-map.webp" data-lightbox="Map"><img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" loading="lazy" alt="Arka DB star chart with nine servers and their databases"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">03 &nbsp; Tables</span>
             <h3>Step into the schema</h3>
             <p>Click a database to see its tables and relationships as a graph, with the cardinality of each one.</p>
-            <ul class="flow__tags"><li>1:1</li><li>1:N</li><li>N:M</li></ul>
-          </li>
-        </ol>
-      </div>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Tables"><img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Arka DB table graph with relationships and cardinality"></a>
+        </li>
+      </ol>
     </section>
 
     <!-- ═══════════ Módulo: features ═══════════ -->
@@ -416,63 +418,86 @@
     </section>
 
     <!-- ═══════════ Módulo: gallery ═══════════ -->
-    <section class="section gallery" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
+    <section class="section gallery shots" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Screenshots</p>
           <h2 class="section__title" id="gallery-title">This is Arka DB.</h2>
-          <p class="section__lead">Screenshots of the real interface with sample data. Click to enlarge; they are also in the <a class="link" href="https://github.com/josAlba/Arka-db/tree/main/docs/screenshots" target="_blank" rel="noopener">repository</a>.</p>
+          <p class="section__lead">Compare light and dark themes in the main view. Select any screenshot to enlarge it.</p>
         </header>
-        <div class="gallery__grid" data-gallery>
-          <figure class="shot shot--wide" data-reveal>
-            <a href="/assets/screenshots/db/server-map.webp" data-lightbox="Home: servers and databases on the star chart">
-              <img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" loading="lazy" alt="Arka DB star chart with nine servers and their databases">
+        <div class="shots__theme" data-theme-picker hidden role="group" aria-label="Page theme">
+          <button type="button" data-theme-choice="light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            Light
+          </button>
+          <button type="button" data-theme-choice="dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/></svg>
+            Dark
+          </button>
+        </div>
+        <div class="shots__pair">
+          <figure class="shot">
+            <a href="/assets/screenshots/db/server-map-light.webp" data-lightbox="Server map" data-dark-src="/assets/screenshots/db/server-map.webp">
+              <img src="/assets/screenshots/db/server-map-light.webp" width="1440" height="900" loading="lazy" alt="Server map">
             </a>
-            <figcaption>Home</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Schema graph">
-              <img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Arka DB table graph with relationships and cardinality">
-            </a>
-            <figcaption>Schema graph</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/new-connection.webp" data-lightbox="New connection: choose the engine">
-              <img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Arka DB new connection wizard at the choose-engine step">
-            </a>
-            <figcaption>New connection</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/server-map-light.webp" data-lightbox="Home with the daytime-chart light theme">
-              <img src="/assets/screenshots/db/server-map-light.webp" width="1440" height="900" loading="lazy" alt="Arka DB map in the light theme with servers and databases">
-            </a>
-            <figcaption>Light theme</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/query.webp" data-lightbox="SQL query and results">
-              <img src="/assets/screenshots/db/query.webp" width="1440" height="900" loading="lazy" alt="Arka DB SQL query with the editor and results below">
-            </a>
-            <figcaption>SQL query</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/history.webp" data-lightbox="Query history">
-              <img src="/assets/screenshots/db/history.webp" width="1440" height="900" loading="lazy" alt="Arka DB query history with saved statements">
-            </a>
-            <figcaption>History</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/onboarding.webp" data-lightbox="First steps in Arka DB">
-              <img src="/assets/screenshots/db/onboarding.webp" width="1440" height="900" loading="lazy" alt="Arka DB welcome wizard with profile, appearance, AI and first connection steps">
-            </a>
-            <figcaption>First steps</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/assistant.webp" data-lightbox="AI assistant">
-              <img src="/assets/screenshots/db/assistant.webp" width="1440" height="900" loading="lazy" alt="Arka DB AI assistant suggesting SQL next to the graph">
-            </a>
-            <figcaption>AI assistant</figcaption>
+            <figcaption>Server map</figcaption>
           </figure>
         </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">01 / 02</span>
+            <h3 id="shots-1">Connections</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-1" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/db/onboarding.webp" data-lightbox="First steps in Arka DB">
+                <img src="/assets/screenshots/db/onboarding.webp" width="1440" height="900" loading="lazy" alt="Arka DB welcome wizard with profile, appearance, AI and first connection steps">
+              </a>
+              <figcaption>First steps</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/new-connection.webp" data-lightbox="New connection: choose the engine">
+                <img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Arka DB new connection wizard at the choose-engine step">
+              </a>
+              <figcaption>New connection</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Schema graph">
+                <img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Arka DB table graph with relationships and cardinality">
+              </a>
+              <figcaption>Schema graph</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">02 / 02</span>
+            <h3 id="shots-2">Queries</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-2" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/db/query.webp" data-lightbox="SQL query and results">
+                <img src="/assets/screenshots/db/query.webp" width="1440" height="900" loading="lazy" alt="Arka DB SQL query with the editor and results below">
+              </a>
+              <figcaption>SQL query</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/history.webp" data-lightbox="Query history">
+                <img src="/assets/screenshots/db/history.webp" width="1440" height="900" loading="lazy" alt="Arka DB query history with saved statements">
+              </a>
+              <figcaption>History</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/assistant.webp" data-lightbox="AI assistant">
+                <img src="/assets/screenshots/db/assistant.webp" width="1440" height="900" loading="lazy" alt="Arka DB AI assistant suggesting SQL next to the graph">
+              </a>
+              <figcaption>AI assistant</figcaption>
+            </figure>
+          </div>
+        </div>
+        <a class="link shots__more" href="https://github.com/josAlba/Arka-db/tree/main/docs/screenshots" target="_blank" rel="noopener">More screenshots on GitHub ↗</a>
       </div>
 
       <dialog class="lightbox" data-lightbox-dialog aria-label="Enlarged screenshot">

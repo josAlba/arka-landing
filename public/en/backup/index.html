@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="/css/sections/nav.css">
   <link rel="stylesheet" href="/css/sections/hero.css">
   <link rel="stylesheet" href="/css/sections/schematic.css">
-  <link rel="stylesheet" href="/css/sections/flow.css">
+  <link rel="stylesheet" href="/css/sections/tour.css">
   <link rel="stylesheet" href="/css/sections/features.css">
   <link rel="stylesheet" href="/css/sections/sources.css">
   <link rel="stylesheet" href="/css/sections/gallery.css">
@@ -183,29 +183,44 @@
 
   <main id="contenido">
     <!-- ═══════════ Módulo: hero ═══════════ -->
-    <section class="hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <a class="hero__badge" href="https://github.com/josAlba/Arka/releases/latest" target="_blank" rel="noopener" data-release-link> <span class="chip chip--ok"><span class="dot"></span>New</span> <span><span data-version>v0.4.2</span> · the macOS keychain no longer asks again and again</span>
-          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-        <h1 class="hero__title" id="hero-title">
-          Your server backups,<br> <span class="hero__accent">stored on your computer.</span>
-        </h1>
-        <p class="hero__lead">
-          Arka copies the <strong>databases</strong> and <strong>files</strong> on your servers, compresses them, verifies them and stores them as versions in <strong>your destinations</strong>: this computer, a disk, a NAS or the cloud, encrypted if you want. And you see it all in a live schematic.
-        </p>
-        <div class="hero__ctas">
-          <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
-            <svg aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-hero-label>Download Arka</span> <span class="btn__meta" data-version>v0.4.2</span> </a> <a class="btn" href="https://github.com/josAlba/Arka" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-github"/></svg> View the code </a>
+    <section class="hero product-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
+      <div class="container product-hero__intro">
+        <svg class="product-hero__graph" viewBox="0 0 480 450" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+          <g class="product-hero__branch">
+            <path d="M40 118H96C175 118 130 225 220 225H420"/>
+            <circle cx="40" cy="118" r="10"/><circle cx="220" cy="225" r="10"/><circle cx="420" cy="225" r="10"/>
+            <text x="40" y="94">SSH</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M220 225C316 225 268 112 366 112H414"/>
+            <circle cx="414" cy="112" r="10"/>
+            <text x="365" y="87">NAS</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M220 225C316 225 268 338 366 338H414"/>
+            <circle cx="414" cy="338" r="10"/>
+            <text x="380" y="318">S3</text>
+          </g>
+        </svg>
+        <div class="hero__inner">
+          <a class="product-hero__release mono" href="https://github.com/josAlba/Arka/releases/latest" target="_blank" rel="noopener" data-release-link>
+            Arka Backup <span data-version>v0.4.2</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <h1 class="hero__title" id="hero-title">
+            Your backups.<br>
+            <span class="hero__accent">Within reach.</span>
+          </h1>
+          <p class="hero__lead">Back up databases and files from your servers. Verify each backup and save it to your computer, a NAS or the cloud.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-hero-label>Download Arka Backup</span>
+            </a>
+            <a class="btn btn--ghost" href="#como-funciona">Take the tour <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="hero__meta"><a class="link" href="https://github.com/josAlba/Arka" target="_blank" rel="noopener">Open source</a> · macOS, Windows and Linux</p>
         </div>
-        <p class="hero__meta" data-hero-meta>
-          Free and open source (GPL-3.0) · macOS 13+, Windows 10/11 and Linux · <a class="link" href="#descargar">All downloads</a> · <a class="link" href="/en/git/">Arka Git</a>
-        </p>
       </div>
-
-      <!-- ═══════════ Módulo: schematic ═══════════ -->
       <div class="container" data-module="schematic">
         <h2 class="sr-only">Backup schematic</h2>
         <figure class="sch window" aria-labelledby="sch-caption">
@@ -344,35 +359,49 @@
       </div>
     </section>
 
-    <!-- ═══════════ Módulo: flow ═══════════ -->
-    <section class="section flow" id="como-funciona" data-module="flow" aria-labelledby="flow-title">
-      <div class="container">
-        <header class="section__head" data-reveal>
-          <p class="section__eyebrow">How it works</p>
-          <h2 class="section__title" id="flow-title">From your servers to your destinations, with nothing installed on them.</h2>
-          <p class="section__lead">Arka runs on your own computer (for example, an always-on Mac mini) and connects to the servers over SSH, SFTP, FTP or straight to the database.</p>
-        </header>
-        <ol class="flow__steps">
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">01</span>
-            <h3>Source</h3>
-            <p>Dumps the database in a consistent transaction or packs the files as a <em>stream</em>, with no temporary copy of the tree.</p>
-            <ul class="flow__tags"><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li><li>MongoDB</li><li>Redis</li><li>SFTP</li><li>Docker</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">02</span>
-            <h3>This computer</h3>
-            <p>Compresses it into a <code>.zip</code>, verifies it with CRC and SHA-256, indexes it and encrypts it with <code>age</code> if the destination asks for it.</p>
-            <ul class="flow__tags"><li>verified .zip</li><li>manifest.json</li><li>index</li><li>age</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">03</span>
-            <h3>Destinations</h3>
-            <p>Stores the version in one or more destinations, each with its own retention. If one is offline, the backup stays pending and is delivered when it comes back.</p>
-            <ul class="flow__tags"><li>Disk</li><li>USB stick</li><li>NAS</li><li>SFTP</li><li>S3 / R2</li><li>WebDAV</li></ul>
-          </li>
-        </ol>
+    <!-- ═══════════ Módulo: tour ═══════════ -->
+    <section class="tour" id="como-funciona" data-module="tour" aria-labelledby="tour-title">
+      <div class="tour__stage" data-tour-stage>
+        <div class="window tour__screen">
+          <div class="tour__layer is-active"><img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Arka main schematic with servers, this computer and the destinations"></div>
+          <div class="tour__layer" data-tour-layer data-focus="20 45 1.5" aria-hidden="true"><img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Arka main schematic with servers, this computer and the destinations"></div>
+          <div class="tour__layer" data-tour-layer data-focus="50 48 1.25" aria-hidden="true"><img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Encryption step of the Arka destination wizard"></div>
+          <div class="tour__layer" data-tour-layer data-focus="80 48 1.45" aria-hidden="true"><img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Arka schematic with a cloud destination"></div>
+        </div>
+        <div class="tour__rail" role="group" aria-label="Chapters">
+          <button type="button" data-tour-tab aria-label="1. Source" title="Source"></button>
+          <button type="button" data-tour-tab aria-label="2. Verification" title="Verification"></button>
+          <button type="button" data-tour-tab aria-label="3. Destinations" title="Destinations"></button>
+        </div>
+        <a class="tour__skip" href="#funciones">Skip tour ↓</a>
       </div>
+      <h2 id="tour-title">Follow a backup.</h2>
+      <ol class="tour__steps">
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">01 &nbsp; Source</span>
+            <h3>Collect your data.</h3>
+            <p>Dumps the database in a consistent transaction or packs the files as a <em>stream</em>, with no temporary copy of the tree.</p>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/16x-schematic-destinations.webp" data-lightbox="Source"><img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Arka main schematic with servers, this computer and the destinations"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">02 &nbsp; Verification</span>
+            <h3>Verify the backup.</h3>
+            <p>Compresses it into a <code>.zip</code>, verifies it with CRC and SHA-256, indexes it and encrypts it with <code>age</code> if the destination asks for it.</p>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/21x-encryption-step.webp" data-lightbox="Verification"><img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Encryption step of the Arka destination wizard"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">03 &nbsp; Destinations</span>
+            <h3>Choose where to save it.</h3>
+            <p>Stores the version in one or more destinations, each with its own retention. If one is offline, the backup stays pending and is delivered when it comes back.</p>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/23x-schematic-cloud.webp" data-lightbox="Destinations"><img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Arka schematic with a cloud destination"></a>
+        </li>
+      </ol>
     </section>
 
     <!-- ═══════════ Módulo: features ═══════════ -->
@@ -551,87 +580,119 @@
     </section>
 
     <!-- ═══════════ Módulo: gallery ═══════════ -->
-    <section class="section gallery" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
+    <section class="section gallery shots" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Screenshots</p>
-          <h2 class="section__title" id="gallery-title">This is Arka.</h2>
-          <p class="section__lead">Real screenshots of the app. Click to enlarge; there are many more in the <a class="link" href="https://github.com/josAlba/Arka/tree/main/docs/ui/screenshots" target="_blank" rel="noopener">repository</a>.</p>
+          <h2 class="section__title" id="gallery-title">This is Arka Backup.</h2>
+          <p class="section__lead">Compare light and dark themes in the main view. Select any screenshot to enlarge it.</p>
         </header>
-        <div class="gallery__grid" data-gallery>
-          <figure class="shot shot--wide" data-reveal>
-            <a href="/assets/screenshots/16x-schematic-destinations.webp" data-lightbox="Main schematic: servers, this computer and the destinations">
-              <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Arka main schematic with servers, this computer and the destinations">
+        <div class="shots__theme" data-theme-picker hidden role="group" aria-label="Page theme">
+          <button type="button" data-theme-choice="light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            Light
+          </button>
+          <button type="button" data-theme-choice="dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/></svg>
+            Dark
+          </button>
+        </div>
+        <div class="shots__pair">
+          <figure class="shot">
+            <a href="/assets/screenshots/02-schematic-light-copying.webp" data-lightbox="Backup diagram" data-dark-src="/assets/screenshots/16x-schematic-destinations.webp">
+              <img src="/assets/screenshots/02-schematic-light-copying.webp" width="1600" height="1000" loading="lazy" alt="Backup diagram">
             </a>
-            <figcaption>Main schematic</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/02-schematic-light-copying.webp" data-lightbox="Schematic in the light theme with a backup in progress">
-              <img src="/assets/screenshots/02-schematic-light-copying.webp" width="1600" height="1000" loading="lazy" alt="Arka schematic in the light theme with a backup in progress">
-            </a>
-            <figcaption>Light theme</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/23x-schematic-cloud.webp" data-lightbox="Cloud destinations in the schematic">
-              <img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Arka schematic with a cloud destination">
-            </a>
-            <figcaption>Cloud destinations</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/21x-encryption-step.webp" data-lightbox="Password encryption per destination">
-              <img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Encryption step of the Arka destination wizard">
-            </a>
-            <figcaption>Encryption per destination</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/25x-drill-passed.webp" data-lightbox="Restore test passed">
-              <img src="/assets/screenshots/25x-drill-passed.webp" width="1600" height="900" loading="lazy" alt="Result of a passed restore test">
-            </a>
-            <figcaption>Restore tests</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/18x-calendar.webp" data-lightbox="Weekly task calendar">
-              <img src="/assets/screenshots/18x-calendar.webp" width="1600" height="1000" loading="lazy" alt="Weekly calendar of scheduled tasks">
-            </a>
-            <figcaption>Task calendar</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/11x-git-graph.webp" data-lightbox="Git view with the commit graph">
-              <img src="/assets/screenshots/11x-git-graph.webp" width="1600" height="1000" loading="lazy" alt="Arka Git view with a server's commit graph">
-            </a>
-            <figcaption>Git view</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/13x-terminal-panel.webp" data-lightbox="SSH terminal in tabs">
-              <img src="/assets/screenshots/13x-terminal-panel.webp" width="1600" height="1000" loading="lazy" alt="SSH terminal built into Arka">
-            </a>
-            <figcaption>SSH terminal</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/12x-files-explorer.webp" data-lightbox="File browser">
-              <img src="/assets/screenshots/12x-files-explorer.webp" width="1600" height="1000" loading="lazy" alt="Arka remote file browser">
-            </a>
-            <figcaption>File browser</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/14x-alerts-view.webp" data-lightbox="Alert centre">
-              <img src="/assets/screenshots/14x-alerts-view.webp" width="1600" height="1000" loading="lazy" alt="Arka alert centre">
-            </a>
-            <figcaption>Alerts</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/09-command-palette.webp" data-lightbox="Command palette">
-              <img src="/assets/screenshots/09-command-palette.webp" width="1600" height="1000" loading="lazy" alt="Arka command palette">
-            </a>
-            <figcaption>Command palette</figcaption>
-          </figure>
-          <figure class="shot shot--tall" data-reveal>
-            <a href="/assets/screenshots/15x-tray-panel-dark.webp" data-lightbox="Menu bar quick panel">
-              <img src="/assets/screenshots/15x-tray-panel-dark.webp" width="480" height="715" loading="lazy" alt="Arka quick panel in the menu bar">
-            </a>
-            <figcaption>Quick panel</figcaption>
+            <figcaption>Backup diagram</figcaption>
           </figure>
         </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">01 / 03</span>
+            <h3 id="shots-1">Backup and restore</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-1" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/23x-schematic-cloud.webp" data-lightbox="Cloud destinations in the schematic">
+                <img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Arka schematic with a cloud destination">
+              </a>
+              <figcaption>Cloud destinations</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/21x-encryption-step.webp" data-lightbox="Password encryption per destination">
+                <img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Encryption step of the Arka destination wizard">
+              </a>
+              <figcaption>Encryption per destination</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/25x-drill-passed.webp" data-lightbox="Restore test passed">
+                <img src="/assets/screenshots/25x-drill-passed.webp" width="1600" height="900" loading="lazy" alt="Result of a passed restore test">
+              </a>
+              <figcaption>Restore tests</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/18x-calendar.webp" data-lightbox="Weekly task calendar">
+                <img src="/assets/screenshots/18x-calendar.webp" width="1600" height="1000" loading="lazy" alt="Weekly calendar of scheduled tasks">
+              </a>
+              <figcaption>Task calendar</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">02 / 03</span>
+            <h3 id="shots-2">Tools</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-2" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/11x-git-graph.webp" data-lightbox="Git view with the commit graph">
+                <img src="/assets/screenshots/11x-git-graph.webp" width="1600" height="1000" loading="lazy" alt="Arka Git view with a server's commit graph">
+              </a>
+              <figcaption>Git view</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/13x-terminal-panel.webp" data-lightbox="SSH terminal in tabs">
+                <img src="/assets/screenshots/13x-terminal-panel.webp" width="1600" height="1000" loading="lazy" alt="SSH terminal built into Arka">
+              </a>
+              <figcaption>SSH terminal</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/12x-files-explorer.webp" data-lightbox="File browser">
+                <img src="/assets/screenshots/12x-files-explorer.webp" width="1600" height="1000" loading="lazy" alt="Arka remote file browser">
+              </a>
+              <figcaption>File browser</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">03 / 03</span>
+            <h3 id="shots-3">Monitoring and alerts</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-3" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/14x-alerts-view.webp" data-lightbox="Alert centre">
+                <img src="/assets/screenshots/14x-alerts-view.webp" width="1600" height="1000" loading="lazy" alt="Arka alert centre">
+              </a>
+              <figcaption>Alerts</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/09-command-palette.webp" data-lightbox="Command palette">
+                <img src="/assets/screenshots/09-command-palette.webp" width="1600" height="1000" loading="lazy" alt="Arka command palette">
+              </a>
+              <figcaption>Command palette</figcaption>
+            </figure>
+            <figure class="shot shot--tall">
+              <a href="/assets/screenshots/15x-tray-panel-dark.webp" data-lightbox="Menu bar quick panel">
+                <img src="/assets/screenshots/15x-tray-panel-dark.webp" width="480" height="715" loading="lazy" alt="Arka quick panel in the menu bar">
+              </a>
+              <figcaption>Quick panel</figcaption>
+            </figure>
+          </div>
+        </div>
+        <a class="link shots__more" href="https://github.com/josAlba/Arka/tree/main/docs/ui/screenshots" target="_blank" rel="noopener">More screenshots on GitHub ↗</a>
       </div>
 
       <dialog class="lightbox" data-lightbox-dialog aria-label="Enlarged screenshot">

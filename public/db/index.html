@@ -38,7 +38,7 @@
   <!-- Módulos reutilizados -->
   <link rel="stylesheet" href="/css/sections/nav.css">
   <link rel="stylesheet" href="/css/sections/hero.css">
-  <link rel="stylesheet" href="/css/sections/flow.css">
+  <link rel="stylesheet" href="/css/sections/tour.css">
   <link rel="stylesheet" href="/css/sections/features.css">
   <link rel="stylesheet" href="/css/sections/sources.css">
   <link rel="stylesheet" href="/css/sections/gallery.css">
@@ -193,94 +193,89 @@
 
   <main id="contenido">
     <!-- ═══════════ Módulo: hero ═══════════ -->
-    <section class="hero db-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <a class="hero__badge" href="https://github.com/josAlba/Arka-db/releases/tag/v0.7.1" target="_blank" rel="noopener" data-release-link>
-          <span class="chip chip--ok"><span class="dot"></span>Nuevo</span>
-          <span><span data-version>v0.7.1</span> · versión preliminar</span>
-          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-        <h1 class="hero__title" id="hero-title">
-          El gestor de bases de datos<br>
-          <span class="hero__accent">que se ve.</span>
-        </h1>
-        <p class="hero__lead">
-          Tus servidores en un mapa, tus tablas en un grafo. Arka DB es una <strong>app de escritorio local, escrita en Rust</strong>, para conectarte a tus bases y entender su estructura de un vistazo.
-        </p>
-        <div class="hero__ctas">
-          <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
-            <svg aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-hero-label>Elegir instalador de Arka DB</span>
-            <span class="btn__meta" data-version>v0.7.1</span>
+    <section class="hero product-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
+      <div class="container product-hero__intro">
+        <svg class="product-hero__graph" viewBox="0 0 480 450" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+          <g class="product-hero__branch">
+            <path d="M100 120H196Q220 120 220 144V290Q220 314 244 314H380"/>
+            <circle cx="100" cy="120" r="10"/><circle cx="220" cy="207" r="10"/><circle cx="380" cy="314" r="10"/>
+            <text x="127" y="97">SQL</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M220 207H340Q364 207 364 183V95"/>
+            <circle cx="364" cy="95" r="10"/>
+            <text x="380" y="140">1:N</text>
+          </g>
+          <g class="product-hero__branch">
+            <path d="M100 120V288Q100 312 76 312H40"/>
+            <circle cx="40" cy="312" r="10"/>
+            <text x="118" y="264">id</text>
+          </g>
+        </svg>
+        <div class="hero__inner">
+          <a class="product-hero__release mono" href="https://github.com/josAlba/Arka-db/releases/tag/v0.7.1" target="_blank" rel="noopener" data-release-link>
+            Arka DB <span data-version>v0.7.1</span> · Preliminar<svg aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn" href="https://github.com/josAlba/Arka-db" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-github"/></svg> Ver el código
-          </a>
-        </div>
-        <p class="hero__meta">
-          Gratis y de código abierto (GPL-3.0) · macOS, Windows y Linux · <a class="link" href="#descargar">Todas las descargas</a>
-        </p>
-        <ul class="db-engines" aria-label="Motores compatibles">
-          <li><span class="db-engines__dot engine-postgres"></span>PostgreSQL</li>
-          <li><span class="db-engines__dot engine-mysql"></span>MySQL</li>
-          <li><span class="db-engines__dot engine-mariadb"></span>MariaDB</li>
-          <li><span class="db-engines__dot engine-sqlite"></span>SQLite</li>
-          <li><span class="db-engines__dot engine-redis"></span>Redis</li>
-          <li><span class="db-engines__dot engine-influx"></span>InfluxDB 2 · beta</li>
-        </ul>
-      </div>
-
-      <div class="container db-hero__media">
-        <figure class="db-hero__figure" aria-labelledby="db-shot-caption">
-          <div class="window db-hero__window">
-            <div class="window__bar" aria-hidden="true">
-              <div class="window__lights"><span></span><span></span><span></span></div>
-              <div class="window__tabs">
-                <span aria-current="page">Inicio</span><span>Conexiones</span><span>Esquema</span><span>Consulta</span>
-              </div>
-            </div>
-            <img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" fetchpriority="high" alt="Inicio de Arka DB como carta celeste: nueve servidores con sus bases de datos representadas por astros">
-          </div>
-          <figcaption class="db-hero__caption" id="db-shot-caption">Arka DB · servidores y bases de datos en una carta celeste</figcaption>
-          <details class="hero__demo">
-            <summary>Ver el esquema</summary>
-            <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Tablas conectadas en el grafo del esquema">
-              <img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Tablas conectadas en el grafo del esquema. Ampliar captura">
+          <h1 class="hero__title" id="hero-title">
+            Tus datos.<br>
+            <span class="hero__accent">En un mapa.</span>
+          </h1>
+          <p class="hero__lead">Conecta tus servidores y explora las relaciones entre tablas en un grafo interactivo.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#descargar" data-hero-download rel="noopener">
+              <svg aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-hero-label>Descargar Arka DB</span>
             </a>
-          </details>
-        </figure>
+            <a class="btn btn--ghost" href="#como-funciona">Ver el paseo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="hero__meta"><a class="link" href="https://github.com/josAlba/Arka-db" target="_blank" rel="noopener">Código abierto</a> · macOS, Windows y Linux</p>
+        </div>
       </div>
     </section>
 
-    <!-- ═══════════ Módulo: flow ═══════════ -->
-    <section class="section flow" id="como-funciona" data-module="flow" aria-labelledby="flow-title">
-      <div class="container">
-        <header class="section__head" data-reveal>
-          <p class="section__eyebrow">Cómo funciona</p>
-          <h2 class="section__title" id="flow-title">Del servidor a la tabla en tres pasos.</h2>
-          <p class="section__lead">Conecta, mira el mapa y entra en una base. Arka DB dibuja lo que hay sin que tengas que escribir una consulta.</p>
-        </header>
-        <ol class="flow__steps">
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">01</span>
+    <!-- ═══════════ Módulo: tour ═══════════ -->
+    <section class="tour" id="como-funciona" data-module="tour" aria-labelledby="tour-title">
+      <div class="tour__stage" data-tour-stage>
+        <div class="window tour__screen">
+          <div class="tour__layer is-active"><img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" fetchpriority="high" alt="Grafo de tablas de Arka DB con relaciones y cardinalidad"></div>
+          <div class="tour__layer" data-tour-layer data-focus="50 45 1.28" aria-hidden="true"><img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Asistente de nueva conexión de Arka DB en el paso de elegir motor"></div>
+          <div class="tour__layer" data-tour-layer data-focus="50 50 1.25" aria-hidden="true"><img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" loading="lazy" alt="Carta celeste de Arka DB con nueve servidores y sus bases de datos"></div>
+          <div class="tour__layer" data-tour-layer data-focus="50 50 1.45" aria-hidden="true"><img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Grafo de tablas de Arka DB con relaciones y cardinalidad"></div>
+        </div>
+        <div class="tour__rail" role="group" aria-label="Capítulos">
+          <button type="button" data-tour-tab aria-label="1. Conexión" title="Conexión"></button>
+          <button type="button" data-tour-tab aria-label="2. Mapa" title="Mapa"></button>
+          <button type="button" data-tour-tab aria-label="3. Tablas" title="Tablas"></button>
+        </div>
+        <a class="tour__skip" href="#funciones">Saltar paseo ↓</a>
+      </div>
+      <h2 id="tour-title">Del servidor a la tabla.</h2>
+      <ol class="tour__steps">
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">01 &nbsp; Conexión</span>
             <h3>Conecta en cuatro pasos</h3>
             <p>Motor, datos de conexión, aspecto y prueba. Con TLS, túnel SSH y un color e icono propios para reconocer cada conexión.</p>
-            <ul class="flow__tags"><li>Motor</li><li>Datos</li><li>Aspecto</li><li>Prueba</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">02</span>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/db/new-connection.webp" data-lightbox="Conexión"><img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Asistente de nueva conexión de Arka DB en el paso de elegir motor"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">02 &nbsp; Mapa</span>
             <h3>Míralo todo de un vistazo</h3>
             <p>La carta celeste muestra cada servidor con su estado, latencia y bases de datos como astros. Puedes explorarla con zoom y teclado.</p>
-            <ul class="flow__tags"><li>Estado</li><li>Latencia</li><li>Bases</li></ul>
-          </li>
-          <li class="flow__step" data-reveal>
-            <span class="flow__num mono">03</span>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/db/server-map.webp" data-lightbox="Mapa"><img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" loading="lazy" alt="Carta celeste de Arka DB con nueve servidores y sus bases de datos"></a>
+        </li>
+        <li class="tour__step" data-tour-step>
+          <div class="tour__copy">
+            <span class="tour__view mono">03 &nbsp; Tablas</span>
             <h3>Entra en el esquema</h3>
             <p>Pulsa una base y verás sus tablas y relaciones como un grafo, con la cardinalidad de cada una.</p>
-            <ul class="flow__tags"><li>1:1</li><li>1:N</li><li>N:M</li></ul>
-          </li>
-        </ol>
-      </div>
+          </div>
+          <a class="tour__inline" href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Tablas"><img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Grafo de tablas de Arka DB con relaciones y cardinalidad"></a>
+        </li>
+      </ol>
     </section>
 
     <!-- ═══════════ Módulo: features ═══════════ -->
@@ -430,63 +425,86 @@
     </section>
 
     <!-- ═══════════ Módulo: gallery ═══════════ -->
-    <section class="section gallery" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
+    <section class="section gallery shots" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Capturas</p>
           <h2 class="section__title" id="gallery-title">Así se ve Arka DB.</h2>
-          <p class="section__lead">Capturas de la interfaz real con datos de ejemplo. Pulsa para ampliar; están también en el <a class="link" href="https://github.com/josAlba/Arka-db/tree/main/docs/screenshots" target="_blank" rel="noopener">repositorio</a>.</p>
+          <p class="section__lead">Compara el tema claro y el oscuro en la vista principal. Pulsa cualquier captura para ampliarla.</p>
         </header>
-        <div class="gallery__grid" data-gallery>
-          <figure class="shot shot--wide" data-reveal>
-            <a href="/assets/screenshots/db/server-map.webp" data-lightbox="Inicio: servidores y bases en la carta celeste">
-              <img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" loading="lazy" alt="Carta celeste de Arka DB con nueve servidores y sus bases de datos">
+        <div class="shots__theme" data-theme-picker hidden role="group" aria-label="Tema de la página">
+          <button type="button" data-theme-choice="light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            Claro
+          </button>
+          <button type="button" data-theme-choice="dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/></svg>
+            Oscuro
+          </button>
+        </div>
+        <div class="shots__pair">
+          <figure class="shot">
+            <a href="/assets/screenshots/db/server-map-light.webp" data-lightbox="Mapa de servidores" data-dark-src="/assets/screenshots/db/server-map.webp">
+              <img src="/assets/screenshots/db/server-map-light.webp" width="1440" height="900" loading="lazy" alt="Mapa de servidores">
             </a>
-            <figcaption>Inicio</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Grafo del esquema">
-              <img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Grafo de tablas de Arka DB con relaciones y cardinalidad">
-            </a>
-            <figcaption>Grafo del esquema</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/new-connection.webp" data-lightbox="Nueva conexión: elegir motor">
-              <img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Asistente de nueva conexión de Arka DB en el paso de elegir motor">
-            </a>
-            <figcaption>Nueva conexión</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/server-map-light.webp" data-lightbox="Inicio con el tema claro carta diurna">
-              <img src="/assets/screenshots/db/server-map-light.webp" width="1440" height="900" loading="lazy" alt="Mapa de Arka DB en tema claro con servidores y bases de datos">
-            </a>
-            <figcaption>Tema claro</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/query.webp" data-lightbox="Consulta SQL y resultados">
-              <img src="/assets/screenshots/db/query.webp" width="1440" height="900" loading="lazy" alt="Consulta SQL de Arka DB con editor y resultados debajo">
-            </a>
-            <figcaption>Consulta SQL</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/history.webp" data-lightbox="Historial de consultas">
-              <img src="/assets/screenshots/db/history.webp" width="1440" height="900" loading="lazy" alt="Historial de consultas de Arka DB con sentencias guardadas">
-            </a>
-            <figcaption>Historial</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/onboarding.webp" data-lightbox="Primeros pasos en Arka DB">
-              <img src="/assets/screenshots/db/onboarding.webp" width="1440" height="900" loading="lazy" alt="Asistente de bienvenida de Arka DB con pasos de perfil, apariencia, IA y primera conexión">
-            </a>
-            <figcaption>Primeros pasos</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <a href="/assets/screenshots/db/assistant.webp" data-lightbox="Asistente IA">
-              <img src="/assets/screenshots/db/assistant.webp" width="1440" height="900" loading="lazy" alt="Asistente IA de Arka DB proponiendo SQL junto al grafo">
-            </a>
-            <figcaption>Asistente IA</figcaption>
+            <figcaption>Mapa de servidores</figcaption>
           </figure>
         </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">01 / 02</span>
+            <h3 id="shots-1">Conexiones</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-1" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/db/onboarding.webp" data-lightbox="Primeros pasos en Arka DB">
+                <img src="/assets/screenshots/db/onboarding.webp" width="1440" height="900" loading="lazy" alt="Asistente de bienvenida de Arka DB con pasos de perfil, apariencia, IA y primera conexión">
+              </a>
+              <figcaption>Primeros pasos</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/new-connection.webp" data-lightbox="Nueva conexión: elegir motor">
+                <img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Asistente de nueva conexión de Arka DB en el paso de elegir motor">
+              </a>
+              <figcaption>Nueva conexión</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/schema-graph.webp" data-lightbox="Grafo del esquema">
+                <img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Grafo de tablas de Arka DB con relaciones y cardinalidad">
+              </a>
+              <figcaption>Grafo del esquema</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <span class="mono" aria-hidden="true">02 / 02</span>
+            <h3 id="shots-2">Consultas</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-2" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/db/query.webp" data-lightbox="Consulta SQL y resultados">
+                <img src="/assets/screenshots/db/query.webp" width="1440" height="900" loading="lazy" alt="Consulta SQL de Arka DB con editor y resultados debajo">
+              </a>
+              <figcaption>Consulta SQL</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/history.webp" data-lightbox="Historial de consultas">
+                <img src="/assets/screenshots/db/history.webp" width="1440" height="900" loading="lazy" alt="Historial de consultas de Arka DB con sentencias guardadas">
+              </a>
+              <figcaption>Historial</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/db/assistant.webp" data-lightbox="Asistente IA">
+                <img src="/assets/screenshots/db/assistant.webp" width="1440" height="900" loading="lazy" alt="Asistente IA de Arka DB proponiendo SQL junto al grafo">
+              </a>
+              <figcaption>Asistente IA</figcaption>
+            </figure>
+          </div>
+        </div>
+        <a class="link shots__more" href="https://github.com/josAlba/Arka-db/tree/main/docs/screenshots" target="_blank" rel="noopener">Más capturas en GitHub ↗</a>
       </div>
 
       <dialog class="lightbox" data-lightbox-dialog aria-label="Captura ampliada">

@@ -1,0 +1,141 @@
+/* El grafo abre el recorrido. Sin cámara cada capítulo lleva su propia captura. */
+.tour { padding-inline: var(--gutter); margin: 0 auto 64px; max-width: var(--container); }
+.tour__screen { position: relative; aspect-ratio: 16 / 10; }
+.tour__screen img, .tour__inline img { width: 100%; height: auto; }
+.tour__rail, .tour__skip, .tour__layer[data-tour-layer] { display: none; }
+.tour h2 {
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: 64px auto 0;
+  text-align: center;
+}
+.tour__steps { list-style: none; }
+.tour__step { margin-top: 64px; }
+.tour__view {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--accent);
+}
+.tour__copy h3 {
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  margin-top: 16px;
+  text-wrap: balance;
+}
+.tour__copy p {
+  margin: 18px 0;
+  max-width: 48ch;
+  font-size: var(--text-lg);
+  color: var(--fg-2);
+}
+.tour__inline { display: block; margin-top: 24px; cursor: zoom-in; }
+.tour__inline img { border-radius: var(--radius-md); }
+
+.tour.is-enhanced {
+  --frame: calc(100vh - var(--nav-h));
+  max-width: none;
+  padding: 0;
+  isolation: isolate;
+}
+.is-enhanced .tour__stage {
+  position: sticky;
+  top: var(--nav-h);
+  height: var(--frame);
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  perspective: 1500px;
+}
+.is-enhanced .tour__screen {
+  width: min(88vw, 130vh, 1440px);
+  transform: translateX(var(--shift)) rotateX(var(--angle)) scale(var(--size));
+  box-shadow: var(--shadow-float), 0 0 80px var(--hero-glow);
+}
+.is-enhanced .tour__layer {
+  display: block;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .38s ease;
+}
+.is-enhanced .tour__layer.is-active { opacity: 1; }
+.tour__layer img {
+  height: 100%;
+  object-fit: contain;
+  transform-origin: var(--fx) var(--fy);
+  transform: scale(var(--zoom, 1));
+}
+.tour.is-enhanced h2 {
+  position: relative;
+  margin: 0 7vw 0 62vw;
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  text-align: left;
+  opacity: var(--heading-opacity);
+  padding-block: 12vh;
+}
+.is-enhanced .tour__steps {
+  position: relative;
+  margin: 0 7vw 0 62vw;
+  max-width: 32rem;
+}
+.is-enhanced .tour__step {
+  min-height: var(--frame);
+  display: grid;
+  align-items: center;
+  margin: 0;
+}
+.is-enhanced .tour__inline { display: none; }
+.is-enhanced .tour__rail {
+  position: absolute;
+  right: 1vw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+}
+.tour__rail::before {
+  content: '';
+  position: absolute;
+  inset: 18px auto 18px 50%;
+  width: 2px;
+  background: var(--border-2);
+}
+.tour__rail button {
+  position: relative;
+  width: 40px;
+  height: 36px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+.tour__rail button::before {
+  content: '';
+  position: absolute;
+  inset: 13px auto auto 16px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  background: var(--bg-0);
+  border: 2px solid var(--fg-2);
+  border-radius: 50%;
+}
+.tour__rail button:is(:hover, [aria-current])::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--tint-ok), 0 0 14px var(--accent);
+}
+.is-enhanced .tour__skip {
+  display: block;
+  position: absolute;
+  left: 3vw;
+  bottom: 3vh;
+  background: var(--bg-0);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font: var(--text-sm) var(--font-mono);
+  color: var(--fg-2);
+}
+.tour__skip:hover { color: var(--fg-1); }
