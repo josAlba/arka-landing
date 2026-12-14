@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de Arka Backup — Instalar, configurar y usar</title>
+  <meta name="description" content="Manual de Arka Backup: instalación, servidores, destinos, tareas programadas, retención, copias incrementales, restauración, herramientas, seguridad, salud y solución de problemas.">
+  <link rel="canonical" href="https://arka-dev.com/backup/manual/">
+  <link rel="alternate" hreflang="es" href="https://arka-dev.com/backup/manual/">
+  <link rel="alternate" hreflang="en" href="https://arka-dev.com/en/backup/manual/">
+  <link rel="alternate" hreflang="x-default" href="https://arka-dev.com/backup/manual/">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:url" content="https://arka-dev.com/backup/manual/">
+  <meta property="og:title" content="Manual de Arka Backup">
+  <meta property="og:description" content="Cómo instalar, configurar y usar Arka Backup, paso a paso.">
+  <meta property="og:image" content="https://arka-dev.com/assets/brand/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/backup/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/brand/arka-apple-touch-icon.png">
+  <link rel="manifest" href="/backup/site.webmanifest">
+
+  <link rel="expect" href="#contenido" blocking="render">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/cards.css">
+  <link rel="stylesheet" href="/css/sections/nav.css">
+  <link rel="stylesheet" href="/css/sections/footer.css">
+  <link rel="stylesheet" href="/css/backup/backup.css">
+  <link rel="stylesheet" href="/css/sections/manual.css">
+
+  <link rel="modulepreload" href="/js/modules/nav.js">
+  <script type="module" src="/js/nav-boot.js"></script>
+  <script type="module" src="/js/modules/manual.js"></script>
+</head>
+<body class="page--backup">
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-module="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="/backup/" aria-label="Arka Backup, página del producto">
+        <img class="nav__mark" src="/assets/brand/arka-icon-256.webp" width="28" height="28" alt="">
+        <span class="nav__name">Arka</span>
+        <span class="nav__word">Backup</span>
+      </a>
+      <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+        <a class="nav__suite" href="/">Suite Arka</a>
+        <a href="/backup/">Arka Backup</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#configurar">Configurar</a>
+        <div class="nav__more">
+          <button type="button" class="nav__more-btn" aria-expanded="false" aria-controls="nav-more">Usar <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav__more-panel" id="nav-more">
+            <a href="#servidores">Servidores</a>
+            <a href="#destinos">Destinos</a>
+            <a href="#tareas">Tareas programadas</a>
+            <a href="#copias">Copias y versiones</a>
+            <a href="#restaurar">Restaurar</a>
+            <a href="#esquema">El esquema</a>
+            <a href="#herramientas">Herramientas</a>
+            <a href="#seguridad">Seguridad</a>
+            <a href="#salud">Salud y avisos</a>
+            <a href="#paleta">Paleta y teclado</a>
+            <a href="#problemas">Problemas</a>
+          </div>
+        </div>
+        <a class="nav__menu-lang" href="/en/backup/manual/" hreflang="en" lang="en">English</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__lang" href="/en/backup/manual/" hreflang="en" lang="en" title="Read in English" aria-label="English version">EN</a>
+        <button type="button" class="theme-switch" data-theme-switch hidden aria-label="Cambiar tema">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path class="theme-switch__moon" d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/>
+          </svg>
+        </button>
+        <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba/Arka" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+        </a>
+        <a class="btn btn--primary btn--sm" href="/backup/#descargar">Descargar</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="manual container" data-module="manual">
+    <header class="manual__head">
+      <nav class="manual__crumbs" aria-label="Ruta">
+        <a href="/">Suite Arka</a><span aria-hidden="true">/</span><a href="/backup/">Arka Backup</a><span aria-hidden="true">/</span><span>Manual</span>
+      </nav>
+      <h1 class="manual__title">Manual de Arka Backup</h1>
+      <p class="manual__lead">Cómo instalar Arka, conectar tus servidores, elegir los destinos, programar las copias y volver atrás cuando haga falta: de la primera apertura a la restauración de un servidor a un momento concreto.</p>
+      <p class="manual__meta">Escrito para la versión 0.4.2 · Basado en el <a class="link" href="https://github.com/josAlba/Arka#readme" target="_blank" rel="noopener">README</a> y el <a class="link" href="https://github.com/josAlba/Arka/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a> del proyecto</p>
+    </header>
+
+    <div class="manual__layout">
+      <details class="manual__toc" open>
+        <summary>Índice</summary>
+        <div class="manual__toc-body">
+          <label class="sr-only" for="manual-filter">Buscar en el índice</label>
+          <input class="manual__filter" id="manual-filter" type="search" placeholder="Buscar en el índice…" autocomplete="off" data-manual-filter hidden>
+          <nav aria-label="Índice del manual">
+            <ol>
+              <li><a href="#instalar">Instalar</a>
+                <ol>
+                  <li><a href="#requisitos">Requisitos</a></li>
+                  <li><a href="#descargar">Descargar el instalador</a></li>
+                  <li><a href="#primera-apertura">Primera apertura</a></li>
+                </ol>
+              </li>
+              <li><a href="#configurar">Configurar</a>
+                <ol>
+                  <li><a href="#general">Ajustes generales</a></li>
+                  <li><a href="#avisos-config">Avisos</a></li>
+                  <li><a href="#apariencia">Apariencia</a></li>
+                </ol>
+              </li>
+              <li><a href="#servidores">Servidores y accesos</a>
+                <ol>
+                  <li><a href="#accesos">Accesos y huellas</a></li>
+                  <li><a href="#tuneles">Túneles SSH</a></li>
+                  <li><a href="#docker">Docker y volúmenes</a></li>
+                  <li><a href="#extraibles">Discos extraíbles</a></li>
+                </ol>
+              </li>
+              <li><a href="#destinos">Destinos</a>
+                <ol>
+                  <li><a href="#tipos-destino">Tipos de destino</a></li>
+                  <li><a href="#varios-destinos">Un destino principal y sus copias</a></li>
+                  <li><a href="#espacio-velocidad">Espacio y velocidad</a></li>
+                  <li><a href="#banda">Límite de ancho de banda</a></li>
+                </ol>
+              </li>
+              <li><a href="#tareas">Tareas programadas</a>
+                <ol>
+                  <li><a href="#que-copiar">Qué se copia</a></li>
+                  <li><a href="#programacion">Cuándo se copia</a></li>
+                  <li><a href="#retencion">Retención</a></li>
+                  <li><a href="#condiciones">Condiciones y scripts</a></li>
+                </ol>
+              </li>
+              <li><a href="#copias">Copias y versiones</a>
+                <ol>
+                  <li><a href="#versiones">Versiones e índice</a></li>
+                  <li><a href="#incremental">Copias incrementales</a></li>
+                  <li><a href="#verificacion">Verificación</a></li>
+                </ol>
+              </li>
+              <li><a href="#restaurar">Restaurar</a>
+                <ol>
+                  <li><a href="#restaurar-bd">Bases de datos y ficheros</a></li>
+                  <li><a href="#restaurar-momento">Un servidor a un momento</a></li>
+                  <li><a href="#explorar-datos">Explorar los datos</a></li>
+                  <li><a href="#arka-restore">Sin Arka: arka-restore</a></li>
+                </ol>
+              </li>
+              <li><a href="#esquema">El esquema</a></li>
+              <li><a href="#herramientas">Herramientas del servidor</a>
+                <ol>
+                  <li><a href="#terminal">Terminal</a></li>
+                  <li><a href="#ficheros">Explorador de ficheros</a></li>
+                  <li><a href="#contenedores">Contenedores</a></li>
+                  <li><a href="#git-servidor">Git en el servidor</a></li>
+                </ol>
+              </li>
+              <li><a href="#seguridad">Seguridad</a>
+                <ol>
+                  <li><a href="#llavero">Llavero y contraseñas</a></li>
+                  <li><a href="#cifrado">Cifrado de las copias</a></li>
+                  <li><a href="#huellas">Huellas y certificados</a></li>
+                </ol>
+              </li>
+              <li><a href="#salud">Salud y avisos</a></li>
+              <li><a href="#paleta">Paleta y teclado</a></li>
+              <li><a href="#problemas">Solución de problemas</a></li>
+            </ol>
+          </nav>
+          <p class="manual__empty" data-manual-empty hidden>Ningún apartado coincide.</p>
+        </div>
+      </details>
+
+      <article class="manual__body">
+        <section id="instalar" aria-labelledby="h-instalar">
+          <h2 id="h-instalar">Instalar</h2>
+          <p>Arka es una aplicación de escritorio para macOS, Windows y Linux. Corre en tu equipo (por ejemplo, un Mac mini siempre encendido) y desde ahí copia las bases de datos y los ficheros de tus servidores. Es gratuita y de código abierto (GPL-3.0).</p>
+
+          <h3 id="requisitos">Requisitos</h3>
+          <ul>
+            <li><strong>macOS 13 o superior</strong> (Apple Silicon e Intel), <strong>Windows 10/11 x64</strong> o <strong>Linux x64</strong>. En Linux, WebKitGTK, el llavero del escritorio (Secret Service: GNOME Keyring o KWallet) instalado y desbloqueado, y AppIndicator para el icono de la bandeja (en GNOME, la extensión <em>AppIndicator</em>).</li>
+            <li><strong>PostgreSQL:</strong> <code>pg_dump</code> en este equipo para copiar y <code>psql</code> para restaurar. Por ejemplo <code>brew install libpq</code> en macOS o <code>sudo apt install postgresql-client</code> en Linux.</li>
+            <li><strong>MongoDB:</strong> las <em>MongoDB Database Tools</em> (<code>mongodump</code> y <code>mongorestore</code>). En macOS, <code>brew install mongodb-database-tools</code>.</li>
+            <li>MySQL/MariaDB, Redis y SQLite no necesitan nada instalado aquí: Arka habla el protocolo o usa su propia API.</li>
+            <li>No hace falta instalar nada en los servidores: se llega a ellos por SSH, SFTP o el protocolo de la base de datos.</li>
+          </ul>
+
+          <h3 id="descargar">Descargar el instalador</h3>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">Sistema</th><th scope="col">Archivo</th></tr></thead>
+              <tbody>
+                <tr><td>macOS 13+</td><td><code>Arka_&lt;versión&gt;_universal.dmg</code> (Apple Silicon e Intel)</td></tr>
+                <tr><td>Windows 10/11 (x64)</td><td><code>Arka_&lt;versión&gt;_x64-setup.exe</code></td></tr>
+                <tr><td>Linux x64</td><td><code>Arka_&lt;versión&gt;_amd64.AppImage</code> o <code>Arka_&lt;versión&gt;_amd64.deb</code></td></tr>
+                <tr><td>Sin Arka</td><td><code>arka-restore-*</code>, para recuperar copias desde la línea de órdenes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Tienes todos los enlaces, con la versión al día, en la <a href="/backup/#descargar">sección de descargas</a> y en <a href="https://github.com/josAlba/Arka/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
+          <pre><code>chmod +x Arka_*_amd64.AppImage
+./Arka_*_amd64.AppImage
+
+# o en Debian, Ubuntu y derivadas
+sudo apt install ./Arka_*_amd64.deb</code></pre>
+
+          <h3 id="primera-apertura">Primera apertura</h3>
+          <p>Los instaladores de Windows y Linux no están firmados, y el de macOS está firmado con el certificado propio de Arka (no con uno de Apple), así que el sistema avisa la primera vez.</p>
+          <ul>
+            <li><strong>macOS:</strong> abre el <code>.dmg</code> y arrastra Arka a <em>Aplicaciones</em>. La primera vez, clic derecho sobre Arka → <span class="manual__path">Abrir</span> → <span class="manual__path">Abrir</span>. Si dice que la app «está dañada», ejecuta <code>xattr -cr /Applications/Arka.app</code>.</li>
+            <li><strong>Windows:</strong> si aparece SmartScreen, pulsa <span class="manual__path">Más información → Ejecutar de todas formas</span>. El instalador es por usuario y no pide permisos de administrador.</li>
+            <li><strong>Linux:</strong> si no ves el icono de la bandeja, instala AppIndicator (en GNOME, la extensión del mismo nombre).</li>
+          </ul>
+          <div class="manual__note"><p>Cuando macOS pida acceso al llavero, pulsa <strong>Permitir siempre</strong>: todas las versiones llevan la misma firma, así que el llavero no vuelve a preguntar al actualizar. Gatekeeper seguirá avisando de que el desarrollador no está identificado, porque el certificado no es de Apple.</p></div>
+        </section>
+
+        <section id="configurar" aria-labelledby="h-configurar">
+          <h2 id="h-configurar">Configurar</h2>
+          <p>Arka funciona sin configurar nada, pero merece la pena ajustar tres cosas: cómo vive en segundo plano, qué avisos quieres recibir y cómo se ve.</p>
+
+          <h3 id="general">Ajustes generales</h3>
+          <ul>
+            <li><strong>En segundo plano:</strong> Arka sigue vivo con un icono en la barra de menús (macOS) o el área de notificación, con un panel rápido desde el que pausar las copias, ver qué está pasando y abrir la ventana. Puedes hacer que arranque con la sesión y que no deje dormir el equipo mientras copia.</li>
+            <li><strong>Configuración en XML:</strong> exporta e importa toda la configuración, con los secretos excluidos o cifrados con una contraseña. Sirve para llevar Arka a otro equipo sin volver a teclearlo todo.</li>
+            <li><strong>Importar servidores</strong> desde tu <code>~/.ssh/config</code>: Arka crea los accesos SFTP que encuentre, sin volver a escribirlos.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/15x-tray-panel-dark.webp" width="480" height="715" loading="lazy" alt="Panel rápido de la barra de menús con el estado de las copias y un botón para pausarlas">
+            <figcaption>El panel rápido de la barra de menús.</figcaption>
+          </figure>
+
+          <h3 id="avisos-config">Avisos</h3>
+          <p>Un mismo aviso puede salir por cuatro sitios, y eliges cuáles en cada caso:</p>
+          <ul>
+            <li><strong>Centro de notificaciones</strong> dentro de la app, con el histórico.</li>
+            <li><strong>Notificaciones del sistema</strong>, cuando la ventana no está en primer plano.</li>
+            <li><strong>Webhook</strong>, para llevarlo a lo que ya uses.</li>
+            <li><strong>Email por SMTP</strong>, además de un <strong>informe periódico</strong> con el resumen de las copias.</li>
+          </ul>
+
+          <h3 id="apariencia">Apariencia</h3>
+          <p>Tema oscuro y claro, movimiento reducido y navegación por teclado, como el resto de la suite. La disposición del esquema se guarda por equipo: si lo ordenas a tu manera, se queda así.</p>
+        </section>
+
+        <section id="servidores" aria-labelledby="h-servidores">
+          <h2 id="h-servidores">Servidores y accesos</h2>
+          <p>Casi todo lo que hace Arka empieza por un servidor bien definido. Un acceso guarda el host, el usuario y el método de autenticación; la contraseña o la frase de paso, si la hay, vive en el llavero del sistema y no en la base de datos de Arka.</p>
+
+          <h3 id="accesos">Accesos y huellas</h3>
+          <ul>
+            <li><strong>Contraseña o clave privada</strong>, con frase de paso si la tiene.</li>
+            <li><strong>Huella del servidor confirmada la primera vez</strong> (TOFU). Arka no envía credenciales antes de que confirmes la huella; si cambia, las copias de ese servidor se bloquean y se avisa.</li>
+            <li><strong>Bastión SSH</strong> (<code>ProxyJump</code>): un acceso SFTP puede saltar por otro servidor con su propio login y su propia huella. La contraseña o frase de paso del bastión también se lee del llavero.</li>
+            <li><strong>Grupos de servidores</strong> con color e icono propios, y arrastrar servidores entre grupos.</li>
+          </ul>
+
+          <h3 id="tuneles">Túneles SSH</h3>
+          <p>Si una base de datos solo escucha en el propio servidor, Arka abre un túnel SSH para llegar a ella sin exponerla a internet. El túnel se configura en la propia tarea, con el acceso del servidor, y el esquema lo dibuja como parte del camino.</p>
+
+          <h3 id="docker">Docker y volúmenes</h3>
+          <ul>
+            <li><strong>Bases de datos dentro de contenedores</strong> (MySQL/MariaDB y PostgreSQL) se vuelcan con <code>docker exec</code>, sin publicar el puerto del motor.</li>
+            <li><strong>Volúmenes Docker</strong> se copian como ficheros, opcionalmente con el contenedor en pausa durante la copia para que el contenido sea coherente.</li>
+          </ul>
+
+          <h3 id="extraibles">Discos extraíbles</h3>
+          <p>Un pendrive o un disco externo se reconoce por su <strong>UUID</strong>, no por la letra ni el punto de montaje, así que da igual cómo se monte. Sobre ese origen puedes programar la tarea «Al conectarlo», y las copias de un destino desconectado quedan pendientes hasta que vuelve.</p>
+        </section>
+
+        <section id="destinos" aria-labelledby="h-destinos">
+          <h2 id="h-destinos">Destinos</h2>
+          <p>Un destino es donde se guardan las versiones. Una misma tarea puede escribir en varios a la vez, y tú decides cuántas versiones se guardan en cada uno.</p>
+
+          <h3 id="tipos-destino">Tipos de destino</h3>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">Destino</th><th scope="col">Para qué</th></tr></thead>
+              <tbody>
+                <tr><td>Este equipo</td><td>Una carpeta local, normalmente un disco que no es el del sistema</td></tr>
+                <tr><td>Disco externo o pendrive</td><td>Copias que se llevan fuera del equipo</td></tr>
+                <tr><td>NAS (SMB/NFS montado)</td><td>Espacio compartido de la red local</td></tr>
+                <tr><td>SFTP, FTPS y FTP</td><td>Otro servidor, con clave o contraseña y huella confirmada</td></tr>
+                <tr><td>WebDAV</td><td>Almacenamiento propio o de un proveedor</td></tr>
+                <tr><td>S3 compatible</td><td>Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, MinIO…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Google Drive, Dropbox, OneDrive y las copias de SQL Server están en la hoja de ruta: todavía no se pueden usar como destino.</p>
+
+          <h3 id="varios-destinos">Un destino principal y sus copias</h3>
+          <ul>
+            <li>Una tarea tiene <strong>un destino principal y cero o más copias</strong>. Todas reciben la misma versión.</li>
+            <li>Si un destino no está disponible, su copia queda <strong>pendiente</strong> y se entrega al volver: al enchufar el pendrive, al recuperar la red o al arrancar de nuevo Arka.</li>
+            <li><strong>Transferir</strong> mueve o copia las versiones de un destino a otro, con verificación antes de borrar nada.</li>
+            <li>Cada destino guarda además una <strong>instantánea de la configuración</strong> de Arka, así que con el disco y la contraseña se puede reinstalar Arka en otro equipo y recuperar las tareas.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Esquema con los servidores, este equipo y los destinos, y una copia en curso">
+            <figcaption>Cada servidor se une a este equipo y de ahí a sus destinos.</figcaption>
+          </figure>
+
+          <h3 id="espacio-velocidad">Espacio y velocidad</h3>
+          <ul>
+            <li><strong>Espacio máximo por destino</strong>, con retención que lo respeta.</li>
+            <li><strong>Velocidad medida</strong> de cada destino, con la recomendación de cuál usar como principal.</li>
+            <li><strong>Vigilancia del espacio libre</strong> en el destino y aviso de que la próxima copia no cabe antes de intentarla.</li>
+          </ul>
+
+          <h3 id="banda">Límite de ancho de banda</h3>
+          <p>Hay límite general, por destino y por servidor, y se pueden definir franjas horarias («de 9 a 18 h»). Se escribe en B/s, KB/s, MB/s o GB/s, con un mínimo de 64 KB/s, y la app muestra la unidad legible en lugar de «0 MB/s».</p>
+        </section>
+
+        <section id="tareas" aria-labelledby="h-tareas">
+          <h2 id="h-tareas">Tareas programadas</h2>
+          <p>Una tarea une un origen (un servidor o una carpeta), lo que se copia, sus destinos y su programación.</p>
+
+          <h3 id="que-copiar">Qué se copia</h3>
+          <ul>
+            <li><strong>MySQL/MariaDB</strong>: volcado nativo dentro de una transacción consistente, sin necesitar <code>mysqldump</code>, con vistas, rutinas, triggers y eventos. Puedes elegir tablas y excluir los datos de algunas.</li>
+            <li><strong>PostgreSQL</strong> con <code>pg_dump</code> (y restauración con <code>psql</code>). <strong>MongoDB</strong> con <code>mongodump</code>/<code>mongorestore</code>. <strong>Redis</strong>: el RDB tras <code>BGSAVE</code>. <strong>SQLite</strong>: copia coherente aunque se esté escribiendo.</li>
+            <li><strong>Ficheros</strong> por SFTP, FTP/FTPS o desde una carpeta local, con filtros <em>glob</em> y ficheros <code>.arkaignore</code> (sintaxis de <code>.gitignore</code>) en el propio origen. Se comprimen en <em>streaming</em>, sin copia temporal del árbol.</li>
+            <li><strong>Bases de datos en contenedores</strong> y <strong>volúmenes Docker</strong>, como se explica en <a href="#docker">Docker y volúmenes</a>.</li>
+            <li><strong>Incremental deduplicado</strong> para carpetas grandes: se lee y se guarda solo lo que cambió (ver <a href="#incremental">Copias incrementales</a>).</li>
+          </ul>
+
+          <h3 id="programacion">Cuándo se copia</h3>
+          <ul>
+            <li><strong>Cron</strong>, <strong>intervalo</strong>, <strong>selector visual</strong> o <strong>«Al conectarlo»</strong> para un disco extraíble.</li>
+            <li>Las ejecuciones corren <strong>aíslas y en paralelo</strong>, con límites de concurrencia global y por servidor, reintentos y recuperación de las copias perdidas si el equipo estaba apagado.</li>
+            <li>Un <strong>calendario semanal</strong> muestra cuándo toca cada tarea.</li>
+            <li>La programación sigue la <strong>zona horaria del sistema</strong> sin reiniciar Arka, y el cambio de hora no duplica ni salta copias.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/18x-calendar.webp" width="1600" height="1000" loading="lazy" alt="Calendario semanal con las copias programadas de cada tarea">
+            <figcaption>El calendario semanal de las tareas.</figcaption>
+          </figure>
+
+          <h3 id="retencion">Retención</h3>
+          <p>La retención se define por tarea y por destino, y combina varias reglas a la vez:</p>
+          <ul>
+            <li>Las últimas <strong>N</strong> versiones y los últimos <strong>D</strong> días.</li>
+            <li><strong>GFS</strong>: diarias, semanales, mensuales y anuales.</li>
+            <li><strong>Espacio máximo</strong>, con un <strong>mínimo garantizado</strong> de versiones.</li>
+            <li><strong>Versiones protegidas</strong>, que nunca se borran automáticamente.</li>
+          </ul>
+          <div class="manual__note"><p><strong>Una copia fallida nunca borra versiones.</strong> Si una ejecución no termina bien, la retención no se aplica sobre esa tarea.</p></div>
+
+          <h3 id="condiciones">Condiciones y scripts</h3>
+          <ul>
+            <li><strong>Scripts antes y después</strong> de cada copia, para preparar el origen o avisar a otra herramienta.</li>
+            <li><strong>Condiciones de ejecución</strong>: solo con corriente y no ejecutar en redes de uso medido.</li>
+            <li><strong>Despertar el equipo</strong> antes de una copia programada.</li>
+          </ul>
+        </section>
+
+        <section id="copias" aria-labelledby="h-copias">
+          <h2 id="h-copias">Copias y versiones</h2>
+          <p>Cada ejecución correcta produce una <strong>versión</strong> con su fecha. Las versiones se escriben de forma atómica: nunca queda una versión a medias con su nombre definitivo.</p>
+
+          <h3 id="versiones">Versiones e índice</h3>
+          <ul>
+            <li><strong>Versiones <code>.zip</code> verificadas</strong> (CRC y SHA-256) con un <code>manifest.json</code>.</li>
+            <li>Un <strong>índice</strong> con los metadatos de cada fichero y cada tabla: informe de la versión, búsqueda de un fichero en todas las versiones y comparación entre dos versiones.</li>
+            <li>Se abren con cualquier descompresor; las cifradas, antes, con la CLI <a href="https://age-encryption.org" target="_blank" rel="noopener"><code>age</code></a>.</li>
+          </ul>
+
+          <h3 id="incremental">Copias incrementales</h3>
+          <p>Para carpetas grandes, Arka guarda solo lo que cambió: cada archivo se trocea en fragmentos compartidos por todas las tareas de ese destino, y las versiones siguientes solo leen del servidor y escriben los fragmentos nuevos.</p>
+          <ul>
+            <li>Cada versión se restaura <strong>completa</strong>, aunque el espacio guardado sea mucho menor.</li>
+            <li>El espacio liberado se recupera con la <strong>compactación</strong> del repositorio.</li>
+            <li>Se recuperan sin Arka con <a href="#arka-restore"><code>arka-restore</code></a>.</li>
+            <li>También se cifran en los destinos que cifran.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/16x-schematic-delivering.webp" width="1600" height="900" loading="lazy" alt="Esquema con una copia entregándose a sus destinos">
+            <figcaption>Una copia en curso, entregándose a sus destinos.</figcaption>
+          </figure>
+
+          <h3 id="verificacion">Verificación</h3>
+          <ul>
+            <li><strong>Verificación periódica</strong> de las versiones guardadas: Arka comprueba que lo escrito sigue ahí y coincide con su índice.</li>
+            <li><strong>Reconstrucción del registro</strong> escaneando los destinos, si el registro local se ha perdido.</li>
+            <li><strong>Pruebas de restauración</strong> periódicas opcionales, que restauran de verdad una versión en un entorno temporal (ver <a href="#restaurar-momento">Restaurar</a>).</li>
+          </ul>
+        </section>
+
+        <section id="restaurar" aria-labelledby="h-restaurar">
+          <h2 id="h-restaurar">Restaurar</h2>
+          <p>Restaurar es el momento en que una copia demuestra que servía. Arka siempre pide la versión concreta y nunca sobrescribe algo sin dejar el estado anterior a mano.</p>
+
+          <h3 id="restaurar-bd">Bases de datos y ficheros</h3>
+          <ul>
+            <li><strong>Base de datos</strong>: en la original o en una nueva, completa o solo algunas tablas.</li>
+            <li><strong>Ficheros</strong>: a una carpeta de este equipo o de vuelta al servidor, con la política de conflictos que elijas.</li>
+            <li><strong>Copia previa automática</strong> del estado actual antes de reemplazar nada, con un botón para deshacer.</li>
+          </ul>
+
+          <h3 id="restaurar-momento">Un servidor a un momento</h3>
+          <p>La restauración de servidor elige, para una fecha dada, la versión más cercana de su base de datos y la de sus ficheros, y las restaura a la vez. Es el caso típico de «vuelve esto a como estaba antes del despliegue del martes».</p>
+          <figure>
+            <img src="/assets/screenshots/5x-restore-2-when.webp" width="1600" height="1000" loading="lazy" alt="Asistente de restauración en el paso de elegir el momento al que volver">
+            <figcaption>Elegir el momento al que volver.</figcaption>
+          </figure>
+          <p>Además, las <strong>pruebas de restauración</strong> periódicas restauran de verdad una versión de cada tarea en un entorno temporal y comprueban que coincide con su índice: si una copia dejó de servir, te enteras antes del día que la necesitas.</p>
+          <figure>
+            <img src="/assets/screenshots/25x-drill-passed.webp" width="1600" height="900" loading="lazy" alt="Resultado de una prueba de restauración superada, con la versión comprobada">
+            <figcaption>Una prueba de restauración superada.</figcaption>
+          </figure>
+
+          <h3 id="explorar-datos">Explorar los datos</h3>
+          <p>Un volcado se puede convertir en una base SQLite temporal de solo lectura: hoja de datos, filtros y consultas SQL sobre lo que hay dentro, sin tocar ningún servidor.</p>
+          <figure>
+            <img src="/assets/screenshots/10x-explorer-data.webp" width="1600" height="1000" loading="lazy" alt="Explorador de datos sobre un volcado, con la tabla cargada en una hoja de datos">
+            <figcaption>Explorar un volcado sin tocar el servidor.</figcaption>
+          </figure>
+
+          <h3 id="arka-restore">Sin Arka: arka-restore</h3>
+          <p>Las versiones <code>.zip</code> se abren con cualquier descompresor. Las <strong>incrementales</strong> se guardan en fragmentos y necesitan <code>arka-restore</code>, una herramienta de línea de órdenes que se publica en cada release (<code>arka-restore-macos-universal</code>, <code>arka-restore-windows-x86_64.exe</code> y <code>arka-restore-linux-x86_64</code>, con su <code>.sha256</code>), y que Arka copia también en <code class="manual__path">.arka/dedup/tools/</code> de cada disco o pendrive de destino. No necesita Arka ni red; un destino remoto se descarga antes entero (por ejemplo con <code>rclone</code>).</p>
+          <pre><code>arka-restore list /Volumes/Backup                                    # tareas y versiones
+arka-restore ls /Volumes/Backup 2026-11-26_031500                    # ficheros de una versión
+arka-restore restore /Volumes/Backup web-01/files-www/2026-11-26_031500 ~/Recuperado
+arka-restore restore /Volumes/Backup 2026-11-26_031500 ~/Recuperado --include 'docs/**'
+arka-restore check /Volumes/Backup --read-data                       # comprobar el repositorio</code></pre>
+          <p>Si el destino está cifrado, pide la contraseña (o las 24 palabras de la clave de recuperación); para scripts acepta <code>--password-file</code>, <code>--recovery-key-file</code>, <code>--identity</code> y las variables <code>ARKA_RESTORE_PASSWORD</code> y <code>ARKA_RESTORE_RECOVERY_KEY</code>. Comprueba cada fragmento y el SHA-256 de cada fichero restaurado.</p>
+        </section>
+
+        <section id="esquema" aria-labelledby="h-esquema">
+          <h2 id="h-esquema">El esquema</h2>
+          <p>El esquema es la pantalla principal: cada servidor se une con una línea a este equipo y de ahí a sus destinos, y el color y el movimiento de cada línea dicen si se está copiando, si está al día, si hay un aviso o si algo ha fallado.</p>
+          <ul>
+            <li><strong>Grupos de servidores</strong> con color e icono propios, y una disposición personal que se guarda.</li>
+            <li><strong>Zoom semántico</strong>: al acercarte aparecen los detalles; al alejarte, el estado general.</li>
+            <li><strong>Paleta de comandos</strong> con <kbd>⌘K</kbd> (o <kbd>Ctrl</kbd>+<kbd>K</kbd>) para saltar a cualquier tarea, servidor o destino.</li>
+            <li>Con movimiento reducido, las líneas se quedan fijas: sin animación, con la misma información por color.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/02-schematic-light-copying.webp" width="1600" height="1000" loading="lazy" alt="Esquema en tema claro con una copia en curso">
+            <figcaption>Una copia en curso, en tema claro.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Esquema con un destino en la nube conectado a este equipo">
+            <figcaption>Un destino en la nube dentro del esquema.</figcaption>
+          </figure>
+        </section>
+
+        <section id="herramientas" aria-labelledby="h-herramientas">
+          <h2 id="h-herramientas">Herramientas del servidor</h2>
+          <p>Arka también es un banco de trabajo para los servidores que ya copia, sin instalar nada en ellos.</p>
+
+          <h3 id="terminal">Terminal</h3>
+          <p>Una terminal por SSH (o la shell local) en pestañas dentro de la app, con el mismo acceso y la misma huella confirmada que usa la copia.</p>
+          <figure>
+            <img src="/assets/screenshots/13x-terminal-panel.webp" width="1600" height="1000" loading="lazy" alt="Panel de terminal con una sesión SSH abierta en una pestaña">
+            <figcaption>Terminal por SSH en pestañas.</figcaption>
+          </figure>
+
+          <h3 id="ficheros">Explorador de ficheros</h3>
+          <ul>
+            <li>Por SFTP, FTP/FTPS o local: subir y descargar arrastrando.</li>
+            <li>Editor de texto con detección de conflictos: si el fichero cambió mientras lo editabas, Arka lo dice antes de guardar.</li>
+            <li>Las <strong>versiones anteriores</strong> de un fichero, sacadas de tus copias.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/12x-files-explorer.webp" width="1600" height="1000" loading="lazy" alt="Explorador de ficheros de un servidor con carpetas y acciones por fila">
+            <figcaption>El explorador de ficheros del servidor.</figcaption>
+          </figure>
+
+          <h3 id="contenedores">Contenedores</h3>
+          <p>Por SSH, sin instalar nada en el servidor: estado y consumo en vivo e histórico, grupos propios y acciones (reiniciar, parar, arrancar, logs) siempre confirmadas. La monitorización se activa por servidor.</p>
+          <figure>
+            <img src="/assets/screenshots/9x-containers-servers.webp" width="1600" height="1000" loading="lazy" alt="Pestaña de contenedores con el estado y el consumo de cada contenedor del servidor">
+            <figcaption>Contenedores del servidor, con su consumo.</figcaption>
+          </figure>
+
+          <h3 id="git-servidor">Git en el servidor</h3>
+          <p>La vista Git muestra los repositorios de cada servidor con su grafo de commits. Por SSH puedes hacer <code>fetch</code>, <code>pull</code> y <code>checkout</code>, siempre con confirmación y una copia previa antes de lo destructivo.</p>
+          <figure>
+            <img src="/assets/screenshots/11x-git-graph.webp" width="1600" height="1000" loading="lazy" alt="Grafo de commits de un repositorio del servidor">
+            <figcaption>El grafo de commits de un repositorio del servidor.</figcaption>
+          </figure>
+        </section>
+
+        <section id="seguridad" aria-labelledby="h-seguridad">
+          <h2 id="h-seguridad">Seguridad</h2>
+
+          <h3 id="llavero">Llavero y contraseñas</h3>
+          <p>Las contraseñas y frases de paso se guardan en el <strong>almacén seguro del sistema</strong> (llavero de macOS, Administrador de credenciales de Windows o Secret Service en Linux); en la base de datos de Arka solo hay referencias. En macOS van todas en un único elemento del llavero, así que el sistema pide permiso una sola vez por sesión en lugar de una vez por contraseña.</p>
+
+          <h3 id="cifrado">Cifrado de las copias</h3>
+          <ul>
+            <li><strong>Cifrado opcional por destino</strong> con <a href="https://age-encryption.org" target="_blank" rel="noopener"><code>age</code></a> y una contraseña: las copias se cifran con la clave pública y la identidad privada vive cifrada en el propio destino.</li>
+            <li><strong>Clave de recuperación de 24 palabras</strong>, para fijar una contraseña nueva si la olvidas.</li>
+            <li>Las copias programadas <strong>no necesitan la contraseña</strong>, y el destino se puede descifrar sin Arka con la CLI <code>age</code>.</li>
+            <li>Las copias incrementales también se cifran en los destinos que cifran.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Paso de cifrado del asistente de destino, con la contraseña y la clave de recuperación">
+            <figcaption>Cifrado por destino, con su clave de recuperación.</figcaption>
+          </figure>
+
+          <h3 id="huellas">Huellas y certificados</h3>
+          <ul>
+            <li><strong>Huellas SSH</strong> (también la del bastión) y <strong>certificados FTPS y de las bases de datos</strong> se confirman la primera vez (TOFU), sin enviar credenciales antes de confirmarlos.</li>
+            <li>Si una huella cambia, las copias de ese servidor se bloquean y se avisa: alguien puede estar en medio.</li>
+            <li>Logs sin credenciales, versiones verificadas con SHA-256 y <em>capabilities</em> mínimas de Tauri.</li>
+          </ul>
+          <p>Para informar de una vulnerabilidad, consulta <a href="https://github.com/josAlba/Arka/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</p>
+        </section>
+
+        <section id="salud" aria-labelledby="h-salud">
+          <h2 id="h-salud">Salud y avisos</h2>
+          <p>Saber que las copias van bien también es parte de la copia.</p>
+          <ul>
+            <li><strong>Registro</strong> de copias y de actividad, con mapa de calor, cronograma de fases y el log de cada ejecución.</li>
+            <li><strong>Gráficas</strong> de tamaño, duración y crecimiento del espacio, con la previsión de cuándo se llena el destino.</li>
+            <li><strong>Avisos</strong> de copias fallidas, servidores caídos o poco espacio, en el centro de notificaciones, por email o por webhook.</li>
+            <li><strong>Verificación periódica</strong> de las versiones y <strong>reconstrucción del registro</strong> escaneando los destinos.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/14x-alerts-view.webp" width="1600" height="1000" loading="lazy" alt="Centro de avisos con copias fallidas y servidores sin respuesta">
+            <figcaption>El centro de avisos.</figcaption>
+          </figure>
+        </section>
+
+        <section id="paleta" aria-labelledby="h-paleta">
+          <h2 id="h-paleta">Paleta y teclado</h2>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">Atajo</th><th scope="col">Acción</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>⌘</kbd>+<kbd>K</kbd> · <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Abrir la paleta de comandos y buscar tareas, servidores, destinos y acciones</td></tr>
+                <tr><td><kbd>Enter</kbd></td><td>Avanzar en los asistentes; confirmar la acción elegida en la paleta</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>La app está pensada para usarse con teclado de principio a fin, incluidos los asistentes por pasos, que anuncian «Paso N de M» y llevan el foco al título. Con <strong>movimiento reducido</strong> activado, el esquema deja de animarse y se queda en colores fijos.</p>
+          <figure>
+            <img src="/assets/screenshots/09-command-palette.webp" width="1600" height="1000" loading="lazy" alt="Paleta de comandos abierta con la lista de acciones y una búsqueda escrita">
+            <figcaption>La paleta de comandos.</figcaption>
+          </figure>
+        </section>
+
+        <section id="problemas" aria-labelledby="h-problemas">
+          <h2 id="h-problemas">Solución de problemas</h2>
+          <h3 id="p-macos">macOS dice que la app «está dañada»</h3>
+          <p>Es la cuarentena de una app firmada con un certificado propio. Ejecuta:</p>
+          <pre><code>xattr -cr /Applications/Arka.app</code></pre>
+          <p>Después, ábrela con clic derecho → <span class="manual__path">Abrir</span>. Gatekeeper seguirá avisando de que el desarrollador no está identificado: el certificado no es de Apple y los instaladores no están notarizados.</p>
+
+          <h3 id="p-llavero">macOS vuelve a pedir permiso para el llavero</h3>
+          <p>Tras actualizar, macOS puede preguntar una vez más: pulsa <strong>Permitir siempre</strong>. Desde la 0.4.2 Arka no lee un secreto antes de escribirlo, así que no acumula avisos; si deniegas el permiso, Arka no vuelve a preguntar por cada contraseña durante 5 minutos (guardar una contraseña sí pregunta al momento).</p>
+
+          <h3 id="p-llavero-linux">Linux: no se guardan las contraseñas o no aparece la bandeja</h3>
+          <p>Arka guarda los secretos en el llavero del escritorio. Necesitas GNOME Keyring o KWallet instalado y desbloqueado. Para el icono de la bandeja hace falta AppIndicator (en GNOME, la extensión <em>AppIndicator</em>).</p>
+
+          <h3 id="p-pg">La copia de PostgreSQL o MongoDB falla</h3>
+          <p>Necesitas <code>pg_dump</code> y <code>psql</code> en este equipo para PostgreSQL, y <code>mongodump</code>/<code>mongorestore</code> para MongoDB. Instálalos y vuelve a lanzar la tarea: el error de la ejecución dice qué binario falta.</p>
+
+          <h3 id="p-baston">El bastión o el SFTP no conecta</h3>
+          <p>El bastión tiene su propio login y su propia huella: confirma la huella del bastión, no solo la del servidor final. Si el servidor tiene la contraseña o la frase de paso en el llavero, comprueba que el llavero esté desbloqueado. La salud sondea el bastión en vez del servidor, así que un bastión caído aparece como «Sin conexión» y bloquea «Copiar ahora».</p>
+
+          <h3 id="p-espacio">El destino se ha llenado</h3>
+          <p>Revisa el espacio máximo y la retención de ese destino, y la previsión de llenado en <a href="#salud">Salud</a>. Si el destino es un disco conectado a mano, las copias quedan pendientes hasta que vuelve; nada se pierde.</p>
+
+          <h3 id="p-mas">¿Algo más?</h3>
+          <p>Abre un <a href="https://github.com/josAlba/Arka/issues" target="_blank" rel="noopener">issue en GitHub</a> con tu sistema, la versión de Arka y los pasos para reproducirlo. El log de la ejecución (sin credenciales) ayuda a ver qué pasó.</p>
+        </section>
+
+        <aside class="manual__next" aria-label="Siguiente paso">
+          <p>¿Listo para probarlo?</p>
+          <div>
+            <a class="btn btn--primary btn--sm" href="/backup/#descargar">Descargar Arka Backup</a>
+            <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Código en GitHub</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer" data-module="footer">
+    <div class="container footer__inner">
+      <div class="footer__bottom">
+        <a class="nav__brand" href="/backup/"><img src="/assets/brand/arka-icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>Arka Backup</span></a>
+        <a class="footer__author" href="https://github.com/josAlba" target="_blank" rel="noopener"><span>by</span> JosAlba</a>
+        <p class="dim">GPL-3.0 · Parte de la suite Arka · <a class="link" href="https://github.com/josAlba/arka-landing" target="_blank" rel="noopener">Código de esta web</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
