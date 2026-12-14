@@ -2,12 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://arka-dev.com/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://arka-dev.com/backup/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://arka-dev.com/backup/manual/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://arka-dev.com/git/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://arka-dev.com/git/manual/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://arka-dev.com/en/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://arka-dev.com/en/backup/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://arka-dev.com/en/backup/manual/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://arka-dev.com/en/db/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://arka-dev.com/en/db/manual/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://arka-dev.com/en/git/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://arka-dev.com/en/git/manual/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://arka-dev.com/db/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://arka-dev.com/db/manual/</loc><changefreq>monthly</changefreq></url>
 </urlset>
