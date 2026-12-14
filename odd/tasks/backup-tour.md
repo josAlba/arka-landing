@@ -17,10 +17,10 @@ Branch: `feat/backup-tour`. Fuente de verdad del contenido: el manual de Arka Ba
 
 ## Tasks
 
-- T1 — Mover el controlador del deck a `public/js/modules/tour-deck.js`, reapuntar `/git/` y la entrada de Backup. S7.
-- T2 — Recorrido de Backup en `public/backup/index.html` y `public/en/backup/index.html`. S3, S5, S6.
-- T3 — CSS de la red de dispositivos y el cable en `public/css/sections/tour.css`, iconos de equipo en el sprite de las dos páginas y acotar a `.page--git` la capa de entrada del grafo. S4, S7, S9.
-- T4 — `AGENTS.md`: mapa de módulos y tabla del módulo `tour` de Backup. S8.
+- T1 — Mover el controlador del deck a `public/js/modules/tour-deck.js`, reapuntar `/git/` y la entrada de Backup. S7. **Commit:** `32cb826`.
+- T2 — Recorrido de Backup en `public/backup/index.html` y `public/en/backup/index.html`. S3, S5, S6. **Commit:** `57200d0`.
+- T3 — CSS de la red de dispositivos y el cable en `public/css/sections/tour.css`, iconos de equipo en el sprite de las dos páginas y acotar a `.page--git` la capa de entrada del grafo. S4, S7, S9. **Commit:** `57200d0`.
+- T4 — `AGENTS.md`: mapa de módulos y tabla del módulo `tour` de Backup. S8. **Commit:** `99c39c0`.
 - T5 — Verificar en el navegador (ES/EN, 360/768/1280, claro/oscuro, movimiento reducido, sin JS, consola, visor, regresión de `/git/`) y cerrar los commits por unidad. S8.
 - T6 — Push de la rama y PR con las capturas. S8.
 
@@ -32,3 +32,5 @@ Branch: `feat/backup-tour`. Fuente de verdad del contenido: el manual de Arka Ba
 - **L4** El subagente explorador falló por cuota del proveedor (`quota`) sin escribir nada; la exploración se hizo en línea con lecturas acotadas. `gentle-ai` no está en el PATH de esta sesión, así que no hay revisión nativa RDD disponible.
 - **L5** (user, verbatim): «No salen bien los points, te dicho que esto en vez de puntos que sean nas, servidores etc, y las lineas entre ellos como cables ethernet». La primera versión de la barra (puntos sobre una ruta) se descarta: pasa a ser una red de equipos con icono y cable de par trenzado (S9).
 - **L6** Verificación en Chrome headless (CDP, `public/` servido en `localhost:8788`): 1280 px y 390 px, tema oscuro y claro, `prefers-reduced-motion: reduce` y sin JavaScript. La barra mide 60×330 px en escritorio (9 equipos de 26 px con 12 px de cable entre ellos) y 358×48 px en móvil (9 equipos de 24 px en fila); `scrollWidth == clientWidth` en 390 px; sin errores de consola; sin estilos en línea ni `onclick`; un solo `h1` por página; los 9 enlaces al manual y sus anclas existen en ES y EN; sin JS la barra se oculta y se leen los 9 capítulos con sus capturas. Regresión de `/git/`: la barra conserva sus carriles (`--lane-5` en los tres primeros nodos), la cámara sigue activa y la capa de entrada con `grafo-inmersivo.webp` sigue aplicándose (comprobado `background-image` calculado).
+- **L7** Capturas para la PR en `odd/backup-tour/screenshots/` (commit `d104714`): escritorio oscuro y claro, móvil y la versión inglesa, tomadas con Chrome headless a 1440×900 y 390×844 sobre `localhost:8788`.
+- **L8** Entrega: 4 commits en `feat/backup-tour`; el slice de código (`32cb826` + `57200d0`) suma 487 líneas porque el marcado del recorrido se repite en español e inglés; se revisa como una sola unidad y la PR lleva las capturas.
