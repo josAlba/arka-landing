@@ -1,6 +1,6 @@
-// Manual de Arka Git (/git/manual/ y /en/git/manual/): marca en el índice la
-// sección que estás leyendo y filtra el índice al escribir. Sin JS, el índice
-// es una lista de enlaces normal.
+// Manuales de los tres productos (/backup/manual/, /git/manual/, /db/manual/ y
+// sus parejas en /en/): marca en el índice la sección que estás leyendo y filtra
+// el índice al escribir. Sin JS, el índice es una lista de enlaces normal.
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -69,7 +69,7 @@ if (root) {
     try {
       fn(root);
     } catch (err) {
-      console.error('[arka git] fallo en el manual', err);
+      console.error('[arka] fallo en el manual', err);
     }
   }
 }

@@ -1,7 +1,9 @@
 /*
- * Manual (wiki) de Arka Git: /git/manual/ y /en/git/manual/.
- * Página de lectura: índice fijo a la izquierda, texto a 70ch y capturas reales.
- * Comportamiento (sección activa y filtro del índice) en js/git/manual.js.
+ * Manual (wiki) de los tres productos: /backup/manual/, /git/manual/, /db/manual/
+ * y sus parejas en /en/. Página de lectura: índice fijo a la izquierda, texto a
+ * 70ch y capturas reales. El color lo pone la clase de producto del <body>
+ * (.page--backup, .page--git, .page--db); aquí no hay color de marca.
+ * Comportamiento (sección activa y filtro del índice) en js/modules/manual.js.
  */
 
 .manual { padding-block: clamp(32px, 6vw, 72px) clamp(64px, 9vw, 120px); }
@@ -179,3 +181,15 @@
 }
 .manual__next p { margin: 0; color: var(--fg-1); font-weight: 600; }
 .manual__next div { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ─────────── Menú de los manuales ─────────── */
+/* El índice de un manual es largo: dentro del desplegable de la cabecera, sus
+   entradas se desplazan antes que salirse de la pantalla. Esta hoja solo la
+   enlazan las páginas de manual, así que las landings no cambian. */
+@media (min-width: 900px) {
+  .nav.is-ready .nav__more-panel {
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
