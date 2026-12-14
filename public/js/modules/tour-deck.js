@@ -1,4 +1,5 @@
-// La cámara y los controles comparten una posición de scroll por capítulo.
+// Recorrido por capítulos (Arka Git y Arka Backup): la cámara y los controles
+// comparten una posición de scroll por capítulo.
 const clamp = value => Math.max(0, Math.min(1, value));
 const ease = t => t * t * (3 - 2 * t);
 
