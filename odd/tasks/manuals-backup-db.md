@@ -17,14 +17,16 @@ Branch: `feat/manuals-backup-db`. Sources of truth: README + CHANGELOG of `josAl
 
 ## Tasks
 
-- T1 — Branch, move the manual CSS/JS to shared paths, repoint `/git/manual/` (ES+EN). S5.
-- T2 — Arka Backup manual ES+EN: `public/backup/manual/index.html`, `public/en/backup/manual/index.html`. S2, S3, S4, S8, S9.
-- T3 — Arka DB manual ES+EN: `public/db/manual/index.html`, `public/en/db/manual/index.html`. S2, S3, S4, S8, S9.
-- T4 — Integration: nav + footer links on the four product landings, `_redirects`, `sitemap.xml`, `AGENTS.md`, `README.md`. S6, S7.
-- T5 — Verification (serve, browser, JS-off, 360 px, links) and work-unit commits. S8.
+- T1 — Branch, move the manual CSS/JS to shared paths, repoint `/git/manual/` (ES+EN). S5. **Commit:** `d9e312d`.
+- T2 — Arka Backup manual ES+EN: `public/backup/manual/index.html`, `public/en/backup/manual/index.html`. S2, S3, S4, S8, S9. **Commit:** `1eab77c` (slice boundary, 1228 lines).
+- T3 — Arka DB manual ES+EN: `public/db/manual/index.html`, `public/en/db/manual/index.html`. S2, S3, S4, S8, S9. **Commit:** `5d17f01`.
+- T4 — Integration: nav + footer links on the four product landings, `_redirects`, `sitemap.xml`, `AGENTS.md`, `README.md`. S6, S7. **Commit:** `b4c81dc` (slice boundary).
+- T5 — Verification (serve, browser, JS-off, 360 px, links) and work-unit commits. S8. Evidence in the Log below.
 
 ## Log
 
 - **L1** (user, verbatim): «Revisa el proyecto, hay que crear el manual al resto de proyectos arka backup y arka db».
 - **L2** Exploration: the Arka Git manual is the model; `css/git/manual.css` and `js/git/manual.js` are product-agnostic (generic `.manual__*`, brand from body class), so they move to shared paths (S5). Neither sibling clone existed locally; both were cloned read-only into `/tmp/arka-manual-src` (`Arka`, `Arka-db`). Versions: Arka 0.4.2 (Cargo.toml, CHANGELOG), Arka-db 0.7.1 (Cargo.toml, CHANGELOG).
 - **L3** Decision (agent, technical): manual lives in the «Más» submenu of the product landings instead of a fifth top-level link, to respect the four-link menu rule.
+- **L4** The configured writer (`gentle-ai-worker`) failed twice with a clean provider quota error and no writes; no retry against the same limit, so the parent implemented T2-T4 inline. The manual pages were then checked with a script (anchors, duplicate ids, local files, image attributes, one `h1` per page, `aria-labelledby` on every section) and in the running browser (`python3 -m http.server 8788`): the filter unhides (module runs), the TOC collapses below 1000 px, the product accent comes from the body class, `scrollWidth == clientWidth` at 377 CSS px, screenshots return 200 and lazy-load on scroll.
+- **L5** Delivery shape: four work-unit commits on `feat/manuals-backup-db`, slice boundaries recorded above; push and PR remain the user's decision.
