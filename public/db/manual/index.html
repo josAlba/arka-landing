@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de Arka DB — Instalar, conectar y usar</title>
+  <meta name="description" content="Manual de Arka DB: requisitos, instalación, conexiones, mapa de servidores, esquema como grafo, consultas con streaming, edición de datos, migraciones, copias, Redis, asistente de IA, salud y solución de problemas.">
+  <link rel="canonical" href="https://arka-dev.com/db/manual/">
+  <link rel="alternate" hreflang="es" href="https://arka-dev.com/db/manual/">
+  <link rel="alternate" hreflang="en" href="https://arka-dev.com/en/db/manual/">
+  <link rel="alternate" hreflang="x-default" href="https://arka-dev.com/db/manual/">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:url" content="https://arka-dev.com/db/manual/">
+  <meta property="og:title" content="Manual de Arka DB">
+  <meta property="og:description" content="Cómo instalar, conectar y usar Arka DB, paso a paso.">
+  <meta property="og:image" content="https://arka-dev.com/assets/brand/og-db.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/db/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/brand/arka-db-apple-touch-icon.png">
+  <link rel="manifest" href="/db/site.webmanifest">
+
+  <link rel="expect" href="#contenido" blocking="render">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components/buttons.css">
+  <link rel="stylesheet" href="/css/components/cards.css">
+  <link rel="stylesheet" href="/css/sections/nav.css">
+  <link rel="stylesheet" href="/css/sections/footer.css">
+  <link rel="stylesheet" href="/css/db/db.css">
+  <link rel="stylesheet" href="/css/sections/manual.css">
+
+  <link rel="modulepreload" href="/js/modules/nav.js">
+  <script type="module" src="/js/nav-boot.js"></script>
+  <script type="module" src="/js/modules/manual.js"></script>
+</head>
+<body class="page--db">
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" data-module="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="/db/" aria-label="Arka DB, página del producto">
+        <img class="nav__mark" src="/assets/brand/arka-db-icon-256.webp" width="28" height="28" alt="">
+        <span class="nav__name">Arka</span>
+        <span class="nav__word">DB</span>
+      </a>
+      <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+        <a class="nav__suite" href="/">Suite Arka</a>
+        <a href="/db/">Arka DB</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#configurar">Configurar</a>
+        <div class="nav__more">
+          <button type="button" class="nav__more-btn" aria-expanded="false" aria-controls="nav-more">Usar <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav__more-panel" id="nav-more">
+            <a href="#conexiones">Conexiones</a>
+            <a href="#inicio">El inicio</a>
+            <a href="#esquema">El esquema</a>
+            <a href="#consultas">Consultas</a>
+            <a href="#datos">Datos y migraciones</a>
+            <a href="#copias">Copias</a>
+            <a href="#redis">Redis e historial</a>
+            <a href="#asistente">Asistente de IA</a>
+            <a href="#salud">Salud</a>
+            <a href="#seguridad">Seguridad</a>
+            <a href="#estado">Estado</a>
+            <a href="#atajos">Atajos</a>
+            <a href="#problemas">Problemas</a>
+          </div>
+        </div>
+        <a class="nav__menu-lang" href="/en/db/manual/" hreflang="en" lang="en">English</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__lang" href="/en/db/manual/" hreflang="en" lang="en" title="Read in English" aria-label="English version">EN</a>
+        <button type="button" class="theme-switch" data-theme-switch hidden aria-label="Cambiar tema">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            <path class="theme-switch__moon" d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/>
+          </svg>
+        </button>
+        <a class="btn btn--ghost btn--sm nav__gh" href="https://github.com/josAlba/Arka-db" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+        </a>
+        <a class="btn btn--primary btn--sm" href="/db/#descargar">Descargar</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="manual container" data-module="manual">
+    <header class="manual__head">
+      <nav class="manual__crumbs" aria-label="Ruta">
+        <a href="/">Suite Arka</a><span aria-hidden="true">/</span><a href="/db/">Arka DB</a><span aria-hidden="true">/</span><span>Manual</span>
+      </nav>
+      <h1 class="manual__title">Manual de Arka DB</h1>
+      <p class="manual__lead">Cómo instalar Arka DB, conectar tus servidores, moverte por el mapa y por el grafo de tablas, lanzar consultas, editar datos, sacar copias y usar el asistente de IA. Arka DB está <strong>en desarrollo</strong>: este manual dice también lo que todavía no hace.</p>
+      <p class="manual__meta">Escrito para la versión 0.7.1, preliminar · Basado en el <a class="link" href="https://github.com/josAlba/Arka-db#readme" target="_blank" rel="noopener">README</a> y el <a class="link" href="https://github.com/josAlba/Arka-db/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a> del proyecto</p>
+    </header>
+
+    <div class="manual__layout">
+      <details class="manual__toc" open>
+        <summary>Índice</summary>
+        <div class="manual__toc-body">
+          <label class="sr-only" for="manual-filter">Buscar en el índice</label>
+          <input class="manual__filter" id="manual-filter" type="search" placeholder="Buscar en el índice…" autocomplete="off" data-manual-filter hidden>
+          <nav aria-label="Índice del manual">
+            <ol>
+              <li><a href="#instalar">Instalar</a>
+                <ol>
+                  <li><a href="#requisitos">Requisitos</a></li>
+                  <li><a href="#descargar">Descargar el instalador</a></li>
+                  <li><a href="#desde-el-codigo">Ejecutar desde el código</a></li>
+                  <li><a href="#primera-ejecucion">Primera ejecución</a></li>
+                </ol>
+              </li>
+              <li><a href="#configurar">Configurar</a>
+                <ol>
+                  <li><a href="#ajustes">Ajustes</a></li>
+                  <li><a href="#perfil">Perfil</a></li>
+                </ol>
+              </li>
+              <li><a href="#conexiones">Conexiones</a>
+                <ol>
+                  <li><a href="#cuatro-pasos">Cuatro pasos</a></li>
+                  <li><a href="#motores">Motores</a></li>
+                  <li><a href="#solo-lectura">Solo lectura y producción</a></li>
+                </ol>
+              </li>
+              <li><a href="#inicio">El inicio</a>
+                <ol>
+                  <li><a href="#carta-celeste">La carta celeste</a></li>
+                  <li><a href="#columna-izquierda">La columna izquierda</a></li>
+                  <li><a href="#busqueda">Búsqueda y avisos</a></li>
+                </ol>
+              </li>
+              <li><a href="#esquema">El esquema</a></li>
+              <li><a href="#consultas">Consultas</a>
+                <ol>
+                  <li><a href="#editor">El editor</a></li>
+                  <li><a href="#resultados">Resultados y cancelación</a></li>
+                  <li><a href="#ubicacion">Dónde vive el panel</a></li>
+                </ol>
+              </li>
+              <li><a href="#datos">Datos y migraciones</a>
+                <ol>
+                  <li><a href="#editar-datos">Editar datos</a></li>
+                  <li><a href="#ddl">DDL</a></li>
+                  <li><a href="#migraciones">Diff y migraciones</a></li>
+                </ol>
+              </li>
+              <li><a href="#copias">Copias</a></li>
+              <li><a href="#redis">Redis e historial</a>
+                <ol>
+                  <li><a href="#redis-detalle">Redis</a></li>
+                  <li><a href="#historial">Historial y auditoría</a></li>
+                </ol>
+              </li>
+              <li><a href="#asistente">Asistente de IA</a></li>
+              <li><a href="#salud">Salud</a>
+                <ol>
+                  <li><a href="#salud-panel">El panel</a></li>
+                  <li><a href="#optimizador">Optimizar</a></li>
+                </ol>
+              </li>
+              <li><a href="#seguridad">Seguridad</a></li>
+              <li><a href="#estado">Estado del proyecto</a></li>
+              <li><a href="#atajos">Atajos de teclado</a></li>
+              <li><a href="#problemas">Solución de problemas</a></li>
+            </ol>
+          </nav>
+          <p class="manual__empty" data-manual-empty hidden>Ningún apartado coincide.</p>
+        </div>
+      </details>
+
+      <article class="manual__body">
+        <section id="instalar" aria-labelledby="h-instalar">
+          <h2 id="h-instalar">Instalar</h2>
+          <p>Arka DB es una aplicación de escritorio local para Linux, Windows y macOS: tus servidores en un mapa, tus tablas en un grafo. Es gratuita y de código abierto (GPL-3.0) y no necesita ningún servicio en la nube.</p>
+
+          <h3 id="requisitos">Requisitos</h3>
+          <ul>
+            <li><strong>Para usar los instaladores:</strong> Linux, Windows o macOS, y un cliente <code>ssh</code> si vas a usar túneles.</li>
+            <li><strong>Para compilar desde el código:</strong> Rust estable 1.89 o superior, el objetivo <code>wasm32-unknown-unknown</code> y <a href="https://trunkrs.dev" target="_blank" rel="noopener">Trunk</a>. <strong>No</strong> hace falta Node.</li>
+            <li><strong>En Linux</strong>, las bibliotecas de WebKitGTK:</li>
+          </ul>
+          <pre><code>sudo apt-get install build-essential libwebkit2gtk-4.1-dev \
+  libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev</code></pre>
+
+          <h3 id="descargar">Descargar el instalador</h3>
+          <p>Los instaladores están en la <a href="/db/#descargar">sección de descargas</a> y en <a href="https://github.com/josAlba/Arka-db/releases" target="_blank" rel="noopener">GitHub Releases</a>. Arka DB publica <strong>versiones preliminares</strong>, así que la última puede no ser una versión «estable».</p>
+          <div class="manual__note"><p>Los instaladores <strong>no están firmados</strong>, así que el sistema pedirá confirmación al abrirlos. Comprueba la descarga con el fichero <code>SHA256SUMS</code> de cada release.</p></div>
+
+          <h3 id="desde-el-codigo">Ejecutar desde el código</h3>
+          <p>Hacen falta dos procesos: la interfaz (Leptos compilado a WASM) y la aplicación.</p>
+          <pre><code>git clone https://github.com/josAlba/Arka-db.git
+rustup target add wasm32-unknown-unknown
+cargo install trunk --locked</code></pre>
+          <p>En una terminal, desde la raíz del proyecto, la interfaz:</p>
+          <pre><code>cd ui && trunk serve</code></pre>
+          <p>En otra, la aplicación:</p>
+          <pre><code>cargo run -p arka-db-app</code></pre>
+          <p>El pie de la ventana debe mostrar «Motor conectado»: si no aparece, la interfaz y la app no están emparejadas.</p>
+
+          <h3 id="primera-ejecucion">Primera ejecución</h3>
+          <p>La primera vez que abres la app, un asistente de bienvenida te guía por <strong>Perfil → Apariencia → IA opcional → Primera conexión</strong> y termina con un resumen.</p>
+          <ul>
+            <li>Cada paso se puede saltar (<em>Saltar</em>, <em>Saltar todo</em>).</li>
+            <li>El paso de IA no hace ninguna llamada si lo saltas.</li>
+            <li>La marca se guarda: <strong>no vuelve a aparecer</strong>. En <span class="manual__path">Ajustes › General</span> puedes volver a mostrarlo.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/db/onboarding.webp" width="1440" height="900" loading="lazy" alt="Asistente de primeros pasos con Perfil, Apariencia, IA opcional y Primera conexión">
+            <figcaption>El asistente de la primera ejecución.</figcaption>
+          </figure>
+        </section>
+
+        <section id="configurar" aria-labelledby="h-configurar">
+          <h2 id="h-configurar">Configurar</h2>
+
+          <h3 id="ajustes">Ajustes</h3>
+          <ul>
+            <li><strong>Tema</strong> oscuro «carta nocturna», claro «carta diurna» o el del sistema, además de <strong>densidad</strong> y <strong>movimiento reducido</strong>.</li>
+            <li><strong>Idioma</strong> español o inglés, <strong>fuente</strong>, <strong>límite de filas</strong> y <strong>tiempo máximo</strong> de cada consulta.</li>
+            <li><strong>Paleta de comandos</strong> con <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>: acciones reales con búsqueda difusa.</li>
+            <li>La <strong>columna izquierda</strong> se oculta y se muestra con un botón o <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>, sin perder selección, scroll ni nodos expandidos; en ventanas estrechas se abre como capa.</li>
+          </ul>
+          <div class="manual__note"><p>La traducción al inglés es completa en el mapa, el esquema, el editor, la línea de tiempo y la app, pero <strong>algunos formularios profundos siguen en español</strong>. Es una limitación conocida de la versión actual.</p></div>
+
+          <h3 id="perfil">Perfil</h3>
+          <p>El perfil guarda un nombre local y, si quieres, un avatar de Gravatar. Gravatar solo se consulta cuando escribes tu correo: nada más sale de la máquina por el perfil.</p>
+        </section>
+
+        <section id="conexiones" aria-labelledby="h-conexiones">
+          <h2 id="h-conexiones">Conexiones</h2>
+
+          <h3 id="cuatro-pasos">Cuatro pasos</h3>
+          <ol>
+            <li><strong>Motor</strong>: eliges entre el catálogo, con las capacidades de cada uno a la vista.</li>
+            <li><strong>Datos de conexión</strong>: host, puerto, usuario, base y contraseña. Los <strong>secretos van al llavero</strong> del sistema, no a un fichero de texto.</li>
+            <li><strong>Aspecto</strong>: color e icono, y el <strong>entorno</strong> (<code>development</code>, <code>test</code>, <code>staging</code> o <code>production</code>) con la etiqueta que quieras.</li>
+            <li><strong>Prueba</strong>: Arka DB conecta antes de guardar y te dice qué ha pasado.</li>
+          </ol>
+          <p>Además: <strong>TLS</strong>, <strong>túnel SSH</strong> (agente, clave o contraseña) para llegar a un servidor privado, y <strong>modo solo lectura</strong> configurable por conexión. Al editar una conexión, los secretos que no reescribes se conservan: dejar el campo vacío no borra la contraseña.</p>
+          <figure>
+            <img src="/assets/screenshots/db/new-connection.webp" width="1440" height="900" loading="lazy" alt="Asistente de nueva conexión en el paso de elegir motor, con PostgreSQL seleccionado y sus capacidades">
+            <figcaption>Nueva conexión: primero el motor, con sus capacidades.</figcaption>
+          </figure>
+
+          <h3 id="motores">Motores</h3>
+          <p>El catálogo muestra <strong>25 motores</strong> y solo permite conectar a los que tienen adaptador probado. No se anuncian como disponibles los planificados.</p>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">Motor</th><th scope="col">Estado</th><th scope="col">Qué puedes hacer</th></tr></thead>
+              <tbody>
+                <tr><td>PostgreSQL</td><td>Disponible</td><td>Contraseña, TLS y túnel SSH</td></tr>
+                <tr><td>MySQL</td><td>Disponible</td><td>Contraseña, TLS y túnel SSH</td></tr>
+                <tr><td>MariaDB</td><td>Disponible</td><td>Contraseña, TLS y túnel SSH</td></tr>
+                <tr><td>SQLite</td><td>Disponible</td><td>Archivo local</td></tr>
+                <tr><td>Redis</td><td>Disponible</td><td><code>AUTH</code>, TLS y túnel SSH</td></tr>
+                <tr><td>InfluxDB 2</td><td>Beta</td><td>Solo catálogo: lista los buckets, sin consultas ni edición de datos</td></tr>
+                <tr><td>SQL Server</td><td>Previsto</td><td>v1.x</td></tr>
+                <tr><td>MongoDB</td><td>Previsto</td><td>v1.x</td></tr>
+                <tr><td>Otros 17</td><td>Planificado</td><td>Solo catálogo visual, sin adaptador todavía</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Los planificados incluyen CockroachDB, TimescaleDB, YugabyteDB, Redshift, Greenplum, QuestDB, TiDB, OceanBase, SingleStore, PlanetScale, DuckDB, ClickHouse, Cassandra/Scylla, Couchbase, Elasticsearch y Neo4j.</p>
+
+          <h3 id="solo-lectura">Solo lectura y producción</h3>
+          <p>Una conexión marcada como producción se abre en <strong>solo lectura</strong> y es el motor quien lo impone, no la interfaz. Para escribir hay que desbloquearla por sesión con una confirmación tipada, y el desbloqueo se pierde al cerrar.</p>
+        </section>
+
+        <section id="inicio" aria-labelledby="h-inicio">
+          <h2 id="h-inicio">El inicio</h2>
+
+          <h3 id="carta-celeste">La carta celeste</h3>
+          <p>La pantalla de inicio es una <strong>carta celeste</strong>: cada servidor es una constelación con su estado, latencia, entorno, el logo oficial del motor y sus bases de datos como astros, sin líneas entre servidores.</p>
+          <ul>
+            <li>El tamaño de cada astro indica cuántos objetos tiene.</li>
+            <li>Las conexiones caídas quedan en <strong>niebla</strong>, con un botón para reintentar.</li>
+            <li>Pulsa una base para abrir su esquema. Con el teclado, las flechas mueven entre astros, <kbd>Tab</kbd> salta de servidor e <kbd>Intro</kbd> entra.</li>
+            <li>La animación «amanecer» se muestra una vez por sesión y respeta el movimiento reducido.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/db/server-map.webp" width="1440" height="900" loading="lazy" alt="Pantalla de inicio como carta celeste, con cada servidor como constelación y sus bases de datos">
+            <figcaption>El inicio: cada servidor, una constelación.</figcaption>
+          </figure>
+
+          <h3 id="columna-izquierda">La columna izquierda</h3>
+          <p>Agrupa las conexiones por entorno, con favoritos y acciones por fila: editar, duplicar, copias y borrar (con confirmación). El árbol baja de entorno a conexión, bases, tablas y columnas.</p>
+
+          <h3 id="busqueda">Búsqueda y avisos</h3>
+          <ul>
+            <li><strong>Búsqueda global</strong>: salta a cualquier conexión, base o tabla.</li>
+            <li><strong>Avisos</strong>: las conexiones que no responden, con el motivo.</li>
+            <li>El tema claro «carta diurna» se elige en Configuración y sirve para trabajar con luz de día.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/db/server-map-light.webp" width="1440" height="900" loading="lazy" alt="Pantalla de inicio con el tema claro «carta diurna»">
+            <figcaption>El mismo inicio en el tema claro.</figcaption>
+          </figure>
+        </section>
+
+        <section id="esquema" aria-labelledby="h-esquema">
+          <h2 id="h-esquema">El esquema</h2>
+          <p>Pulsa una base y entras en ella: tablas y relaciones, con la cardinalidad (<code>1:1</code>, <code>1:N</code>, <code>N:M</code>) siempre sobre su arista.</p>
+          <ul>
+            <li>La tabla elegida se marca con una <strong>retícula naranja intensa</strong>, sus relacionadas en naranja suave y el resto en gris.</li>
+            <li>La columna de tablas indica la cardinalidad de cada relacionada, y el árbol de la izquierda se despliega a la vez.</li>
+            <li>El grafo se dibuja en <strong>canvas</strong> para miles de tablas, con disposición en carta, rejilla o radial, modo «aislar» y exportación.</li>
+            <li>Se navega con el teclado, y a zoom muy bajo los nombres de las relacionadas que no caben sin cruzar líneas se ocultan hasta que pasas el ratón.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/db/schema-graph.webp" width="1440" height="900" loading="lazy" alt="Grafo de tablas con la tabla orders seleccionada y sus relaciones resaltadas">
+            <figcaption>El esquema como grafo, con la tabla elegida resaltada.</figcaption>
+          </figure>
+        </section>
+
+        <section id="consultas" aria-labelledby="h-consultas">
+          <h2 id="h-consultas">Consultas</h2>
+
+          <h3 id="editor">El editor</h3>
+          <ul>
+            <li>Escribe SQL sobre la base abierta y ejecútalo con <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Intro</kbd>; <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Mayús</kbd>+<kbd>Intro</kbd> ejecuta todo el editor.</li>
+            <li><strong>Resaltado por dialecto</strong> y <strong>autocompletado desde el catálogo</strong> (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Espacio</kbd>).</li>
+            <li>Ejecuta <strong>solo la selección</strong> cuando marcas un fragmento.</li>
+            <li>Las sentencias destructivas piden <strong>confirmación firmada</strong> antes de ejecutarse.</li>
+          </ul>
+
+          <h3 id="resultados">Resultados y cancelación</h3>
+          <ul>
+            <li>Las filas llegan <strong>por lotes</strong>, sin esperar al final: ves resultados mientras la consulta sigue.</li>
+            <li>Puedes <strong>cancelar</strong> una consulta larga y la conexión sigue usable.</li>
+            <li>Una <strong>línea de tiempo por fases</strong> cuenta qué está pasando, y cada sentencia se colorea hasta saber cuál falló.</li>
+            <li>El resultado se puede exportar.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/db/query.webp" width="1440" height="900" loading="lazy" alt="Panel SQL maximizado al centro con la consulta arriba y 200 filas de resultados debajo">
+            <figcaption>El panel SQL maximizado, con los resultados debajo.</figcaption>
+          </figure>
+
+          <h3 id="ubicacion">Dónde vive el panel</h3>
+          <p>El panel SQL puede acoplarse a la <strong>derecha</strong> (por defecto), <strong>arriba</strong>, <strong>maximizarse al centro</strong> con los resultados debajo o abrirse en una <strong>ventana independiente</strong>, desde los iconos de su cabecera.</p>
+          <ul>
+            <li>Cambiar de sitio <strong>conserva</strong> el SQL, los resultados, la selección y la línea de tiempo.</li>
+            <li>La ventana usa el mismo bus CQRS y se enfoca si ya está abierta.</li>
+            <li>Las columnas izquierda y derecha se redimensionan y recuerdan su ancho.</li>
+          </ul>
+        </section>
+
+        <section id="datos" aria-labelledby="h-datos">
+          <h2 id="h-datos">Datos y migraciones</h2>
+
+          <h3 id="editar-datos">Editar datos</h3>
+          <ul>
+            <li>Abre una tabla desde el esquema, pagina y ordena, y <strong>edita celdas por tipo</strong>.</li>
+            <li>Los cambios se agrupan por clave primaria y se aplican <strong>en una transacción</strong>, con concurrencia optimista: si alguien cambió la fila mientras la editabas, te enteras antes de pisarla.</li>
+            <li>Sin clave primaria, o en solo lectura, la tabla queda de consulta.</li>
+            <li>El borrado de filas se hace desde el mismo panel, con su confirmación.</li>
+          </ul>
+          <p>Todavía <strong>no</strong> hay inserción de filas nuevas ni duplicado: están pendientes.</p>
+
+          <h3 id="ddl">DDL</h3>
+          <p>Puedes copiar el <code>CREATE TABLE</code> de la tabla en el dialecto del motor, o abrirlo en el editor para cambiarlo.</p>
+
+          <h3 id="migraciones">Diff y migraciones</h3>
+          <ol>
+            <li>Elige dos conexiones, bases o esquemas y compáralos.</li>
+            <li>Revisa los cambios <strong>por riesgo</strong>: <code>safe</code>, <code>warning</code> o <code>breaking</code>.</li>
+            <li>Genera el plan <code>up</code>/<code>down</code>.</li>
+            <li>Aplícalo con <strong>token firmado</strong> y, en producción, confirmación tipada. Los pasos manuales bloquean el plan hasta que se resuelven.</li>
+          </ol>
+          <p>El plan cubre tablas y columnas; los índices y las rutinas todavía no entran en la comparación.</p>
+        </section>
+
+        <section id="copias" aria-labelledby="h-copias">
+          <h2 id="h-copias">Copias</h2>
+          <p>Arka DB saca copias de una base y las restaura desde la propia app, con historial y tareas en marcha.</p>
+          <ul>
+            <li><strong>Qué se copia:</strong> la base entera, el esquema o tablas concretas; esquema, datos o ambos.</li>
+            <li><strong>Cómo:</strong> PostgreSQL y MySQL usan los binarios oficiales <strong>sin poner secretos en la línea de comandos</strong>; SQLite usa su API nativa. Hay <em>checksum</em> de cada copia.</li>
+            <li><strong>Restaurar</strong> pide confirmación tipada, porque reemplaza datos.</li>
+            <li>Si falta el binario del motor, el error lo dice con claridad en lugar de fallar en silencio.</li>
+          </ul>
+          <p>Las copias de Arka DB son de una base concreta. Para copias programadas de servidores y ficheros, con versiones y destinos, el producto de la suite es <a href="/backup/">Arka Backup</a>.</p>
+        </section>
+
+        <section id="redis" aria-labelledby="h-redis">
+          <h2 id="h-redis">Redis e historial</h2>
+
+          <h3 id="redis-detalle">Redis</h3>
+          <ul>
+            <li><code>SCAN</code> paginado para recorrer el keyspace sin bloquear el servidor.</li>
+            <li>Inspector de <code>string</code>, <code>hash</code>, <code>list</code>, <code>set</code>, <code>zset</code> y <code>stream</code>.</li>
+            <li>Consola con guardias: <strong>allowlist en solo lectura</strong> y confirmación tipada para lo que escribe.</li>
+          </ul>
+
+          <h3 id="historial">Historial y auditoría</h3>
+          <ul>
+            <li>Cada ejecución queda con su <strong>SQL redactado</strong>, duración, filas y estado.</li>
+            <li>Puedes <strong>guardar consultas</strong> y volver a abrirlas.</li>
+            <li>La auditoría se consulta desde el mismo panel y tiene retención propia.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/db/history.webp" width="1440" height="900" loading="lazy" alt="Historial de consultas con el SQL redactado y las consultas guardadas">
+            <figcaption>El historial, con el SQL redactado.</figcaption>
+          </figure>
+        </section>
+
+        <section id="asistente" aria-labelledby="h-asistente">
+          <h2 id="h-asistente">Asistente de IA</h2>
+          <p>Es <strong>opcional</strong> y no hace ninguna llamada hasta que lo configuras en <span class="manual__path">Configuración → Asistente IA</span> con tu clave de <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a> y un modelo. Se abre con <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>I</kbd>.</p>
+          <ul>
+            <li><strong>Qué se envía:</strong> tu mensaje, la conversación y los nombres, tipos y claves de las tablas de la base abierta. Puedes verlo antes de enviar.</li>
+            <li><strong>Qué no se envía:</strong> filas, valores por defecto, contraseñas de conexión ni direcciones de tus servidores.</li>
+            <li><strong>Propone, no ejecuta:</strong> las respuestas son sugerencias que tú revisas.</li>
+            <li><strong>Caja de IA en el editor:</strong> pide «añade un filtro por fecha», revisa el diff y aplícalo al editor; nunca ejecuta.</li>
+            <li>El círculo del cuadro de texto estima cuánto contexto del modelo estás usando.</li>
+          </ul>
+          <figure>
+            <img src="/assets/screenshots/db/assistant.webp" width="1440" height="900" loading="lazy" alt="Asistente de IA proponiendo una consulta SQL junto al grafo de tablas">
+            <figcaption>El asistente, junto al esquema.</figcaption>
+          </figure>
+          <div class="manual__note"><p>OpenRouter reenvía la petición al proveedor del modelo elegido y puede cobrarte por ella. Todavía no hay <em>streaming</em> ni otros proveedores.</p></div>
+        </section>
+
+        <section id="salud" aria-labelledby="h-salud">
+          <h2 id="h-salud">Salud</h2>
+
+          <h3 id="salud-panel">El panel</h3>
+          <ul>
+            <li><strong>Salud</strong>: conexiones, tamaño, actividad, bloqueos, caché y <em>sparklines</em> de los últimos minutos.</li>
+            <li><strong>Consultas</strong>: las más recientes, lentas, frecuentes o con más filas, con el SQL redactado.</li>
+          </ul>
+
+          <h3 id="optimizador">Optimizar</h3>
+          <p><strong>Optimizar</strong> aplica reglas locales con evidencia: tablas sin clave primaria, <code>SELECT *</code>, consultas repetidas o lentas, índices candidatos o sin uso. Propone el SQL <strong>sin ejecutarlo</strong>: la decisión y la ejecución siguen siendo tuyas.</p>
+          <p>La parte de IA del optimizador está pendiente; las reglas funcionan en PostgreSQL, MySQL, MariaDB, SQLite y Redis.</p>
+        </section>
+
+        <section id="seguridad" aria-labelledby="h-seguridad">
+          <h2 id="h-seguridad">Seguridad</h2>
+          <ul>
+            <li><strong>Llavero del sistema</strong> para contraseñas, frases de paso y claves de API: nunca en texto plano ni en la base de datos de Arka.</li>
+            <li><strong>Producción en solo lectura</strong> impuesto por el motor; el desbloqueo es por sesión y exige confirmación tipada.</li>
+            <li><strong>SQL destructivo</strong>: se previsualiza y exige un <strong>token firmado</strong> ligado a la conexión y al SQL exacto. El riesgo destructivo se calcula en el servidor.</li>
+            <li><strong>Límite de filas y tiempo máximo</strong> por sentencia, detección de escritura SQL y redacción unificada de secretos en los mensajes.</li>
+            <li><strong>Sin telemetría.</strong> Gravatar solo se consulta si escribes tu correo en el perfil.</li>
+          </ul>
+          <p>El detalle está en el documento <a href="https://github.com/josAlba/Arka-db/blob/main/docs/sdd/07-seguridad-y-credenciales.md" target="_blank" rel="noopener">seguridad y credenciales</a> del proyecto.</p>
+        </section>
+
+        <section id="estado" aria-labelledby="h-estado">
+          <h2 id="h-estado">Estado del proyecto</h2>
+          <p>Arka DB está <strong>en desarrollo</strong>. La versión 0.7.1 cierra el rediseño «Atlas estelar», y esto es lo que hay hoy:</p>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">Área</th><th scope="col">Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Mapa de inicio y árbol</td><td>Completo: logos, grupos, favoritos, entornos, solo lectura y columna ocultable</td></tr>
+                <tr><td>Grafo de tablas</td><td>Canvas para miles de tablas, carta, rejilla, radial, aislar, teclado y exportación</td></tr>
+                <tr><td>Conexiones</td><td>Crear, editar, duplicar, borrar, grupos, favoritos y desbloqueo</td></tr>
+                <tr><td>Editor SQL y resultados</td><td>Resaltado, autocompletado, selección, línea de tiempo, grid y exportación</td></tr>
+                <tr><td>Datos</td><td>Grid, edición por clave primaria y borrado; <strong>faltan insertar y duplicar</strong></td></tr>
+                <tr><td>DDL, diff y migraciones</td><td>DDL, comparación, plan y aplicación con token; <strong>faltan índices y rutinas</strong></td></tr>
+                <tr><td>Copias</td><td>PostgreSQL, MySQL, MariaDB y SQLite, con historial</td></tr>
+                <tr><td>Redis</td><td><code>SCAN</code>, inspector y consola con guardias</td></tr>
+                <tr><td>Historial y auditoría</td><td>Completo, en SQLite local</td></tr>
+                <tr><td>Salud y optimizador</td><td>Completo; <strong>la IA del optimizador está pendiente</strong></td></tr>
+                <tr><td>Asistente de IA</td><td>OpenRouter e IA en el editor con diff; <strong>faltan streaming y más proveedores</strong></td></tr>
+                <tr><td>Catálogo de motores</td><td>25 motores, 6 con adaptador</td></tr>
+                <tr><td>Ajustes e idioma</td><td>Tema, densidad, idioma, paleta y onboarding; <strong>i18n profundo parcial</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>El plan por versiones está en el <a href="https://github.com/josAlba/Arka-db/blob/main/docs/sdd/10-roadmap.md" target="_blank" rel="noopener">roadmap</a> del proyecto. Esta web no anuncia como disponible nada que no esté en ese estado.</p>
+        </section>
+
+        <section id="atajos" aria-labelledby="h-atajos">
+          <h2 id="h-atajos">Atajos de teclado</h2>
+          <div class="manual__table-wrap">
+            <table>
+              <thead><tr><th scope="col">Atajo</th><th scope="col">Acción</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd></td><td>Buscar: conexiones, bases, tablas y acciones</td></tr>
+                <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>I</kbd></td><td>Abrir o cerrar el asistente</td></tr>
+                <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd></td><td>Ocultar o mostrar la columna izquierda</td></tr>
+                <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Intro</kbd></td><td>Ejecutar la selección o la consulta completa</td></tr>
+                <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Mayús</kbd>+<kbd>Intro</kbd></td><td>Ejecutar todo el editor</td></tr>
+                <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Espacio</kbd></td><td>Abrir el autocompletado</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Cerrar el popup, cancelar o volver al mapa</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>En el mapa, las flechas mueven entre astros, <kbd>Tab</kbd> salta de servidor e <kbd>Intro</kbd> entra en la base seleccionada.</p>
+        </section>
+
+        <section id="problemas" aria-labelledby="h-problemas">
+          <h2 id="h-problemas">Solución de problemas</h2>
+          <h3 id="p-compilar">La compilación desde el código falla</h3>
+          <p>Comprueba que tienes Rust 1.89 o superior, el objetivo <code>wasm32-unknown-unknown</code> (<code>rustup target add wasm32-unknown-unknown</code>) y Trunk (<code>cargo install trunk --locked</code>). En Linux faltan las bibliotecas de WebKitGTK que se instalan en <a href="#requisitos">Requisitos</a>.</p>
+
+          <h3 id="p-motor">El pie de la ventana no dice «Motor conectado»</h3>
+          <p>La interfaz (<code>trunk serve</code> desde <code>ui/</code>) y la aplicación (<code>cargo run -p arka-db-app</code>) son dos procesos: si solo has arrancado uno, no hay contrato IPC y la app no responde.</p>
+
+          <h3 id="p-firma">El sistema no deja abrir el instalador</h3>
+          <p>Los instaladores no están firmados. En macOS, clic derecho → <span class="manual__path">Abrir</span>; en Windows, <span class="manual__path">Más información → Ejecutar de todas formas</span>. Antes, comprueba el <code>SHA256SUMS</code> de la release.</p>
+
+          <h3 id="p-tunel">El túnel SSH no conecta</h3>
+          <p>Necesitas un cliente <code>ssh</code> en el equipo. Arka DB puede usar el agente, una clave o una contraseña; si el servidor privado no responde, revisa primero el salto, no la base de datos.</p>
+
+          <h3 id="p-dump">La copia falla porque falta un binario</h3>
+          <p>PostgreSQL y MySQL usan los binarios oficiales de su cliente. Instálalos en el equipo donde corre Arka DB y vuelve a intentarlo: el error nombra lo que falta.</p>
+
+          <h3 id="p-ia">El asistente está «sin configurar»</h3>
+          <p>Añade tu clave de OpenRouter y elige un modelo en <span class="manual__path">Configuración → Asistente IA</span>. Sin clave no se envía nada, y el paso de IA del onboarding tampoco hace llamadas.</p>
+
+          <h3 id="p-idioma">Parte de la interfaz sigue en español</h3>
+          <p>La traducción al inglés es completa en el mapa, el esquema, el editor y la app, pero algunos formularios profundos aún no. Es una limitación conocida, no un fallo de configuración.</p>
+
+          <h3 id="p-mas">¿Algo más?</h3>
+          <p>Abre un <a href="https://github.com/josAlba/Arka-db/issues" target="_blank" rel="noopener">issue en GitHub</a> con tu sistema, la versión de Arka DB y los pasos para reproducirlo.</p>
+        </section>
+
+        <aside class="manual__next" aria-label="Siguiente paso">
+          <p>¿Listo para probarlo?</p>
+          <div>
+            <a class="btn btn--primary btn--sm" href="/db/#descargar">Descargar Arka DB</a>
+            <a class="btn btn--sm btn--ghost" href="https://github.com/josAlba/Arka-db" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Código en GitHub</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer" data-module="footer">
+    <div class="container footer__inner">
+      <div class="footer__bottom">
+        <a class="nav__brand" href="/db/"><img src="/assets/brand/arka-db-icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>Arka DB</span></a>
+        <a class="footer__author" href="https://github.com/josAlba" target="_blank" rel="noopener"><span>by</span> JosAlba</a>
+        <p class="dim">GPL-3.0 · Parte de la suite Arka · <a class="link" href="https://github.com/josAlba/arka-landing" target="_blank" rel="noopener">Código de esta web</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
