@@ -137,6 +137,11 @@
     <symbol id="i-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.2 0-3.5 1.8-3.5 4.2 0 1.6-.6 2.6-1.6 4-1.2 1.6-2.2 3.7-1.7 5.6"/><path d="M12 3c2.2 0 3.5 1.8 3.5 4.2 0 1.6.6 2.6 1.6 4 1.2 1.6 2.2 3.7 1.7 5.6"/><path d="M4.5 18c1 .2 2.3-.3 3 .6.8 1 1.2 2.4 2.3 2.4h4.4c1.1 0 1.5-1.4 2.3-2.4.7-.9 2-.4 3-.6"/><path d="M10.3 8.2h.01M13.7 8.2h.01M10.8 10.6c.7.5 1.7.5 2.4 0"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M10.2 10.2 6.4 6.4M13.8 10.2l3.8-3.8M10.2 13.8l-3.8 3.8M13.8 13.8l3.8 3.8"/></symbol>
+    <symbol id="i-nas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 12h17"/><circle cx="7.2" cy="8" r="1"/><circle cx="7.2" cy="16" r="1"/><path d="M11 8h6M11 16h6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4M8 14h2M14 14h2M8 17.5h2"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.1"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.2h-4.2"/></symbol>
   </svg>
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -373,48 +378,113 @@
     </section>
 
     <!-- ═══════════ Módulo: tour ═══════════ -->
-    <section class="tour" id="como-funciona" data-module="tour" aria-labelledby="tour-title">
-      <div class="tour__stage" data-tour-stage>
-        <div class="window tour__screen">
-          <div class="tour__layer is-active"><img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Esquema principal de Arka con servidores, este equipo y los destinos"></div>
-          <div class="tour__layer" data-tour-layer data-focus="20 45 1.5" aria-hidden="true"><img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Esquema principal de Arka con servidores, este equipo y los destinos"></div>
-          <div class="tour__layer" data-tour-layer data-focus="50 48 1.25" aria-hidden="true"><img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Paso de cifrado del asistente de destinos de Arka"></div>
-          <div class="tour__layer" data-tour-layer data-focus="80 48 1.45" aria-hidden="true"><img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Esquema de Arka con un destino en la nube"></div>
+    <section class="tour tour--deck tour--route" id="como-funciona" data-module="tour" aria-labelledby="tour-title">
+      <div class="tour__frame">
+        <h2 id="tour-title">El viaje de una copia.</h2>
+        <div class="tour__deck">
+          <div class="tour__rail" role="group" aria-label="Capítulos">
+            <button type="button" data-tour-tab aria-label="1. Esquema" title="Esquema"><svg aria-hidden="true"><use href="#i-network"/></svg></button>
+            <button type="button" data-tour-tab aria-label="2. Servidores" title="Servidores"><svg aria-hidden="true"><use href="#i-server"/></svg></button>
+            <button type="button" data-tour-tab aria-label="3. Destinos" title="Destinos"><svg aria-hidden="true"><use href="#i-nas"/></svg></button>
+            <button type="button" data-tour-tab aria-label="4. Tareas" title="Tareas"><svg aria-hidden="true"><use href="#i-calendar"/></svg></button>
+            <button type="button" data-tour-tab aria-label="5. Copias" title="Copias"><svg aria-hidden="true"><use href="#i-drive"/></svg></button>
+            <button type="button" data-tour-tab aria-label="6. Cifrado" title="Cifrado"><svg aria-hidden="true"><use href="#i-lock"/></svg></button>
+            <button type="button" data-tour-tab aria-label="7. Restaurar" title="Restaurar"><svg aria-hidden="true"><use href="#i-restore"/></svg></button>
+            <button type="button" data-tour-tab aria-label="8. Pruebas" title="Pruebas"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <button type="button" data-tour-tab aria-label="9. Avisos" title="Avisos"><svg aria-hidden="true"><use href="#i-warn"/></svg></button>
+          </div>
+          <ol class="tour__steps">
+            <li class="tour__step" data-tour-step data-focus="45 45 1.5">
+              <div class="tour__copy">
+                <span class="tour__view mono">01 &nbsp; Esquema</span>
+                <h3>Mira el viaje entero.</h3>
+                <p>Servidores, este equipo y los destinos en un mismo mapa. El esquema se anima mientras Arka trabaja.</p>
+                <a class="link" href="/backup/manual/#esquema">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/16x-schematic-destinations.webp" data-lightbox="Esquema"><img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Esquema principal de Arka con servidores, este equipo y los destinos"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="30 45 1.55">
+              <div class="tour__copy">
+                <span class="tour__view mono">02 &nbsp; Servidores</span>
+                <h3>Empieza por un acceso.</h3>
+                <p>Un acceso guarda host, usuario y método de autenticación; la contraseña vive en el llavero del sistema. Los contenedores se vuelcan con <code>docker exec</code>, sin publicar el puerto del motor.</p>
+                <a class="link" href="/backup/manual/#servidores">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/9x-containers-servers.webp" data-lightbox="Servidores"><img src="/assets/screenshots/9x-containers-servers.webp" width="1600" height="1000" loading="lazy" alt="Pestaña Contenedores de Arka con el estado de los contenedores Docker de cada servidor"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="60 45 1.5">
+              <div class="tour__copy">
+                <span class="tour__view mono">03 &nbsp; Destinos</span>
+                <h3>Una copia, varios destinos.</h3>
+                <p>La misma tarea escribe en varios destinos a la vez, cada uno con su retención y su cifrado. Si uno está desconectado, la copia queda pendiente hasta que vuelve.</p>
+                <a class="link" href="/backup/manual/#destinos">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/23x-schematic-cloud.webp" data-lightbox="Destinos"><img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Esquema de Arka con un destino en la nube"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="50 45 1.55">
+              <div class="tour__copy">
+                <span class="tour__view mono">04 &nbsp; Tareas</span>
+                <h3>Programa cuándo toca.</h3>
+                <p>Cron, intervalo, selector visual o «Al conectarlo» para un disco extraíble. El calendario semanal enseña cuándo cae cada tarea.</p>
+                <a class="link" href="/backup/manual/#tareas">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/18x-calendar.webp" data-lightbox="Tareas"><img src="/assets/screenshots/18x-calendar.webp" width="1600" height="1000" loading="lazy" alt="Calendario semanal de tareas programadas"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="55 55 1.55">
+              <div class="tour__copy">
+                <span class="tour__view mono">05 &nbsp; Copias</span>
+                <h3>Abre la versión y mira dentro.</h3>
+                <p>Cada versión es un <code>.zip</code> verificado con CRC y SHA-256. El explorador convierte un volcado en una base SQLite de solo lectura, sin tocar el servidor.</p>
+                <a class="link" href="/backup/manual/#copias">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/10x-explorer-data.webp" data-lightbox="Copias"><img src="/assets/screenshots/10x-explorer-data.webp" width="1600" height="1000" loading="lazy" alt="Explorador de datos de Arka mostrando una tabla de un volcado"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="50 50 1.5">
+              <div class="tour__copy">
+                <span class="tour__view mono">06 &nbsp; Cifrado</span>
+                <h3>Cifra por destino.</h3>
+                <p>Si el destino lo pide, la versión se cifra con <code>age</code> antes de salir, con su clave de recuperación de 24 palabras.</p>
+                <a class="link" href="/backup/manual/#seguridad">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/21x-encryption-step.webp" data-lightbox="Cifrado"><img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Paso de cifrado del asistente de destinos de Arka"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="45 50 1.5">
+              <div class="tour__copy">
+                <span class="tour__view mono">07 &nbsp; Restaurar</span>
+                <h3>Vuelve al momento que quieras.</h3>
+                <p>El asistente elige la versión más cercana a una fecha y restaura la base de datos y sus ficheros a la vez. Antes de reemplazar nada guarda el estado actual, con un botón para deshacer.</p>
+                <a class="link" href="/backup/manual/#restaurar">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/5x-restore-2-when.webp" data-lightbox="Restaurar"><img src="/assets/screenshots/5x-restore-2-when.webp" width="1600" height="1000" loading="lazy" alt="Asistente de restauración de Arka eligiendo el momento al que volver"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="50 50 1.55">
+              <div class="tour__copy">
+                <span class="tour__view mono">08 &nbsp; Pruebas</span>
+                <h3>Comprueba que se puede volver.</h3>
+                <p>Las pruebas de restauración periódicas restauran una versión de verdad en un entorno temporal y la comparan con su índice: si una copia dejó de servir, te enteras antes de necesitarla.</p>
+                <a class="link" href="/backup/manual/#restaurar">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/25x-drill-passed.webp" data-lightbox="Pruebas"><img src="/assets/screenshots/25x-drill-passed.webp" width="1600" height="900" loading="lazy" alt="Resultado de una prueba de restauración superada"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="45 40 1.55">
+              <div class="tour__copy">
+                <span class="tour__view mono">09 &nbsp; Avisos</span>
+                <h3>Entérate a tiempo.</h3>
+                <p>Las copias fallidas, los servidores caídos o el poco espacio llegan al centro de avisos, por email o por webhook.</p>
+                <a class="link" href="/backup/manual/#salud">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/14x-alerts-view.webp" data-lightbox="Avisos"><img src="/assets/screenshots/14x-alerts-view.webp" width="1600" height="1000" loading="lazy" alt="Centro de avisos de Arka"></a>
+            </li>
+          </ol>
+          <div class="tour__actions" hidden>
+            <button type="button" class="btn btn--primary" data-tour-next>
+              <span>Siguiente</span><span hidden>Volver al inicio</span>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <a class="tour__skip" href="#funciones">Saltar paseo ↓</a>
+          </div>
         </div>
-        <div class="tour__rail" role="group" aria-label="Capítulos">
-          <button type="button" data-tour-tab aria-label="1. Origen" title="Origen"></button>
-          <button type="button" data-tour-tab aria-label="2. Verificación" title="Verificación"></button>
-          <button type="button" data-tour-tab aria-label="3. Destinos" title="Destinos"></button>
-        </div>
-        <a class="tour__skip" href="#funciones">Saltar paseo ↓</a>
       </div>
-      <h2 id="tour-title">El viaje de una copia.</h2>
-      <ol class="tour__steps">
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">01 &nbsp; Origen</span>
-            <h3>Recoge los datos.</h3>
-            <p>Vuelca la base de datos en una transacción consistente o empaqueta los ficheros en <em>streaming</em>, sin copia temporal del árbol.</p>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/16x-schematic-destinations.webp" data-lightbox="Origen"><img src="/assets/screenshots/16x-schematic-destinations.webp" width="1600" height="900" loading="lazy" alt="Esquema principal de Arka con servidores, este equipo y los destinos"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">02 &nbsp; Verificación</span>
-            <h3>Verifica la copia.</h3>
-            <p>Lo comprime en un <code>.zip</code>, lo verifica con CRC y SHA-256, lo indexa y lo cifra con <code>age</code> si el destino lo pide.</p>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/21x-encryption-step.webp" data-lightbox="Verificación"><img src="/assets/screenshots/21x-encryption-step.webp" width="1600" height="900" loading="lazy" alt="Paso de cifrado del asistente de destinos de Arka"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">03 &nbsp; Destinos</span>
-            <h3>Elige dónde guardarla.</h3>
-            <p>Guarda la versión en uno o varios destinos con su propia retención. Si uno está desconectado, la copia queda pendiente y se entrega al volver.</p>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/23x-schematic-cloud.webp" data-lightbox="Destinos"><img src="/assets/screenshots/23x-schematic-cloud.webp" width="1600" height="900" loading="lazy" alt="Esquema de Arka con un destino en la nube"></a>
-        </li>
-      </ol>
     </section>
 
     <!-- ═══════════ Módulo: features ═══════════ -->
