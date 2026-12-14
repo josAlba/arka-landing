@@ -3,6 +3,8 @@
 
 export function init(root) {
   initGroups(root);
+  const categories = root.querySelector('.shots__categories');
+  if (categories) initCategories(categories);
   const dialog = root.querySelector('[data-lightbox-dialog]');
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
@@ -63,4 +65,24 @@ function initGroups(root) {
     select(0);
     menu.hidden = false;
   }
+}
+
+// Conserva la última captura elegida al volver a una categoría.
+function initCategories(menu) {
+  const groups = [...menu.closest('.shots').querySelectorAll('[data-shots]')];
+  function select(index) {
+    groups.forEach((group, i) => {
+      group.hidden = i !== index;
+      menu.children[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  groups.forEach((group, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = group.querySelector('h3').textContent;
+    button.addEventListener('click', () => select(i));
+    menu.append(button);
+  });
+  select(0);
+  menu.hidden = false;
 }

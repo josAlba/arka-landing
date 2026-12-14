@@ -230,96 +230,179 @@
       </div>
     </section>
 
-    <!-- ═══════════ Módulo: tour ═══════════ -->
-    <section class="tour" id="recorrido" data-module="tour" aria-labelledby="tour-title">
-      <div class="tour__stage" data-tour-stage>
-        <div class="window tour__screen">
-          <div class="tour__layer is-active"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" fetchpriority="high" alt="Grafo inmersivo de Arka Git con commits por carriles y detalle del commit seleccionado"></div>
-          <div class="tour__layer" data-tour-layer data-focus="42 18 1.6" aria-hidden="true"><img src="/assets/screenshots/git/inicio.webp" width="1600" height="1000" loading="lazy" alt="Inicio de Arka Git con la sección Continuar, métricas, tabla de repositorios, actividad, pull requests y tareas sugeridas"></div>
-          <div class="tour__layer" data-tour-layer data-focus="27 40 1.7" aria-hidden="true"><img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" loading="lazy" alt="Historial de Arka Git con grafo de commits por carriles, etiquetas de rama y panel de detalle del commit"></div>
-          <div class="tour__layer" data-tour-layer data-focus="36 26 1.55" aria-hidden="true"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Grafo inmersivo estilo metro con la tarjeta de un commit fijada y el minimapa"></div>
-          <div class="tour__layer" data-tour-layer data-focus="47 27 1.7" aria-hidden="true"><img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Vista de Cambios con un archivo sin preparar, diff por líneas y formulario de commit con identidad y hooks"></div>
-          <div class="tour__layer" data-tour-layer data-focus="85 55 1.6" aria-hidden="true"><img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="Asistente de IA acoplado junto al historial con sugerencias de preguntas y modos Contexto, Investigar y Plan"></div>
-          <div class="tour__layer" data-tour-layer data-focus="23 71 1.6" aria-hidden="true"><img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Memoria de Arka Git con mapa de módulos por crate, dependencias, riesgos y estado del índice"></div>
-          <div class="tour__layer" data-tour-layer data-focus="22 30 1.7" aria-hidden="true"><img src="/assets/screenshots/git/salud.webp" width="1600" height="1000" loading="lazy" alt="Panel de Salud con puntuación del 86 %, recomendaciones, almacén de objetos y evolución del tamaño"></div>
+    <!-- ═══════════ Módulo: perf ═══════════ -->
+    <section class="section perf" id="rendimiento" data-module="perf" aria-labelledby="perf-title">
+      <div class="container perf__layout">
+        <div>
+          <header class="section__head" data-reveal>
+            <h2 class="section__title" id="perf-title">Arka Git frente a la terminal.</h2>
+            <p class="section__lead">Compara cinco operaciones en tres repositorios. Cuanto más corta es la barra, menos tarda la operación.</p>
+          </header>
+          <svg class="perf__graph" viewBox="0 0 400 88" aria-hidden="true" fill="none" stroke-width="3">
+            <defs>
+              <linearGradient id="speed"><stop stop-color="var(--lane-5)"/><stop offset=".5" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--lane-3)"/></linearGradient>
+            </defs>
+            <path stroke="url(#speed)" d="M4 44H396M44 44C76 44 66 12 96 12H146C172 12 168 44 200 44S228 76 256 76H306C336 76 326 44 356 44"/>
+            <g stroke="var(--lane-5)" fill="var(--bg-0)">
+              <circle cx="44" cy="44" r="6"/><circle cx="104" cy="12" r="6"/><circle cx="134" cy="44" r="6" stroke="var(--accent)"/>
+              <circle cx="266" cy="44" r="6" stroke="var(--accent)"/><circle cx="296" cy="76" r="6" stroke="var(--lane-3)"/><circle cx="356" cy="44" r="6" stroke="var(--lane-3)"/>
+            </g>
+            <path class="perf__bolt" fill="var(--lane-2)" stroke="var(--bg-0)" stroke-linejoin="round" d="M212 6L174 50H195L186 82L228 36H205Z"/>
+          </svg>
+          <p class="perf__result" aria-live="polite">
+            <strong data-perf-saving>44 %</strong>
+            menos tiempo al abrir <code data-perf-name>rust-lang/rust</code>
+          </p>
+          <p class="perf__detail">Arka ejecuta varios comandos de Git en paralelo.</p>
+          <details class="perf__extra">
+            <summary>Más datos de rendimiento</summary>
+            <ul class="perf__notes">
+              <li><b>Tiempo respecto a Git</b>Entre 0,97× y 1,09× en historial, status, diff, ramas y tags.</li>
+              <li><b>Indexación de la memoria</b>Indexar rust-lang/rust pasó de no acabar en 12 minutos a unos 35 segundos.</li>
+              <li><b>git con límites de tiempo</b>60 s en local, 120 s sin salida en red y cancelar detiene todo el grupo de procesos.</li>
+            </ul>
+          </details>
         </div>
-        <div class="tour__rail" role="group" aria-label="Capítulos">
-          <button type="button" data-tour-tab aria-label="1. Inicio" title="Inicio"></button>
-          <button type="button" data-tour-tab aria-label="2. Historial" title="Historial"></button>
-          <button type="button" data-tour-tab aria-label="3. Grafo inmersivo" title="Grafo inmersivo"></button>
-          <button type="button" data-tour-tab aria-label="4. Cambios" title="Cambios"></button>
-          <button type="button" data-tour-tab aria-label="5. Asistente" title="Asistente"></button>
-          <button type="button" data-tour-tab aria-label="6. Memoria" title="Memoria"></button>
-          <button type="button" data-tour-tab aria-label="7. Salud" title="Salud"></button>
+
+        <div class="perf__panel" data-reveal>
+          <div class="perf__repos" role="group" aria-label="Repositorio medido">
+            <button type="button" data-perf-repo="git" aria-pressed="false">git/git</button>
+            <button type="button" data-perf-repo="rust" aria-pressed="true">rust-lang/rust</button>
+            <button type="button" data-perf-repo="linux" aria-pressed="false">torvalds/linux</button>
+          </div>
+          <p class="perf__label" data-perf-label aria-live="polite">rust-lang/rust · 357 090 commits · 65 339 archivos</p>
+          <table class="perf__table" data-perf-table>
+            <caption class="sr-only">Tiempos de Arka Git frente a git (mediana de 5 ejecuciones)</caption>
+            <thead><tr><th scope="col">Operación</th><th scope="col">Arka Git</th><th scope="col">git</th></tr></thead>
+            <tbody>
+              <tr data-perf-row><th scope="row">Abrir repositorio<small>inspección + tarjeta</small></th><td data-perf-cell><span data-perf-value>121 ms</span></td><td data-perf-cell><span data-perf-value>216 ms</span></td></tr>
+              <tr data-perf-row><th scope="row">Historial<small>100 commits + grafo</small></th><td data-perf-cell><span data-perf-value>340 ms</span></td><td data-perf-cell><span data-perf-value>345 ms</span></td></tr>
+              <tr data-perf-row><th scope="row">Status<small>árbol completo</small></th><td data-perf-cell><span data-perf-value>110 ms</span></td><td data-perf-cell><span data-perf-value>112 ms</span></td></tr>
+              <tr data-perf-row><th scope="row">Detalle de commit<small>el mayor de los últimos 2 000</small></th><td data-perf-cell><span data-perf-value>373 ms</span></td><td data-perf-cell><span data-perf-value>383 ms</span></td></tr>
+              <tr data-perf-row><th scope="row">Ramas y tags</th><td data-perf-cell><span data-perf-value>10 ms</span></td><td data-perf-cell><span data-perf-value>9 ms</span></td></tr>
+            </tbody>
+          </table>
+          <p class="perf__foot">Mediana de 5 ejecuciones con <code>arka-bench</code>, perfil release, Arka 0.17 en un Intel Core i7-8750H con Ubuntu y git 2.53. <a class="link" href="https://github.com/josAlba/Arka-git/tree/main/docs/benchmarks" target="_blank" rel="noopener">Metodología y datos</a></p>
         </div>
-        <a class="tour__skip" href="#funciones">Saltar paseo ↓</a>
       </div>
-      <h2 id="tour-title">Un paseo por un repositorio de verdad.</h2>
-      <ol class="tour__steps">
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">01 &nbsp; Inicio</span>
-            <h3>Vuelve a lo pendiente.</h3>
-            <p>Antes de abrir un repositorio, comprueba si quedan cambios sin commit o commits por subir o descargar.</p>
-            <a class="link" href="/git/manual/#primeros-pasos">Ver en el manual →</a>
+    </section>
+
+    <!-- ═══════════ Módulo: tour ═══════════ -->
+    <section class="tour tour--deck" id="recorrido" data-module="tour" aria-labelledby="tour-title">
+      <div class="tour__frame">
+        <h2 id="tour-title">Un paseo por un repositorio de verdad.</h2>
+        <div class="tour__deck">
+          <div class="tour__rail" role="group" aria-label="Capítulos">
+            <svg viewBox="0 0 60 360" aria-hidden="true" fill="none" stroke-width="3">
+              <defs>
+                <linearGradient id="branches" x2="0" y2="1">
+                  <stop stop-color="var(--lane-5)"/><stop offset=".5" stop-color="var(--lane-4)"/><stop offset="1" stop-color="var(--lane-3)"/>
+                </linearGradient>
+              </defs>
+              <path stroke="url(#branches)" d="M30 20V340M30 20C30 40 10 40 10 60V100C10 120 30 120 30 140S50 160 50 180V220C50 240 30 240 30 260S10 280 10 300S30 320 30 340"/>
+            </svg>
+            <button type="button" data-tour-tab aria-label="1. Inicio" title="Inicio"></button>
+            <button type="button" data-tour-tab aria-label="2. Historial" title="Historial"></button>
+            <button type="button" data-tour-tab aria-label="3. Grafo inmersivo" title="Grafo inmersivo"></button>
+            <button type="button" data-tour-tab aria-label="4. Cambios" title="Cambios"></button>
+            <button type="button" data-tour-tab aria-label="5. Asistente" title="Asistente"></button>
+            <button type="button" data-tour-tab aria-label="6. Memoria" title="Memoria"></button>
+            <button type="button" data-tour-tab aria-label="7. Salud" title="Salud"></button>
+            <button type="button" data-tour-tab aria-label="8. Terminal" title="Terminal"></button>
+            <button type="button" data-tour-tab aria-label="9. Paleta" title="Paleta"></button>
           </div>
-          <a class="tour__inline" href="/assets/screenshots/git/inicio.webp" data-lightbox="Inicio"><img src="/assets/screenshots/git/inicio.webp" width="1600" height="1000" loading="lazy" alt="Inicio de Arka Git con la sección Continuar, métricas, tabla de repositorios, actividad, pull requests y tareas sugeridas"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">02 &nbsp; Historial</span>
-            <h3>Sigue una rama.</h3>
-            <p>Cada rama tiene su propio carril. Selecciona un commit para ver qué cambió y dónde se cruzan las ramas.</p>
-            <a class="link" href="/git/manual/#historial">Ver en el manual →</a>
+          <ol class="tour__steps">
+            <li class="tour__step" data-tour-step data-focus="42 18 1.6">
+              <div class="tour__copy">
+                <span class="tour__view mono">01 &nbsp; Inicio</span>
+                <h3>Vuelve a lo pendiente.</h3>
+                <p>Antes de abrir un repositorio, comprueba si quedan cambios sin commit o commits por subir o descargar.</p>
+                <a class="link" href="/git/manual/#primeros-pasos">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/inicio.webp" data-lightbox="Inicio"><img src="/assets/screenshots/git/inicio.webp" width="1600" height="1000" loading="lazy" alt="Inicio de Arka Git con la sección Continuar, métricas, tabla de repositorios, actividad, pull requests y tareas sugeridas"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="27 40 1.7">
+              <div class="tour__copy">
+                <span class="tour__view mono">02 &nbsp; Historial</span>
+                <h3>Sigue una rama.</h3>
+                <p>Cada rama tiene su propio carril. Selecciona un commit para ver qué cambió y dónde se cruzan las ramas.</p>
+                <a class="link" href="/git/manual/#historial">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/historial.webp" data-lightbox="Historial"><img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" loading="lazy" alt="Historial de Arka Git con grafo de commits por carriles, etiquetas de rama y panel de detalle del commit"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="36 26 1.55">
+              <div class="tour__copy">
+                <span class="tour__view mono">03 &nbsp; Grafo inmersivo</span>
+                <h3>Mira el historial a pantalla completa.</h3>
+                <p>Pulsa G para abrir el mapa. Fija un commit y sigue su ruta sin perder de vista el resto del grafo.</p>
+                <a class="link" href="/git/manual/#grafo-inmersivo">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/grafo-inmersivo.webp" data-lightbox="Grafo inmersivo"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Grafo inmersivo estilo metro con la tarjeta de un commit fijada y el minimapa"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="47 27 1.7">
+              <div class="tour__copy">
+                <span class="tour__view mono">04 &nbsp; Cambios</span>
+                <h3>Elige qué entra en el commit.</h3>
+                <p>Prepara un archivo entero, un bloque o una sola línea. El resto queda para el siguiente commit.</p>
+                <a class="link" href="/git/manual/#cambios">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/cambios.webp" data-lightbox="Cambios"><img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Vista de Cambios con un archivo sin preparar, diff por líneas y formulario de commit con identidad y hooks"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="85 55 1.6">
+              <div class="tour__copy">
+                <span class="tour__view mono">05 &nbsp; Asistente</span>
+                <h3>¿Qué hace este código?</h3>
+                <p>Pide a la IA que investigue el repositorio en modo de solo lectura y proponga un plan de cambios.</p>
+                <a class="link" href="/git/manual/#asistente">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/asistente-redimensionable.webp" data-lightbox="Asistente"><img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="Asistente de IA acoplado junto al historial con sugerencias de preguntas y modos Contexto, Investigar y Plan"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="23 71 1.6">
+              <div class="tour__copy">
+                <span class="tour__view mono">06 &nbsp; Memoria</span>
+                <h3>Recupera el porqué de un cambio.</h3>
+                <p>Consulta el mapa de módulos y las notas que deja la IA en cada commit con las decisiones y los riesgos.</p>
+                <a class="link" href="/git/manual/#memoria">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/memoria-modulo.webp" data-lightbox="Memoria"><img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Memoria de Arka Git con mapa de módulos por crate, dependencias, riesgos y estado del índice"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="22 30 1.7">
+              <div class="tour__copy">
+                <span class="tour__view mono">07 &nbsp; Salud</span>
+                <h3>Pon orden en tu repositorio.</h3>
+                <p>Detecta ramas remotas obsoletas y worktrees huérfanos. Comprueba cuánto espacio puedes recuperar antes de optimizar.</p>
+                <a class="link" href="/git/manual/#salud">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/salud.webp" data-lightbox="Salud"><img src="/assets/screenshots/git/salud.webp" width="1600" height="1000" loading="lazy" alt="Panel de Salud con puntuación del 86 %, recomendaciones, almacén de objetos y evolución del tamaño"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="50 22 1.5">
+              <div class="tour__copy">
+                <span class="tour__view mono">08 &nbsp; Terminal</span>
+                <h3>Abre una terminal en tu rama.</h3>
+                <p>Elige el repositorio y abre la terminal integrada o la del sistema. Cada worktree conserva sus propias pestañas.</p>
+                <a class="link" href="/git/manual/#worktrees">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/inicio-terminal.webp" data-lightbox="Terminal"><img src="/assets/screenshots/git/inicio-terminal.webp" width="1600" height="1000" loading="lazy" alt="Selector de repositorio para abrir la terminal integrada o la del sistema"></a>
+            </li>
+            <li class="tour__step" data-tour-step data-focus="50 38 1.5">
+              <div class="tour__copy">
+                <span class="tour__view mono">09 &nbsp; Paleta</span>
+                <h3>Salta a cualquier archivo.</h3>
+                <p>Pulsa Ctrl o ⌘ junto con K y escribe parte del nombre de una rama, un commit o un archivo.</p>
+                <a class="link" href="/git/manual/#atajos">Ver en el manual →</a>
+              </div>
+              <a class="tour__inline" href="/assets/screenshots/git/paleta.webp" data-lightbox="Paleta"><img src="/assets/screenshots/git/paleta.webp" width="1600" height="1000" loading="lazy" alt="Paleta de comandos con búsqueda difusa de vistas, ramas, commits y archivos"></a>
+            </li>
+          </ol>
+          <div class="tour__actions" hidden>
+            <button type="button" class="btn btn--primary" data-tour-next>
+              <span>Siguiente</span><span hidden>Volver al inicio</span>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <a class="tour__skip" href="#funciones">Saltar paseo ↓</a>
           </div>
-          <a class="tour__inline" href="/assets/screenshots/git/historial.webp" data-lightbox="Historial"><img src="/assets/screenshots/git/historial.webp" width="1600" height="1000" loading="lazy" alt="Historial de Arka Git con grafo de commits por carriles, etiquetas de rama y panel de detalle del commit"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">03 &nbsp; Grafo inmersivo</span>
-            <h3>Mira el historial a pantalla completa.</h3>
-            <p>Pulsa G para abrir el mapa. Fija un commit y sigue su ruta sin perder de vista el resto del grafo.</p>
-            <a class="link" href="/git/manual/#grafo-inmersivo">Ver en el manual →</a>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/git/grafo-inmersivo.webp" data-lightbox="Grafo inmersivo"><img src="/assets/screenshots/git/grafo-inmersivo.webp" width="1600" height="1000" loading="lazy" alt="Grafo inmersivo estilo metro con la tarjeta de un commit fijada y el minimapa"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">04 &nbsp; Cambios</span>
-            <h3>Elige qué entra en el commit.</h3>
-            <p>Prepara un archivo entero, un bloque o una sola línea. El resto queda para el siguiente commit.</p>
-            <a class="link" href="/git/manual/#cambios">Ver en el manual →</a>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/git/cambios.webp" data-lightbox="Cambios"><img src="/assets/screenshots/git/cambios.webp" width="1600" height="1000" loading="lazy" alt="Vista de Cambios con un archivo sin preparar, diff por líneas y formulario de commit con identidad y hooks"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">05 &nbsp; Asistente</span>
-            <h3>¿Qué hace este código?</h3>
-            <p>Pide a la IA que investigue el repositorio en modo de solo lectura y proponga un plan de cambios.</p>
-            <a class="link" href="/git/manual/#asistente">Ver en el manual →</a>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/git/asistente-redimensionable.webp" data-lightbox="Asistente"><img src="/assets/screenshots/git/asistente-redimensionable.webp" width="1600" height="1000" loading="lazy" alt="Asistente de IA acoplado junto al historial con sugerencias de preguntas y modos Contexto, Investigar y Plan"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">06 &nbsp; Memoria</span>
-            <h3>Recupera el porqué de un cambio.</h3>
-            <p>Consulta el mapa de módulos y las notas que deja la IA en cada commit con las decisiones y los riesgos.</p>
-            <a class="link" href="/git/manual/#memoria">Ver en el manual →</a>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/git/memoria-modulo.webp" data-lightbox="Memoria"><img src="/assets/screenshots/git/memoria-modulo.webp" width="1600" height="1000" loading="lazy" alt="Memoria de Arka Git con mapa de módulos por crate, dependencias, riesgos y estado del índice"></a>
-        </li>
-        <li class="tour__step" data-tour-step>
-          <div class="tour__copy">
-            <span class="tour__view mono">07 &nbsp; Salud</span>
-            <h3>Pon orden en tu repositorio.</h3>
-            <p>Detecta ramas remotas obsoletas y worktrees huérfanos. Comprueba cuánto espacio puedes recuperar antes de optimizar.</p>
-            <a class="link" href="/git/manual/#salud">Ver en el manual →</a>
-          </div>
-          <a class="tour__inline" href="/assets/screenshots/git/salud.webp" data-lightbox="Salud"><img src="/assets/screenshots/git/salud.webp" width="1600" height="1000" loading="lazy" alt="Panel de Salud con puntuación del 86 %, recomendaciones, almacén de objetos y evolución del tamaño"></a>
-        </li>
-      </ol>
+        </div>
+      </div>
     </section>
 
     <!-- ═══════════ Módulo: features ═══════════ -->
@@ -404,80 +487,46 @@
       </div>
     </section>
 
-    <!-- ═══════════ Módulo: perf ═══════════ -->
-    <section class="section perf" id="rendimiento" data-module="perf" aria-labelledby="perf-title">
-      <div class="container perf__layout">
-        <div>
-          <header class="section__head" data-reveal>
-            <h2 class="section__title" id="perf-title">Tan rápido como el git que ya usas.</h2>
-            <p class="section__lead">Medido sobre git, Rust y Linux por el mismo camino que usa la app, y comparado con los mismos comandos de git lanzados a mano.</p>
-          </header>
-          <ul class="perf__notes" data-reveal>
-            <li><b>Sin coste apreciable sobre git</b>Entre 0,97× y 1,09× en historial, status, diff, ramas y tags.</li>
-            <li><b>Más rápido al abrir</b>Arka lanza sus comandos de git en paralelo: abrir un repo o el detalle de un commit tarda menos que la línea base.</li>
-            <li><b>Memoria que termina</b>Indexar rust-lang/rust pasó de no acabar en 12 minutos a unos 35 segundos.</li>
-            <li><b>git con límites de tiempo</b>60 s en local, 120 s sin salida en red y cancelar detiene todo el grupo de procesos.</li>
-          </ul>
-        </div>
-
-        <div class="perf__panel" data-reveal>
-          <div class="perf__repos" role="group" aria-label="Repositorio medido">
-            <button type="button" data-perf-repo="git" aria-pressed="false">git/git</button>
-            <button type="button" data-perf-repo="rust" aria-pressed="true">rust-lang/rust</button>
-            <button type="button" data-perf-repo="linux" aria-pressed="false">torvalds/linux</button>
-          </div>
-          <p class="perf__label" data-perf-label aria-live="polite">rust-lang/rust · 357 090 commits · 65 339 archivos</p>
-          <table class="perf__table" data-perf-table>
-            <caption class="sr-only">Tiempos de Arka Git frente a git (mediana de 5 ejecuciones)</caption>
-            <thead><tr><th scope="col">Operación</th><th scope="col">Arka Git</th><th scope="col">git</th></tr></thead>
-            <tbody>
-              <tr data-perf-row><th scope="row">Abrir repositorio<small>inspección + tarjeta</small></th><td data-perf-cell><span data-perf-value>121 ms</span><span class="perf__faster">más rápido</span></td><td data-perf-cell><span data-perf-value>216 ms</span></td></tr>
-              <tr data-perf-row><th scope="row">Historial<small>100 commits + grafo</small></th><td data-perf-cell><span data-perf-value>340 ms</span><span class="perf__faster">más rápido</span></td><td data-perf-cell><span data-perf-value>345 ms</span></td></tr>
-              <tr data-perf-row><th scope="row">Status<small>árbol completo</small></th><td data-perf-cell><span data-perf-value>110 ms</span><span class="perf__faster">más rápido</span></td><td data-perf-cell><span data-perf-value>112 ms</span></td></tr>
-              <tr data-perf-row><th scope="row">Detalle de commit<small>el mayor de los últimos 2 000</small></th><td data-perf-cell><span data-perf-value>373 ms</span><span class="perf__faster">más rápido</span></td><td data-perf-cell><span data-perf-value>383 ms</span></td></tr>
-              <tr data-perf-row><th scope="row">Ramas y tags</th><td data-perf-cell><span data-perf-value>10 ms</span><span class="perf__faster">más rápido</span></td><td data-perf-cell><span data-perf-value>9 ms</span></td></tr>
-            </tbody>
-          </table>
-          <p class="perf__foot">Mediana de 5 ejecuciones con <code>arka-bench</code>, perfil release, Arka 0.17 en un Intel Core i7-8750H con Ubuntu y git 2.53. <a class="link" href="https://github.com/josAlba/Arka-git/tree/main/docs/benchmarks" target="_blank" rel="noopener">Metodología y datos</a></p>
-        </div>
-      </div>
-    </section>
-
     <!-- ═══════════ Módulo: gallery ═══════════ -->
     <section class="section gallery shots" id="capturas" data-module="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <header class="section__head" data-reveal>
-          <p class="section__eyebrow">Capturas</p>
           <h2 class="section__title" id="gallery-title">Así se ve Arka Git.</h2>
           <p class="section__lead">Prueba los temas claro y oscuro en Inicio y Salud. Pulsa cualquier captura para ampliarla.</p>
         </header>
         <div class="shots__theme" data-theme-picker hidden role="group" aria-label="Tema de la página">
           <button type="button" data-theme-choice="light">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-            Claro
+            <span>Claro</span>
           </button>
           <button type="button" data-theme-choice="dark">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.8 8.8 0 0 1 9.8 4 8.8 8.8 0 1 0 20 14.2Z"/></svg>
-            Oscuro
+            <span>Oscuro</span>
           </button>
         </div>
-        <div class="shots__pair">
-          <figure class="shot">
-            <a href="/assets/screenshots/git/inicio-claro.webp" data-lightbox="Inicio" data-dark-src="/assets/screenshots/git/inicio.webp">
-              <img src="/assets/screenshots/git/inicio-claro.webp" width="1600" height="1000" loading="lazy" alt="Inicio de Arka Git con métricas, repositorios, actividad y pull requests">
-            </a>
-            <figcaption>Inicio</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="/assets/screenshots/git/salud-claro.webp" data-lightbox="Salud del repositorio" data-dark-src="/assets/screenshots/git/salud.webp">
-              <img src="/assets/screenshots/git/salud-claro.webp" width="1600" height="1000" loading="lazy" alt="Panel de Salud del repositorio con puntuación y recomendaciones">
-            </a>
-            <figcaption>Salud del repositorio</figcaption>
-          </figure>
+        <div class="shots__categories" role="group" aria-labelledby="gallery-title" hidden></div>
+        <div class="shots__group" data-shots>
+          <div class="shots__menu">
+            <h3 id="shots-0">Inicio y salud</h3>
+            <div class="shots__choices" role="group" aria-labelledby="shots-0" hidden></div>
+          </div>
+          <div class="shots__views">
+            <figure class="shot">
+              <a href="/assets/screenshots/git/inicio-claro.webp" data-lightbox="Inicio" data-dark-src="/assets/screenshots/git/inicio.webp">
+                <img src="/assets/screenshots/git/inicio-claro.webp" width="1600" height="1000" loading="lazy" alt="Inicio de Arka Git con métricas, repositorios, actividad y pull requests">
+              </a>
+              <figcaption>Inicio</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="/assets/screenshots/git/salud-claro.webp" data-lightbox="Salud del repositorio" data-dark-src="/assets/screenshots/git/salud.webp">
+                <img src="/assets/screenshots/git/salud-claro.webp" width="1600" height="1000" loading="lazy" alt="Panel de Salud del repositorio con puntuación y recomendaciones">
+              </a>
+              <figcaption>Salud del repositorio</figcaption>
+            </figure>
+          </div>
         </div>
         <div class="shots__group" data-shots>
           <div class="shots__menu">
-            <span class="mono" aria-hidden="true">01 / 04</span>
             <h3 id="shots-1">Repositorios</h3>
             <div class="shots__choices" role="group" aria-labelledby="shots-1" hidden></div>
           </div>
@@ -516,7 +565,6 @@
         </div>
         <div class="shots__group" data-shots>
           <div class="shots__menu">
-            <span class="mono" aria-hidden="true">02 / 04</span>
             <h3 id="shots-2">Clonar y conectar</h3>
             <div class="shots__choices" role="group" aria-labelledby="shots-2" hidden></div>
           </div>
@@ -555,7 +603,6 @@
         </div>
         <div class="shots__group" data-shots>
           <div class="shots__menu">
-            <span class="mono" aria-hidden="true">03 / 04</span>
             <h3 id="shots-3">Historial y herramientas</h3>
             <div class="shots__choices" role="group" aria-labelledby="shots-3" hidden></div>
           </div>
@@ -594,7 +641,6 @@
         </div>
         <div class="shots__group" data-shots>
           <div class="shots__menu">
-            <span class="mono" aria-hidden="true">04 / 04</span>
             <h3 id="shots-4">Memoria e IA</h3>
             <div class="shots__choices" role="group" aria-labelledby="shots-4" hidden></div>
           </div>

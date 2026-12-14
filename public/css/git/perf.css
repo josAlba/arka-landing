@@ -6,11 +6,13 @@
 .perf { border-top: 1px solid var(--border-1); }
 
 .perf__layout { display: grid; gap: clamp(28px, 5vw, 56px); }
-@media (min-width: 1000px) {
-  .perf__layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+@media (min-width: 900px) {
+  .perf__layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
 }
 
-.perf__notes { list-style: none; display: grid; gap: 18px; }
+.perf__extra { margin-top: 16px; font-size: var(--text-sm); }
+.perf__extra summary { cursor: pointer; color: var(--accent); }
+.perf__notes { margin-top: 12px; list-style: none; display: grid; gap: 18px; }
 .perf__notes li { color: var(--fg-2); }
 .perf__notes b {
   display: block;
@@ -117,15 +119,6 @@
 .perf__table.is-in tr:nth-child(4) .perf__bar { transition-delay: 180ms; }
 .perf__table.is-in tr:nth-child(5) .perf__bar { transition-delay: 240ms; }
 
-.perf__faster {
-  display: none;
-  margin-top: 4px;
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  color: var(--fg-2);
-}
-.perf.is-enhanced tr.is-faster .perf__faster { display: block; }
-
 .perf__foot {
   margin-top: 16px;
   color: var(--fg-2);
@@ -134,4 +127,32 @@
 
 @media (prefers-reduced-motion: reduce) {
   .perf__bar { transition: none; }
+}
+
+.page--git .perf { padding-block: clamp(32px, 4vw, 64px); }
+
+.perf__layout > div { min-width: 0; }
+.perf .section__head { margin-bottom: 20px; }
+.perf__graph { display: block; width: min(100%, 400px); margin-block: 20px; }
+.perf__result { font-size: var(--text-lg); text-wrap: balance; }
+.perf__result strong { display: block; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; color: var(--accent); }
+.perf__detail { margin-top: 8px; color: var(--fg-2); }
+.perf__table td:first-of-type .perf__bar { background: linear-gradient(90deg, var(--accent), var(--lane-5)); }
+.perf__table th:not(:first-child) { padding-left: 12px; }
+.perf__table td { vertical-align: middle; }
+.perf__table tbody th { vertical-align: middle; }
+.perf__repos button[aria-pressed="true"] { color: var(--accent); }
+@media (max-width: 639px) {
+  .perf__repos { width: 100%; flex-wrap: wrap; }
+  .perf__repos button { flex: auto; padding: 8px 4px; }
+  .perf__table tbody th { padding-right: 0; }
+  .perf__table td { padding-left: 6px; white-space: nowrap; }
+  .perf__graph { margin-block: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .perf.is-visible .perf__bolt { animation: perf-flash .75s ease-out both; }
+  @keyframes perf-flash {
+    from { transform: translate(-160px, 0); opacity: 0; }
+    60% { transform: translate(4px, -4px); opacity: 1; }
+  }
 }

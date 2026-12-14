@@ -78,3 +78,46 @@
   border-color: color-mix(in oklab, var(--accent) 55%, transparent);
   box-shadow: var(--shadow-node), 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
 }
+
+/* Un único visor por tarea. Con JS desactivado se conservan todas las figuras. */
+.page--git .shots { padding-block: clamp(32px, 4vw, 64px); }
+.page--git .shots .section__head { margin-bottom: 20px; max-width: none; }
+.shots__categories:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border-bottom: 1px solid var(--border-1);
+}
+.shots__categories button {
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 10px 0;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--fg-2);
+}
+.shots__categories button:hover { color: var(--fg-1); }
+.shots__categories button[aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
+.page--git .shots__group[hidden] { display: none; }
+.page--git .shots__group { margin-top: 24px; padding: 0; border: 0; }
+.shots__categories:not([hidden]) ~ .shots__group h3 { display: none; }
+.page--git .shots__more { margin-top: 20px; }
+.page--git .shots__choices button[aria-pressed="true"] { box-shadow: none; }
+.page--git .shots__views .shot a { max-height: 58vh; margin-inline: auto; }
+@media (min-width: 900px) {
+  .page--git .shots__group { grid-template-columns: 29% minmax(0, 1fr); gap: 3%; }
+}
+.page--git :is(.features, .security, .download) { padding-block: clamp(40px, 5vw, 72px); }
+.shots__categories:not([hidden]) ~ .shots__group figcaption { display: none; }
+@media (max-width: 639px) {
+  .page--git .shots__theme button { padding: 8px; min-width: 44px; justify-content: center; }
+  .page--git .shots__theme button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

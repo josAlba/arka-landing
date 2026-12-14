@@ -126,14 +126,14 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | Configuración (repo, versión, assets, resúmenes) | `public/js/git/config.js` |
 | Capturas WebP | `public/assets/screenshots/git/` |
 | Icono y OG | `public/assets/brand/arka-git-icon-*`, `og-git.jpg` |
-| Recorrido (`tour`, `#recorrido`) | `css/sections/tour.css` · `js/modules/tour.js` |
+| Recorrido (`tour`, `#recorrido`) | `css/sections/tour.css` · `js/git/tour.js` |
 | Rendimiento (`perf`, `#rendimiento`) | `css/git/perf.css` · `js/git/perf.js` |
 | Manual | `git/manual/index.html` · `css/sections/manual.css` · `js/modules/manual.js` |
 | Inglés | `en/git/index.html` · `en/git/manual/index.html` |
 
 **Referencia visual para los productos.** Usa Arka Git como modelo para Backup, DB y futuras aplicaciones. Comparte la cabecera de presentación (`.product-hero`), el recorrido y la galería agrupada por tareas (`.shots`). Conserva el color del logo, la ilustración y las capturas propias de cada aplicación. En la portada muestra todos los productos a la vez con enlaces directos.
 
-**Recorrido (`tour`).** Cada capítulo (`[data-tour-step]`) tiene una capa (`[data-tour-layer]`) y un botón (`[data-tour-tab]`) en el mismo orden. `data-focus="x y zoom"` fija el punto de la captura en porcentaje y el aumento. Sin JS, con movimiento reducido o por debajo de 900 × 540 px se muestra la captura de cada capítulo (`.tour__inline`).
+**Recorrido (`tour`).** En Git cada capítulo tiene un botón (`[data-tour-tab]`) y una vista (`[data-tour-step]`) con su captura en el mismo orden. `js/git/tour.js` sincroniza el scroll, los puntos y el botón Siguiente. La cámara usa `data-focus="x y zoom"`. Si la vista no cabe o se reduce el movimiento, se avanza con los controles. Sin JS se ven todos los capítulos. Backup y DB mantienen la cámara con `js/modules/tour.js`, `[data-tour-layer]` y `data-focus`.
 
 **Galería.** Agrupa las capturas relacionadas en `[data-shots]`. El selector de tema acompaña al visitante desde la galería. Usa `data-dark-src` solo cuando haya una captura real alternativa a la versión clara.
 
