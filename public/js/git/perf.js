@@ -20,6 +20,7 @@ const DATA = {
   },
 };
 
+const saving = new Intl.NumberFormat(locale, { style: 'percent' });
 const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 const FILES = lang === 'en' ? 'files' : 'archivos';
 const describe = (set) => `${set.name} · ${nf.format(set.commits)} commits · ${nf.format(set.files)} ${FILES}`;
@@ -45,6 +46,9 @@ export function init(root) {
   function render(key) {
     const set = DATA[key];
     if (!set) return;
+    const [arka, git] = set.rows[0];
+    root.querySelector('[data-perf-saving]').textContent = saving.format(1 - arka / git);
+    root.querySelector('[data-perf-name]').textContent = set.name;
     rows.forEach((row, i) => {
       const pair = set.rows[i];
       if (!pair) return;
@@ -53,14 +57,21 @@ export function init(root) {
         cell.querySelector('[data-perf-value]').textContent = fmt(pair[j]);
         cell.querySelector('.perf__bar').style.setProperty('--w', (pair[j] / max).toFixed(3));
       });
-      // Arka más rápida que git (>5 %) se marca; lo demás es «igual que git».
-      row.classList.toggle('is-faster', pair[0] < pair[1] * 0.95);
     });
     if (label) label.textContent = describe(set);
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.perfRepo === key)));
   }
 
-  buttons.forEach((b) => b.addEventListener('click', () => render(b.dataset.perfRepo)));
+  const bolt = root.querySelector('.perf__bolt');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    render(button.dataset.perfRepo);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bolt.getAnimations().forEach(animation => {
+        animation.currentTime = 0;
+        animation.play();
+      });
+    }
+  }));
   root.classList.add('is-enhanced');
   render(buttons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.perfRepo || 'rust');
 
@@ -72,6 +83,7 @@ export function init(root) {
   const io = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     table.classList.add('is-in');
+    root.classList.add('is-visible');
     io.disconnect();
   }, { threshold: 0.35 });
   io.observe(table);

@@ -4,7 +4,7 @@
 import * as reveal from '/js/modules/reveal.js';
 import * as gallery from '/js/modules/gallery.js';
 import * as platform from '/js/modules/platform.js';
-import * as tour from '/js/modules/tour.js';
+import * as tour from './tour.js';
 import * as perf from './perf.js';
 import { createReleases } from '/js/modules/releases.js';
 import { lang } from '/js/modules/i18n.js';

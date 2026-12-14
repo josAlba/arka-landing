@@ -20,8 +20,10 @@ Una **suite de landings 100 % estáticas** (HTML + CSS + JavaScript nativo, sin 
 - **`/backup/`** — landing de Arka Backup: esquema animado, funciones, capturas y descargas.
 - **`/git/`** — landing de Arka Git: grafo, worktrees, GitHub, IA, capturas y descargas.
 - **`/db/`** — landing de Arka DB: mapa de servidores, grafo de tablas, motores, hoja de ruta y descargas.
+- **`/backup/manual/`** — manual (wiki) de Arka Backup: instalar, servidores, destinos, tareas, copias, restaurar y solución de problemas.
 - **`/git/manual/`** — manual (wiki) de Arka Git: instalar, configurar, usar y solución de problemas.
-- **`/en/…`** — versiones en inglés de todas las páginas: `/en/`, `/en/backup/`, `/en/git/`, `/en/git/manual/` y `/en/db/`.
+- **`/db/manual/`** — manual (wiki) de Arka DB: instalar, conexiones, esquema, consultas, datos, copias, IA y solución de problemas.
+- **`/en/…`** — versiones en inglés de todas las páginas: `/en/`, `/en/backup/`, `/en/backup/manual/`, `/en/git/`, `/en/git/manual/`, `/en/db/` y `/en/db/manual/`.
 
 Principios:
 
@@ -39,16 +41,20 @@ Principios:
 public/                         ← static assets que sirve el Worker (no hay build)
   index.html                    Portada de la suite (Arka Backup + Arka Git + Arka DB).
   backup/index.html             Landing de Arka Backup (arka-dev.com/backup/).
+  backup/manual/index.html      Manual de Arka Backup (arka-dev.com/backup/manual/).
   backup/site.webmanifest       Manifiesto de Arka Backup (sus iconos y color).
   git/index.html                Landing de Arka Git (arka-dev.com/git/).
   git/site.webmanifest          Manifiesto de Arka Git (sus iconos y color).
   git/manual/index.html         Manual de Arka Git (arka-dev.com/git/manual/).
   en/index.html                 Portada de la suite en inglés.
   en/backup/index.html          Landing de Arka Backup en inglés.
+  en/backup/manual/index.html   Manual de Arka Backup en inglés.
   en/git/index.html             Landing de Arka Git en inglés.
   en/git/manual/index.html      Manual de Arka Git en inglés.
   en/db/index.html              Landing de Arka DB en inglés.
+  en/db/manual/index.html       Manual de Arka DB en inglés.
   db/index.html                 Landing de Arka DB (arka-dev.com/db/).
+  db/manual/index.html          Manual de Arka DB (arka-dev.com/db/manual/).
   db/site.webmanifest           Manifiesto de Arka DB (sus iconos y color).
   404.html                      Página de error (not_found_handling = "404-page").
   _headers                      Cabeceras HTTP: seguridad (CSP) y caché.
@@ -70,7 +76,7 @@ public/                         ← static assets que sirve el Worker (no hay bu
     git/git.css                 Identidad y piezas propias de Arka Git.
     sections/tour.css           Recorrido compartido de los productos.
     git/perf.css                Benchmarks de Arka Git (#rendimiento).
-    git/manual.css              Manual (índice fijo, texto, notas y tablas).
+    sections/manual.css         Manual (índice fijo, texto, notas y tablas) de los tres productos.
     db/db.css                   Identidad y piezas propias de Arka DB.
   js/
     nav-boot.js                 Arranca el nav por separado en las cuatro páginas.
@@ -84,7 +90,7 @@ public/                         ← static assets que sirve el Worker (no hay bu
     git/config.js               Repositorio, versión, instaladores y resúmenes (ES y EN) de Arka Git.
     modules/tour.js             Recorrido: ventana fija, cambio de vista y cámara por capítulo.
     git/perf.js                 Selector de repo y barras de los benchmarks.
-    git/manual.js               Sección activa en el índice del manual y filtro.
+    modules/manual.js           Sección activa en el índice del manual y filtro.
     modules/i18n.js             Textos de los módulos JS según <html lang> (es / en).
     db/main.js                  Entrada de Arka DB.
     db/config.js                Repositorio, versión e instaladores de Arka DB.
@@ -106,6 +112,7 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | `download` | `#descargar` | `sections/download.css` | `modules/releases.js`, `modules/platform.js` |
 | `footer` | `<footer>` | `sections/footer.css` | — |
 | (transversal) | `[data-reveal]` | `base.css` | `modules/reveal.js` |
+| (manual) | `backup/manual/index.html` | `sections/manual.css` | `modules/manual.js` |
 
 ### 2.2 Landing de Arka Git (`public/git/`)
 
@@ -119,14 +126,14 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | Configuración (repo, versión, assets, resúmenes) | `public/js/git/config.js` |
 | Capturas WebP | `public/assets/screenshots/git/` |
 | Icono y OG | `public/assets/brand/arka-git-icon-*`, `og-git.jpg` |
-| Recorrido (`tour`, `#recorrido`) | `css/sections/tour.css` · `js/modules/tour.js` |
+| Recorrido (`tour`, `#recorrido`) | `css/sections/tour.css` · `js/git/tour.js` |
 | Rendimiento (`perf`, `#rendimiento`) | `css/git/perf.css` · `js/git/perf.js` |
-| Manual | `git/manual/index.html` · `css/git/manual.css` · `js/git/manual.js` |
+| Manual | `git/manual/index.html` · `css/sections/manual.css` · `js/modules/manual.js` |
 | Inglés | `en/git/index.html` · `en/git/manual/index.html` |
 
 **Referencia visual para los productos.** Usa Arka Git como modelo para Backup, DB y futuras aplicaciones. Comparte la cabecera de presentación (`.product-hero`), el recorrido y la galería agrupada por tareas (`.shots`). Conserva el color del logo, la ilustración y las capturas propias de cada aplicación. En la portada muestra todos los productos a la vez con enlaces directos.
 
-**Recorrido (`tour`).** Cada capítulo (`[data-tour-step]`) tiene una capa (`[data-tour-layer]`) y un botón (`[data-tour-tab]`) en el mismo orden. `data-focus="x y zoom"` fija el punto de la captura en porcentaje y el aumento. Sin JS, con movimiento reducido o por debajo de 900 × 540 px se muestra la captura de cada capítulo (`.tour__inline`).
+**Recorrido (`tour`).** En Git cada capítulo tiene un botón (`[data-tour-tab]`) y una vista (`[data-tour-step]`) con su captura en el mismo orden. `js/git/tour.js` sincroniza el scroll, los puntos y el botón Siguiente. La cámara usa `data-focus="x y zoom"`. Si la vista no cabe o se reduce el movimiento, se avanza con los controles. Sin JS se ven todos los capítulos. Backup y DB mantienen la cámara con `js/modules/tour.js`, `[data-tour-layer]` y `data-focus`.
 
 **Galería.** Agrupa las capturas relacionadas en `[data-shots]`. El selector de tema acompaña al visitante desde la galería. Usa `data-dark-src` solo cuando haya una captura real alternativa a la versión clara.
 
@@ -148,6 +155,7 @@ Misma estructura que Arka Git: reutiliza `tokens.css`, `base.css`, `components/`
 | Configuración (repo, versión, assets, resúmenes) | `public/js/db/config.js` |
 | Capturas WebP | `public/assets/screenshots/db/` |
 | Icono y OG | `public/assets/brand/arka-db-icon-*`, `og-db.jpg` |
+| Manual | `db/manual/index.html` · `css/sections/manual.css` · `js/modules/manual.js` |
 
 Arka DB solo publica **versiones preliminares** (pre-release): `releases.js` usa la lista `/releases` y toma la primera; la portada (`js/suite/versions.js`) también lee `/releases?per_page=1` para Arka DB, porque `/releases/latest` no devuelve pre-releases. Caché propia: `arka-db:releases`. La web no promete el editor SQL ni la edición de datos hasta que existan.
 
@@ -234,8 +242,8 @@ No abras `index.html` con `file://`: los módulos ES no cargan.
 - Nada de rastreadores ni analítica de terceros. Si algún día hace falta, Cloudflare Web Analytics y actualizar la CSP.
 
 ### 4.4 Contenido
-- Al publicar una versión nueva de **Arka Backup**: actualiza `FALLBACK_VERSION` en `js/config.js`, la versión escrita en `backup/index.html` y `en/backup/index.html` (busca `data-version`), `RELEASE_SUMMARIES` y `RELEASE_SUMMARIES_EN` y, si hay funciones nuevas, las secciones `features`/`sources` a partir del CHANGELOG. Actualiza también las versiones estáticas de la portada (`index.html`, `data-suite-version="arka"`, también en `en/index.html`), que el JS refresca si GitHub responde.
-- Al publicar una versión nueva de **Arka DB**: actualiza `FALLBACK_VERSION` y `RELEASE_SUMMARIES` en `js/db/config.js`, la versión, los enlaces de descarga y las limitaciones conocidas de `db/index.html` y `en/db/index.html` (busca `data-version`), `RELEASE_SUMMARIES_EN`, funciones, motores y hoja de ruta a partir del README y el CHANGELOG de `josAlba/Arka-db`, y `data-suite-version="db"` en `index.html` y `en/index.html`.
+- Al publicar una versión nueva de **Arka Backup**: actualiza `FALLBACK_VERSION` en `js/config.js`, la versión escrita en `backup/index.html` y `en/backup/index.html` (busca `data-version`), `RELEASE_SUMMARIES` y `RELEASE_SUMMARIES_EN` y, si hay funciones nuevas, las secciones `features`/`sources` a partir del CHANGELOG. Actualiza también las versiones estáticas de la portada (`index.html`, `data-suite-version="arka"`, también en `en/index.html`), que el JS refresca si GitHub responde. Y el manual (`backup/manual/index.html` y `en/backup/manual/index.html`): versión del `manual__meta` y los apartados afectados.
+- Al publicar una versión nueva de **Arka DB**: actualiza `FALLBACK_VERSION` y `RELEASE_SUMMARIES` en `js/db/config.js`, la versión, los enlaces de descarga y las limitaciones conocidas de `db/index.html` y `en/db/index.html` (busca `data-version`), `RELEASE_SUMMARIES_EN`, funciones, motores y hoja de ruta a partir del README y el CHANGELOG de `josAlba/Arka-db`, y `data-suite-version="db"` en `index.html` y `en/index.html`. Actualiza también el manual (`db/manual/index.html` y `en/db/manual/index.html`): versión del `manual__meta`, motores y estado del proyecto.
 - Al publicar una versión nueva de **Arka Git**: actualiza `FALLBACK_VERSION`, `RELEASE_SUMMARIES` y `RELEASE_SUMMARIES_EN` en `js/git/config.js`, la versión y los enlaces de descarga de `git/index.html` y `en/git/index.html` (busca `data-version`), el manual si cambia el uso, y las funciones/capturas a partir del README y el CHANGELOG de `josAlba/Arka-git`. Actualiza también `data-suite-version="git"` en `index.html` y `en/index.html`.
 - Capturas nuevas: WebP, 1600 px de ancho, calidad ~82 (`cwebp -q 82 -resize 1600 0 in.png -o out.webp`), nombre igual que en el repo de Arka. Para Arka Git, guarda en `assets/screenshots/git/` las que vienen de `docs/images/`; para Arka DB, en `assets/screenshots/db/` las de `docs/screenshots/`.
 
@@ -256,7 +264,7 @@ Antes de dar un cambio por terminado, revísalo con criterio de *frontend design
 - **Accesibilidad:** contraste AA, foco visible (`:focus-visible`), navegable con teclado (el visor de capturas cierra con Escape y devuelve el foco), `aria-live` en datos que cambian (versión cargada).
 - **Rendimiento:** Lighthouse ≥ 95 en las cuatro categorías; LCP < 2 s; imágenes WebP con dimensiones; fuentes con `display=swap` y `preconnect`; JS diferido (`type="module"`).
 - **Diseño:** sin plantillas genéricas de landing (degradados morados, *glassmorphism* gratuito, iconos de stock, «revolucionario»). La protagonista es la app: su esquema, sus capturas y sus estados. En la portada, el degradado es solo la suma del verde de Arka y el azul de Arka Git.
-- **Responsive:** prueba 360, 768, 1280 y 1920 px en `/`, `/backup/`, `/git/`, `/db/`, `/git/manual/` y sus versiones `/en/`. El esquema de Arka Backup pasa a vertical por debajo de 900 px.
+- **Responsive:** prueba 360, 768, 1280 y 1920 px en `/`, `/backup/`, `/git/`, `/db/`, los tres manuales (`/backup/manual/`, `/git/manual/`, `/db/manual/`) y sus versiones `/en/`. El esquema de Arka Backup pasa a vertical por debajo de 900 px.
 - **Sin errores en consola** y con la página entera usable con JavaScript desactivado.
 - **Enlaces:** comprueba que los de Releases, CHANGELOG y GitHub responden.
 

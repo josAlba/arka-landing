@@ -139,3 +139,125 @@
   color: var(--fg-2);
 }
 .tour__skip:hover { color: var(--fg-1); }
+
+/* Arka Git: cámara compacta con controles manuales. */
+.tour--deck { padding-block: 36px; margin-bottom: 0; }
+.tour--deck h2 { margin: 0 auto 28px; }
+.tour--deck.is-ready .tour__step:not([hidden]) { display: grid; margin: 0; gap: 20px; }
+.tour--deck.is-ready .tour__inline {
+  grid-row: 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+.tour--deck .tour__copy h3 { font-size: clamp(1.7rem, 3vw, 3rem); letter-spacing: -.035em; margin-top: 8px; }
+.tour--deck .tour__copy p { margin: 12px 0; font-size: var(--text-md); }
+.tour__actions:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+.tour__actions .tour__skip { display: block; font-size: var(--text-sm); color: var(--fg-2); padding-block: 10px; }
+.tour__actions .tour__skip:hover { color: var(--fg-1); }
+.tour--deck.is-ready .tour__rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: min(100%, 360px);
+  aspect-ratio: 6;
+  margin: 0 auto 16px;
+  container-type: inline-size;
+}
+.tour--deck .tour__rail::before { content: none; }
+.tour--deck .tour__rail svg {
+  position: absolute;
+  height: 100cqw;
+  width: calc(100% / 6);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.tour--deck .tour__rail button {
+  --node: var(--lane-4);
+  --branch: 50%;
+  width: 100%;
+  height: 100%;
+}
+.tour--deck .tour__rail button:nth-of-type(-n+3) { --node: var(--lane-5); }
+.tour--deck .tour__rail button:nth-of-type(n+7) { --node: var(--lane-3); }
+.tour--deck .tour__rail button:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(8)) { --branch: 16.6667%; }
+.tour--deck .tour__rail button:is(:nth-of-type(5), :nth-of-type(6)) { --branch: 83.3333%; }
+.tour--deck .tour__rail button::before {
+  top: calc(100% - var(--branch));
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--node);
+  background: var(--bg-0);
+  box-shadow: none;
+}
+.tour--deck .tour__rail button:is(:hover, [aria-current])::before {
+  background: var(--node);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--node) 22%, transparent);
+}
+@media (min-width: 900px) {
+  .tour--deck.is-ready .tour__deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(275px, 1fr) 60px;
+    column-gap: clamp(20px, 3vw, 48px);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+  }
+  .tour--deck.is-ready .tour__rail {
+    grid-area: 1 / 3 / 3;
+    width: 60px;
+    aspect-ratio: 1 / 6;
+    margin: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(9, 1fr);
+  }
+  .tour--deck .tour__rail svg { inset: 0; width: 100%; height: 100%; transform: none; }
+  .tour--deck .tour__rail button::before { left: var(--branch); top: 50%; }
+  .tour--deck.is-ready .tour__steps, .tour--deck.is-ready .tour__step:not([hidden]) { display: contents; }
+  .tour--deck.is-ready .tour__inline { grid-area: 1 / 1 / 3; }
+  .tour--deck .tour__copy { grid-area: 1 / 2; }
+  .tour__actions { grid-area: 2 / 2; margin-bottom: 24px; }
+  .tour__actions .btn { font-size: var(--text-sm); padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour--deck.is-ready:not(.has-camera) .tour__inline img { animation: tour-focus .5s ease-out; }
+  .tour--deck .tour__rail button[aria-current]::before { animation: tour-node .48s ease-out; }
+  @keyframes tour-focus { from { opacity: .65; transform: scale(1.07); } }
+  @keyframes tour-node { 45% { transform: translate(-50%, -50%) scale(1.55); } }
+}
+
+/* El espacio de desplazamiento se consume mientras la vista permanece fija. */
+.tour--deck.has-camera { padding-block: 0; overflow-anchor: none; }
+.tour--deck.has-camera::after { content: ''; display: block; height: var(--travel); }
+.has-camera .tour__frame { position: sticky; top: var(--tour-top); }
+.has-camera .tour__steps { display: grid; }
+.has-camera .tour__step { grid-area: 1 / 1; }
+.has-camera .tour__inline { position: relative; }
+.has-camera .tour__inline img { transform-origin: var(--origin); transform: scale(var(--zoom, 1)); }
+.has-camera .tour__step[inert] :is(.tour__inline, .tour__copy) { opacity: 0; pointer-events: none; }
+.has-camera .tour__step[inert] .tour__copy { transform: translateY(14px); }
+@media (prefers-reduced-motion: no-preference) {
+  .has-camera .tour__inline, .has-camera .tour__copy {
+    transition: opacity .22s ease-out, transform .28s ease-out;
+  }
+  @media (min-width: 900px) {
+    .has-camera .tour__step:first-child .tour__inline {
+      transform: perspective(1500px) translateX(calc(30% * var(--intro))) rotateX(calc(22deg * var(--intro))) scale(calc(1 + .24 * var(--intro)));
+      transition: opacity .22s ease-out;
+      z-index: 1;
+    }
+    .has-camera .tour__step:first-child .tour__inline::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: center / cover url('/assets/screenshots/git/grafo-inmersivo.webp');
+      opacity: var(--intro);
+      pointer-events: none;
+    }
+    .has-camera .tour__step:first-child:not([inert]) .tour__copy,
+    .has-camera :is(.tour__actions, .tour__rail) { opacity: calc(1 - var(--intro)); }
+  }
+}

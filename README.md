@@ -23,8 +23,10 @@ Una **suite de landings 100 % estáticas** (HTML, CSS y JavaScript nativo, sin f
 - **`/`** — portada de la suite: presenta **Arka Backup**, **Arka Git** y **Arka DB**, sus principios comunes y las descargas de cada producto.
 - **`/backup/`** — landing de Arka Backup: el **esquema animado** de servidores → equipo → destinos, funciones, capturas y descargas de [GitHub Releases](https://github.com/josAlba/Arka/releases).
 - **`/git/`** — landing de [Arka Git](https://github.com/josAlba/Arka-git): recorrido por scroll de la app, funciones, benchmarks frente a git, capturas y descargas por sistema.
+- **`/backup/manual/`** — manual de Arka Backup: instalar, servidores, destinos, tareas, copias, restaurar y solución de problemas.
 - **`/git/manual/`** — manual de Arka Git: instalar, configurar, usar y solución de problemas.
-- **`/en/`**, **`/en/backup/`**, **`/en/git/`**, **`/en/git/manual/`** y **`/en/db/`** — las mismas páginas en inglés.
+- **`/db/manual/`** — manual de Arka DB: instalar, conexiones, esquema, consultas, datos, copias, IA y solución de problemas.
+- **`/en/`**, los tres manuales en inglés (`/en/backup/manual/`, `/en/git/manual/`, `/en/db/manual/`) y las landings **`/en/backup/`**, **`/en/git/`** y **`/en/db/`** — las mismas páginas en inglés.
 - **`/db/`** — landing de [Arka DB](https://github.com/josAlba/Arka-db): mapa de servidores, grafo de tablas, motores, hoja de ruta y descargas (versiones preliminares).
 - Cada landing de producto usa los colores de su logo: cian → azul (Backup), violeta (Git) y ámbar → rojo (DB). La portada mantiene el verde y el azul de la suite.
 - Las cuatro leen la última versión de la API de GitHub y detectan el sistema operativo; sin JavaScript, los enlaces y versiones estáticos siguen funcionando.
