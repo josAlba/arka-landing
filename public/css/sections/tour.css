@@ -262,84 +262,11 @@
   }
 }
 
-/* Arka Backup: una red de dispositivos unidos por cable, no un grafo de ramas.
-   Cada capítulo es un equipo (servidor, NAS, disco, nube…) y la línea entre
-   ellos es un cable de par trenzado con el cian → azul del logo; el pulso que
-   lo recorre es el dato viajando. La barra se coloca sola: no depende del
-   número de capítulos. */
-.tour--deck.tour--route.is-ready .tour__rail {
-  grid-template-columns: none;
-  grid-template-rows: none;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  column-gap: 8px;
-  align-items: center;
-  width: min(100%, 420px);
-  aspect-ratio: auto;
-  height: 48px;
-  margin: 0 auto 18px;
-}
-.tour--deck.tour--route .tour__rail::before {
-  content: '';
-  position: absolute;
-  inset: auto -8px auto -8px;
-  top: 50%;
-  width: auto;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 999px;
-  background: repeating-linear-gradient(115deg, var(--backup-accent) 0 4px, var(--backup-accent-2) 4px 8px);
-  opacity: .45;
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--bg-0) 55%, transparent);
-}
-.tour--deck.tour--route .tour__rail::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 26px;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 999px;
-  background: var(--backup-accent);
-  box-shadow: 0 0 10px var(--backup-accent), 0 0 22px var(--backup-accent);
-  opacity: .9;
-  pointer-events: none;
-}
-.tour--deck.tour--route .tour__rail button {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--node);
-  opacity: .78;
-  cursor: pointer;
-}
-/* El área de clic es mayor que el icono: así el cable se ve entre los equipos. */
-.tour--deck.tour--route .tour__rail button::before {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  width: auto;
-  height: auto;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  transform: none;
-}
-.tour--deck.tour--route .tour__rail button svg { width: 22px; height: 22px; }
-.tour--deck.tour--route .tour__rail button:is(:hover, [aria-current]) {
-  opacity: 1;
-  filter: drop-shadow(0 0 7px color-mix(in oklab, var(--node) 65%, transparent));
-}
-/* Cada equipo con su color, del cian → azul del logo al ámbar y el rojo de aviso. */
+/* Arka Backup: la barra usa el mismo recorrido con ramas que Arka Git
+   (trazado SVG y posiciones --branch), pero en cada parada hay un equipo con
+   su icono y su color en lugar de un punto. El cable es el cian → azul del
+   logo y un pulso lo recorre. */
+.tour--deck.tour--route .tour__rail button:nth-of-type(n) { --node: var(--backup-accent); }
 .tour--deck.tour--route .tour__rail button:nth-of-type(1) { --node: var(--backup-accent-2); }
 .tour--deck.tour--route .tour__rail button:nth-of-type(2) { --node: var(--backup-accent); }
 .tour--deck.tour--route .tour__rail button:nth-of-type(3) { --node: var(--id-indigo); }
@@ -349,50 +276,45 @@
 .tour--deck.tour--route .tour__rail button:nth-of-type(7) { --node: var(--id-cyan); }
 .tour--deck.tour--route .tour__rail button:nth-of-type(8) { --node: var(--info); }
 .tour--deck.tour--route .tour__rail button:nth-of-type(9) { --node: var(--line-err); }
-@media (prefers-reduced-motion: reduce) {
-  .tour--deck.tour--route .tour__rail::after { content: none; }
+.tour--deck.tour--route .tour__rail button::before { content: none; }
+.tour--deck.tour--route .tour__rail button svg {
+  position: absolute;
+  top: calc(100% - var(--branch));
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  color: var(--node);
+  opacity: .78;
+}
+.tour--deck.tour--route .tour__rail button:is(:hover, [aria-current]) svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--node) 60%, transparent));
+}
+.tour--deck.tour--route .tour__packet { stroke-dasharray: 8 112; stroke-dashoffset: 120; opacity: 0; }
+@media (min-width: 900px) {
+  .tour--deck.tour--route .tour__rail button svg {
+    top: 50%;
+    left: var(--branch);
+    width: 26px;
+    height: 26px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tour--deck.tour--route .tour__rail::after { animation: tour-flow 4s linear infinite; }
-  .tour--deck.tour--route .tour__rail button {
+  .tour--deck.tour--route .tour__rail button svg {
     transition: opacity .2s, filter .2s;
   }
   .tour--deck.tour--route .tour__rail button[aria-current] svg { animation: tour-device .48s ease-out; }
-  @keyframes tour-flow { from { left: 0; } to { left: calc(100% - 26px); } }
-  @keyframes tour-device { 45% { transform: scale(1.28); } }
-}
-@media (min-width: 900px) {
-  .tour--deck.tour--route.is-ready .tour__rail {
-    grid-area: 1 / 3 / 3;
-    grid-template-columns: 1fr;
-    grid-auto-flow: row;
-    grid-auto-rows: 1fr;
-    row-gap: 12px;
-    width: 60px;
-    height: auto;
-    margin: 0;
+  .tour--deck.tour--route .tour__packet {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--backup-accent));
+    animation: tour-packet 4.2s linear infinite;
   }
-  .tour--deck.tour--route .tour__rail::before {
-    inset: -8px auto -8px 50%;
-    top: -8px;
-    bottom: -8px;
-    width: 5px;
-    height: auto;
-    margin: 0 0 0 -2.5px;
-    background: repeating-linear-gradient(25deg, var(--backup-accent) 0 4px, var(--backup-accent-2) 4px 8px);
-    box-shadow: inset 1px 0 0 color-mix(in oklab, var(--bg-0) 55%, transparent);
+  @keyframes tour-device {
+    45% { transform: translate(-50%, -50%) scale(1.28); }
   }
-  .tour--deck.tour--route .tour__rail::after {
-    top: 0;
-    left: 50%;
-    width: 5px;
-    height: 26px;
-    margin: 0 0 0 -2.5px;
+  @keyframes tour-packet {
+    from { stroke-dashoffset: 120; }
+    to { stroke-dashoffset: 0; }
   }
-  .tour--deck.tour--route .tour__rail button { width: 34px; height: 34px; }
-  .tour--deck.tour--route .tour__rail button svg { width: 26px; height: 26px; }
-}
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .tour--deck.tour--route .tour__rail::after { animation-name: tour-flow-y; }
-  @keyframes tour-flow-y { from { top: 0; } to { top: calc(100% - 26px); } }
 }
