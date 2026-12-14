@@ -88,7 +88,8 @@ public/                         ← static assets que sirve el Worker (no hay bu
     suite/versions.js           Actualiza versiones y enlaces desde GitHub.
     git/main.js                 Entrada de Arka Git.
     git/config.js               Repositorio, versión, instaladores y resúmenes (ES y EN) de Arka Git.
-    modules/tour.js             Recorrido: ventana fija, cambio de vista y cámara por capítulo.
+    modules/tour-deck.js        Recorrido por capítulos (Git y Backup): cámara, puntos y botón Siguiente.
+    modules/tour.js             Recorrido de cámara de Arka DB: ventana fija, cambio de vista y data-focus.
     git/perf.js                 Selector de repo y barras de los benchmarks.
     modules/manual.js           Sección activa en el índice del manual y filtro.
     modules/i18n.js             Textos de los módulos JS según <html lang> (es / en).
@@ -104,7 +105,7 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | `nav` | `<header class="nav">` | `sections/nav.css` | `nav-boot.js` → `modules/nav.js` |
 | `hero` | `#inicio` | `sections/hero.css` | `modules/platform.js` (CTA según SO) |
 | `schematic` | dentro de `#inicio` | `sections/schematic.css` | `modules/schematic.js` |
-| `tour` | `#como-funciona` | `sections/tour.css` | `modules/tour.js` |
+| `tour` | `#como-funciona` | `sections/tour.css` | `modules/tour-deck.js` |
 | `features` | `#funciones` | `sections/features.css` | — |
 | `sources` | `#compatibilidad` | `sections/sources.css` | — |
 | `gallery` | `#capturas` | `sections/gallery.css` | `modules/gallery.js` |
@@ -126,14 +127,14 @@ wrangler.toml                   Worker con [assets] directory = "./public". NO u
 | Configuración (repo, versión, assets, resúmenes) | `public/js/git/config.js` |
 | Capturas WebP | `public/assets/screenshots/git/` |
 | Icono y OG | `public/assets/brand/arka-git-icon-*`, `og-git.jpg` |
-| Recorrido (`tour`, `#recorrido`) | `css/sections/tour.css` · `js/git/tour.js` |
+| Recorrido (`tour`, `#recorrido`) | `css/sections/tour.css` · `js/modules/tour-deck.js` |
 | Rendimiento (`perf`, `#rendimiento`) | `css/git/perf.css` · `js/git/perf.js` |
 | Manual | `git/manual/index.html` · `css/sections/manual.css` · `js/modules/manual.js` |
 | Inglés | `en/git/index.html` · `en/git/manual/index.html` |
 
 **Referencia visual para los productos.** Usa Arka Git como modelo para Backup, DB y futuras aplicaciones. Comparte la cabecera de presentación (`.product-hero`), el recorrido y la galería agrupada por tareas (`.shots`). Conserva el color del logo, la ilustración y las capturas propias de cada aplicación. En la portada muestra todos los productos a la vez con enlaces directos.
 
-**Recorrido (`tour`).** En Git cada capítulo tiene un botón (`[data-tour-tab]`) y una vista (`[data-tour-step]`) con su captura en el mismo orden. `js/git/tour.js` sincroniza el scroll, los puntos y el botón Siguiente. La cámara usa `data-focus="x y zoom"`. Si la vista no cabe o se reduce el movimiento, se avanza con los controles. Sin JS se ven todos los capítulos. Backup y DB mantienen la cámara con `js/modules/tour.js`, `[data-tour-layer]` y `data-focus`.
+**Recorrido (`tour`).** En Git cada capítulo tiene un botón (`[data-tour-tab]`) y una vista (`[data-tour-step]`) con su captura en el mismo orden. `js/modules/tour-deck.js` sincroniza el scroll, los puntos y el botón Siguiente, y lo comparten Git y Backup. La cámara usa `data-focus="x y zoom"`. Si la vista no cabe o se reduce el movimiento, se avanza con los controles. Sin JS se ven todos los capítulos. En Git la barra dibuja los carriles de ramas (`--lane-*`); en Backup (`.tour--route`) cada capítulo es un equipo (servidor, NAS, disco…) con su icono del sprite y la línea que los une es un cable de par trenzado con el cian → azul de `--backup-accent` y `--backup-accent-2`. DB mantiene la cámara con `js/modules/tour.js`, `[data-tour-layer]` y `data-focus`.
 
 **Galería.** Agrupa las capturas relacionadas en `[data-shots]`. El selector de tema acompaña al visitante desde la galería. Usa `data-dark-src` solo cuando haya una captura real alternativa a la versión clara.
 
