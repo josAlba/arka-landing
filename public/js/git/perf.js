@@ -62,29 +62,40 @@ export function init(root) {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.perfRepo === key)));
   }
 
-  const bolt = root.querySelector('.perf__bolt');
-  buttons.forEach(button => button.addEventListener('click', () => {
-    render(button.dataset.perfRepo);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      bolt.getAnimations().forEach(animation => {
+  const glow = document.createElement('span');
+  glow.className = 'perf__glow';
+  glow.setAttribute('aria-hidden', 'true');
+  root.querySelector('.perf__panel').prepend(glow);
+
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  function charge() {
+    if (!motion.matches) return;
+    if (!root.classList.contains('is-charged')) {
+      root.classList.add('is-charged');
+      return;
+    }
+    // Reinicia también las barras cuyo valor no cambia entre repositorios.
+    for (const animation of root.getAnimations({ subtree: true })) {
+      if (animation.animationName?.startsWith('perf-')) {
         animation.currentTime = 0;
         animation.play();
-      });
+      }
     }
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    render(button.dataset.perfRepo);
+    charge();
   }));
   root.classList.add('is-enhanced');
   render(buttons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.perfRepo || 'rust');
 
-  // Las barras crecen la primera vez que la tabla entra en pantalla.
-  if (!('IntersectionObserver' in window)) {
-    table.classList.add('is-in');
-    return;
-  }
+  if (!('IntersectionObserver' in window)) return charge();
+  root.classList.add('is-pending');
   const io = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    table.classList.add('is-in');
-    root.classList.add('is-visible');
+    if (!entry.isIntersecting || entry.intersectionRatio < 0.35) return;
     io.disconnect();
+    if (!root.classList.contains('is-charged')) charge();
   }, { threshold: 0.35 });
   io.observe(table);
 }

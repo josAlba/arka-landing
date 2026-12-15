@@ -3,7 +3,7 @@
  * La tabla se lee sin JS; js/git/perf.js añade el selector de repo y las barras.
  */
 
-.perf { border-top: 1px solid var(--border-1); }
+.perf { overflow: clip; border-top: 1px solid var(--border-1); }
 
 .perf__layout { display: grid; gap: clamp(28px, 5vw, 56px); }
 @media (min-width: 900px) {
@@ -22,6 +22,8 @@
 }
 
 .perf__panel {
+  position: relative;
+  isolation: isolate;
   border: 1px solid var(--border-1);
   border-radius: var(--radius-lg);
   background: var(--bg-1);
@@ -109,24 +111,16 @@
   background: currentColor;
   opacity: 0.85;
   transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scaleX(var(--w));
+  position: relative;
+  overflow: hidden;
 }
 .perf__table td:last-of-type .perf__bar { background: var(--fg-3); }
-.perf__table.is-in .perf__bar { transform: scaleX(var(--w)); }
-.perf__table.is-in tr:nth-child(2) .perf__bar { transition-delay: 60ms; }
-.perf__table.is-in tr:nth-child(3) .perf__bar { transition-delay: 120ms; }
-.perf__table.is-in tr:nth-child(4) .perf__bar { transition-delay: 180ms; }
-.perf__table.is-in tr:nth-child(5) .perf__bar { transition-delay: 240ms; }
 
 .perf__foot {
   margin-top: 16px;
   color: var(--fg-2);
   font-size: var(--text-xs);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .perf__bar { transition: none; }
 }
 
 .page--git .perf { padding-block: clamp(32px, 4vw, 64px); }
@@ -150,7 +144,73 @@
   .perf__graph { margin-block: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .perf.is-visible .perf__bolt { animation: perf-flash .75s ease-out both; }
+  .perf.is-pending:not(.is-charged) .perf__bar { transform: scaleX(0); }
+  .perf__table tr:nth-child(2) { --delay: 80ms; }
+  .perf__table tr:nth-child(3) { --delay: 160ms; }
+  .perf__table tr:nth-child(4) { --delay: 240ms; }
+  .perf__table tr:nth-child(5) { --delay: 320ms; }
+  .perf.is-charged .perf__bar {
+    animation: perf-fill .82s cubic-bezier(.16,.76,.25,1) var(--delay, 0ms) both;
+  }
+  .perf.is-charged .perf__bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, var(--bg-1), transparent 70%);
+    animation: perf-sweep .8s ease-out var(--delay, 0ms) both;
+  }
+
+  /* Las descargas terminan en el borde y dejan libre la tabla. */
+  .perf.is-charged .perf__panel::before,
+  .perf.is-charged .perf__panel::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: clamp(150px, 22vw, 300px);
+    aspect-ratio: 5 / 3;
+    background: linear-gradient(135deg, var(--lane-5), var(--accent) 45%, var(--git-brand-accent-2));
+    mask: url(/assets/git-spark.svg) center / contain no-repeat;
+    transform-origin: 14% 24%;
+    animation: perf-spark 1.15s ease-out both;
+  }
+  .perf.is-charged .perf__panel::before {
+    top: 0;
+    left: 0;
+    translate: -14% -24%;
+  }
+  .perf.is-charged .perf__panel::after {
+    bottom: 0;
+    right: 0;
+    translate: 14% 24%;
+    rotate: 180deg;
+    transform-origin: center;
+    animation-delay: .14s;
+  }
+  .perf.is-charged .perf__glow {
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: 0 0 0 1px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 40%, transparent),
+                0 0 48px color-mix(in srgb, var(--lane-5) 24%, transparent);
+    animation: perf-charge 1.35s ease-out both;
+  }
+  .perf.is-charged .perf__bolt { animation: perf-flash .75s ease-out both; }
+  @keyframes perf-charge {
+    0%, 100% { opacity: 0; }
+    25%, 55% { opacity: 1; }
+  }
+  @keyframes perf-spark {
+    from { opacity: 0; transform: scale(.75); }
+    22%, 62% { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.05); }
+  }
+  @keyframes perf-fill { from { transform: scaleX(0); } }
+  @keyframes perf-sweep {
+    from { transform: translateX(-100%); opacity: 0; }
+    50% { opacity: .8; }
+    to { transform: translateX(100%); opacity: 0; }
+  }
   @keyframes perf-flash {
     from { transform: translate(-160px, 0); opacity: 0; }
     60% { transform: translate(4px, -4px); opacity: 1; }
