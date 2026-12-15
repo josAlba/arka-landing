@@ -124,6 +124,7 @@
     <symbol id="i-usb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M9 9V4h6v5M10.5 6h0M13.5 6h0"/></symbol>
     <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="1.5"/><rect x="3.5" y="13" width="17" height="7" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6 4.5 4.5 0 0 0 7 18.5z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="16" cy="8" r="5"/><path d="M12.5 11.5 3 21m2-2 3 3m0-6 3 3"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -194,23 +195,6 @@
     <!-- ═══════════ Módulo: hero ═══════════ -->
     <section class="hero product-hero" id="inicio" data-module="hero" aria-labelledby="hero-title">
       <div class="container product-hero__intro">
-        <svg class="product-hero__graph" viewBox="0 0 480 450" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
-          <g class="product-hero__branch">
-            <path d="M40 118H96C175 118 130 225 220 225H420"/>
-            <circle cx="40" cy="118" r="10"/><circle cx="220" cy="225" r="10"/><circle cx="420" cy="225" r="10"/>
-            <text x="40" y="94">SSH</text>
-          </g>
-          <g class="product-hero__branch">
-            <path d="M220 225C316 225 268 112 366 112H414"/>
-            <circle cx="414" cy="112" r="10"/>
-            <text x="365" y="87">NAS</text>
-          </g>
-          <g class="product-hero__branch">
-            <path d="M220 225C316 225 268 338 366 338H414"/>
-            <circle cx="414" cy="338" r="10"/>
-            <text x="380" y="318">S3</text>
-          </g>
-        </svg>
         <div class="hero__inner">
           <a class="product-hero__release mono" href="https://github.com/josAlba/Arka/releases/latest" target="_blank" rel="noopener" data-release-link>
             Arka Backup <span data-version>v0.4.2</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -229,6 +213,53 @@
           </div>
           <p class="hero__meta"><a class="link" href="https://github.com/josAlba/Arka" target="_blank" rel="noopener">Código abierto</a> · macOS, Windows y Linux</p>
         </div>
+        <svg class="backup-map" viewBox="0 0 520 306" aria-hidden="true" fill="none">
+          <defs>
+            <rect id="backup-endpoint" class="backup-map__panel" width="116" height="96" rx="17"/>
+            <path id="backup-link" pathLength="100" d="M120 78C169 78 146 136 198 136"/>
+          </defs>
+          <g class="backup-map__links">
+            <use href="#backup-link"/>
+            <use href="#backup-link" transform="translate(0 306) scale(1 -1)"/>
+            <use href="#backup-link" transform="translate(520 0) scale(-1 1)"/>
+            <use href="#backup-link" transform="translate(520 306) scale(-1 -1)"/>
+          </g>
+          <g class="backup-map__flow">
+            <use href="#backup-link"/>
+            <use href="#backup-link" transform="translate(0 306) scale(1 -1)"/>
+            <use href="#backup-link" transform="translate(520 0) scale(-1 1)"/>
+            <use href="#backup-link" transform="translate(520 306) scale(-1 -1)"/>
+          </g>
+          <g transform="translate(6 30)">
+            <use href="#backup-endpoint"/>
+            <use href="#i-db" x="38" y="13" width="40" height="40"/>
+            <text x="58" y="78">MySQL</text>
+          </g>
+          <g transform="translate(6 180)">
+            <use href="#backup-endpoint"/>
+            <use href="#i-folder" x="38" y="13" width="40" height="40"/>
+            <text x="58" y="78">SFTP</text>
+          </g>
+          <g transform="translate(398 30)">
+            <use href="#backup-endpoint"/>
+            <use href="#i-nas" x="38" y="13" width="40" height="40"/>
+            <text x="58" y="78">NAS</text>
+          </g>
+          <g transform="translate(398 180)">
+            <use href="#backup-endpoint"/>
+            <use href="#i-cloud" x="38" y="13" width="40" height="40"/>
+            <text x="58" y="78">S3</text>
+          </g>
+          <rect class="backup-map__panel" x="195" y="64" width="130" height="178" rx="22"/>
+          <text x="260" y="98">Mi equipo</text>
+          <circle class="backup-map__track" cx="260" cy="152" r="36"/>
+          <circle class="backup-map__meter" cx="260" cy="152" r="36" pathLength="100"/>
+          <use href="#i-lock" x="244" y="136" width="32" height="32"/>
+          <g class="backup-map__verified">
+            <use href="#i-check" x="209" y="201" width="22" height="22"/>
+            <text x="272" y="218">Cifrada</text>
+          </g>
+        </svg>
       </div>
       <div class="container" data-module="schematic">
         <h2 class="sr-only">Esquema de las copias de seguridad</h2>
@@ -503,7 +534,7 @@
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Funciones</p>
-          <h2 class="section__title" id="features-title">Un software de backups completo, y un banco de trabajo para tus servidores.</h2>
+          <h2 class="section__title" id="features-title">De la primera copia a la restauración.</h2>
         </header>
 
         <div class="spot" data-reveal>
@@ -555,8 +586,8 @@
 
         <div class="spot spot--flip" data-reveal>
           <div class="spot__text">
-            <h3>Git, terminal, ficheros y contenedores, en la misma app</h3>
-            <p>Sin instalar nada en los servidores: repositorios Git con su grafo y <code>fetch</code>/<code>pull</code>/<code>checkout</code> (con copia previa), terminal SSH en pestañas, explorador de ficheros con editor, y contenedores Docker con su consumo en vivo, logs y acciones confirmadas.</p>
+            <h3>Revisa el servidor antes de hacer una copia</h3>
+            <p>Explora los ficheros, abre una terminal SSH y consulta el consumo y los registros de Docker. También puedes cambiar de rama en Git con una copia previa.</p>
             <ul class="spot__list">
               <li>Subida y descarga arrastrando, con detección de conflictos</li>
               <li>Histórico de consumo de cada contenedor</li>
@@ -652,19 +683,19 @@
         </header>
         <div class="sources__grid">
           <div class="sources__col" data-reveal>
-            <h3>Bases de datos</h3>
+            <h3><svg aria-hidden="true"><use href="#i-db"/></svg>Bases de datos</h3>
             <ul class="sources__list">
               <li>MySQL / MariaDB</li><li>PostgreSQL</li><li>SQLite</li><li>MongoDB</li><li>Redis</li><li>Dentro de Docker</li>
             </ul>
           </div>
           <div class="sources__col" data-reveal>
-            <h3>Ficheros</h3>
+            <h3><svg aria-hidden="true"><use href="#i-folder"/></svg>Ficheros</h3>
             <ul class="sources__list">
               <li>SFTP (también por bastión)</li><li>FTP / FTPS</li><li>Carpetas locales</li><li>Unidades de red en Windows</li><li>Pendrives y discos externos</li><li>Volúmenes Docker</li>
             </ul>
           </div>
           <div class="sources__col" data-reveal>
-            <h3>Destinos</h3>
+            <h3><svg aria-hidden="true"><use href="#i-nas"/></svg>Destinos</h3>
             <ul class="sources__list">
               <li>Este equipo</li><li>Disco externo / pendrive</li><li>NAS (SMB/NFS)</li><li>SFTP · FTP/FTPS</li><li>Amazon S3</li><li>Cloudflare R2</li><li>Backblaze B2</li><li>Wasabi · MinIO</li><li>WebDAV (Nextcloud)</li>
             </ul>
@@ -678,8 +709,8 @@
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Capturas</p>
-          <h2 class="section__title" id="gallery-title">Así se ve Arka Backup.</h2>
-          <p class="section__lead">Compara el tema claro y el oscuro en la vista principal. Pulsa cualquier captura para ampliarla.</p>
+          <h2 class="section__title" id="gallery-title">Tus copias, paso a paso.</h2>
+          <p class="section__lead">Explora el calendario, el cifrado y las pruebas de restauración. Pulsa una captura para ampliarla.</p>
         </header>
         <div class="shots__theme" data-theme-picker hidden role="group" aria-label="Tema de la página">
           <button type="button" data-theme-choice="light">
@@ -740,10 +771,10 @@
           </div>
           <div class="shots__views">
             <figure class="shot">
-              <a href="/assets/screenshots/11x-git-graph.webp" data-lightbox="Vista Git con el grafo de commits">
-                <img src="/assets/screenshots/11x-git-graph.webp" width="1600" height="1000" loading="lazy" alt="Vista Git de Arka con el grafo de commits de un servidor">
+              <a href="/assets/screenshots/12x-files-explorer.webp" data-lightbox="Explorador de ficheros">
+                <img src="/assets/screenshots/12x-files-explorer.webp" width="1600" height="1000" loading="lazy" alt="Explorador de ficheros remoto de Arka">
               </a>
-              <figcaption>Vista Git</figcaption>
+              <figcaption>Explorador de ficheros</figcaption>
             </figure>
             <figure class="shot">
               <a href="/assets/screenshots/13x-terminal-panel.webp" data-lightbox="Terminal SSH en pestañas">
@@ -752,10 +783,10 @@
               <figcaption>Terminal SSH</figcaption>
             </figure>
             <figure class="shot">
-              <a href="/assets/screenshots/12x-files-explorer.webp" data-lightbox="Explorador de ficheros">
-                <img src="/assets/screenshots/12x-files-explorer.webp" width="1600" height="1000" loading="lazy" alt="Explorador de ficheros remoto de Arka">
+              <a href="/assets/screenshots/11x-git-graph.webp" data-lightbox="Vista Git con el grafo de commits">
+                <img src="/assets/screenshots/11x-git-graph.webp" width="1600" height="1000" loading="lazy" alt="Vista Git de Arka con el grafo de commits de un servidor">
               </a>
-              <figcaption>Explorador de ficheros</figcaption>
+              <figcaption>Vista Git</figcaption>
             </figure>
           </div>
         </div>
@@ -806,12 +837,12 @@
       <div class="container security__inner">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Seguridad</p>
-          <h2 class="section__title" id="security-title">Tus datos no salen de tus máquinas.</h2>
-          <p class="section__lead">Sin cuentas, sin servicios de terceros y sin agentes en los servidores. Los backups viven donde tú decides.</p>
+          <h2 class="section__title" id="security-title">Tú eliges dónde guardar cada copia.</h2>
+          <p class="section__lead">Arka funciona sin cuenta y sin instalar agentes en tus servidores. Puedes cifrar cada destino y comprobar la integridad de las copias.</p>
         </header>
         <ul class="security__list">
           <li data-reveal>
-            <svg aria-hidden="true"><use href="#i-lock"/></svg>
+            <svg aria-hidden="true"><use href="#i-key"/></svg>
             <h3>Contraseñas en el llavero del sistema</h3>
             <p>Llavero de macOS, Administrador de credenciales de Windows o Secret Service en Linux. En la base de datos de Arka solo hay referencias.</p>
           </li>
@@ -821,7 +852,7 @@
             <p>Clave de recuperación de 24 palabras. Las copias zip se descifran sin Arka con la CLI <code>age</code>, y todas (también las incrementales) con <code>arka-restore</code>.</p>
           </li>
           <li data-reveal>
-            <svg aria-hidden="true"><use href="#i-check"/></svg>
+            <svg aria-hidden="true"><use href="#i-server"/></svg>
             <h3>Huellas SSH y certificados confirmados</h3>
             <p>TOFU: se confirman la primera vez, también los certificados TLS de MySQL/MariaDB, PostgreSQL y MongoDB, y Arka no envía la contraseña hasta que confirmas la huella. Si cambian, las copias de ese servidor se bloquean y se avisa.</p>
           </li>
@@ -839,7 +870,7 @@
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="section__eyebrow">Descargar</p>
-          <h2 class="section__title" id="download-title">Arka <span data-version>v0.4.2</span> para tu sistema.</h2>
+          <h2 class="section__title" id="download-title">Arka Backup <span data-version>v0.4.2</span> para tu sistema.</h2>
           <p class="section__lead">Los instaladores se publican en <a class="link" href="https://github.com/josAlba/Arka/releases" target="_blank" rel="noopener">GitHub Releases</a>, cada uno con su suma SHA-256. <span class="download__live" data-release-status aria-live="polite"></span></p>
         </header>
 

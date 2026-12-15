@@ -23,3 +23,22 @@
   background: var(--bg-0);
   font-size: var(--text-sm);
 }
+
+.page--backup .sources__col h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-1);
+}
+.page--backup .sources__col h3 svg { width: 24px; height: 24px; color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .page--backup .sources__col.is-visible li {
+    animation: backup-source .35s ease-out backwards;
+  }
+  .page--backup .sources__col.is-visible li:nth-child(n+3) { animation-delay: .08s; }
+  .page--backup .sources__col.is-visible li:nth-child(n+5) { animation-delay: .16s; }
+  .page--backup .sources__col.is-visible li:nth-child(n+7) { animation-delay: .24s; }
+  @keyframes backup-source {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}

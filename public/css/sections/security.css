@@ -18,3 +18,18 @@
 .security__list svg { width: 22px; height: 22px; color: var(--accent); margin-bottom: 14px; }
 .security__list h3 { font-size: var(--text-md); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
 .security__list p { color: var(--fg-2); font-size: var(--text-sm); }
+
+.page--backup .security__list svg {
+  background: var(--tint-ok);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page--backup .security__list .is-visible svg { animation: backup-seal .48s ease-out .15s backwards; }
+  @keyframes backup-seal {
+    from { opacity: 0; transform: scale(.7); }
+    65% { transform: scale(1.1); }
+  }
+}

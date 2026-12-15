@@ -192,8 +192,72 @@
 
 .product-hero .hero__meta { color: var(--fg-2); }
 .product-hero [data-module="schematic"] { margin-top: 52px; }
-.page--backup .product-hero__branch { color: var(--backup-accent); }
-.page--backup .product-hero__branch:nth-child(2) { color: var(--backup-accent-2); }
 .page--db .product-hero__branch { color: var(--db-accent); }
 .page--db .product-hero__branch:nth-child(2) { color: var(--db-accent-2); }
 .page--db .product-hero__branch:nth-child(3) { color: var(--db-accent-3); }
+
+/* Backup: dos orígenes, copia local cifrada y dos destinos. */
+.backup-map {
+  width: min(100%, 440px);
+  margin: 28px auto 0;
+  color: var(--backup-accent);
+  overflow: visible;
+}
+.backup-map text {
+  font: 600 18px var(--font-sans);
+  fill: var(--fg-1);
+  text-anchor: middle;
+}
+.backup-map__panel {
+  fill: var(--bg-1);
+  stroke: var(--border-2);
+  filter: drop-shadow(0 6px 8px var(--border-1));
+}
+.backup-map__links { stroke: var(--backup-accent-2); stroke-width: 2; opacity: .6; }
+.backup-map__flow { display: none; }
+.backup-map__track, .backup-map__meter { stroke-width: 7; }
+.backup-map__track { stroke: var(--ring-track); }
+.backup-map__meter {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 75 25;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.backup-map__verified text { fill: currentColor; font-size: 16px; }
+@media (min-width: 900px) {
+  .backup-map {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    margin: 0;
+    width: 46%;
+  }
+  .page--backup .product-hero .hero__lead { width: 51%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backup-map__flow {
+    display: block;
+    stroke: var(--backup-accent);
+    stroke-linecap: round;
+    stroke-width: 4;
+    stroke-dasharray: 10 190;
+  }
+  .backup-map__flow use { animation: backup-transfer 3.6s linear infinite; }
+  .backup-map__flow use:nth-child(n+3) { animation-direction: reverse; }
+  .backup-map__meter { animation: backup-encrypt 3.6s ease-in-out infinite; }
+  .backup-map__verified use { animation: backup-confirm 3.6s ease-in-out infinite; }
+  @keyframes backup-transfer {
+    from { stroke-dashoffset: 10; }
+    to { stroke-dashoffset: -190; }
+  }
+  @keyframes backup-encrypt {
+    0%, 20% { transform: rotate(0); }
+    65%, 100% { transform: rotate(1turn); }
+  }
+  @keyframes backup-confirm {
+    0%, 28%, 100% { opacity: .55; }
+    50%, 85% { opacity: 1; }
+  }
+}
