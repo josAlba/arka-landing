@@ -371,15 +371,17 @@
         <h2 id="tour-title">Follow a backup.</h2>
         <div class="tour__deck">
           <div class="tour__rail" role="group" aria-label="Chapters">
-          <svg viewBox="0 0 60 360" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <defs>
-              <linearGradient id="backup-route" x2="0" y2="1">
-                <stop stop-color="var(--backup-accent)"/><stop offset="1" stop-color="var(--backup-accent-2)"/>
-              </linearGradient>
-            </defs>
-            <path stroke="url(#backup-route)" d="M30 20V340M30 20C30 40 10 40 10 60V100C10 120 30 120 30 140S50 160 50 180V220C50 240 30 240 30 260S10 280 10 300S30 320 30 340"/>
-            <path class="tour__packet" pathLength="120" stroke="var(--backup-accent)" d="M30 20V340M30 20C30 40 10 40 10 60V100C10 120 30 120 30 140S50 160 50 180V220C50 240 30 240 30 260S10 280 10 300S30 320 30 340"/>
-          </svg>
+            <svg viewBox="0 0 60 360" aria-hidden="true" fill="none" stroke-linecap="round">
+              <defs>
+                <linearGradient id="backup-route" x2="0" y2="1">
+                  <stop stop-color="var(--backup-accent)"/>
+                  <stop offset="1" stop-color="var(--backup-accent-2)"/>
+                </linearGradient>
+                <path id="backup-cable" pathLength="120" d="M30 20 C30 46 16 34 16 60 S44 74 44 100 S16 114 16 140 S44 154 44 180 S16 194 16 220 S44 234 44 260 S16 274 16 300 S30 314 30 340"/>
+              </defs>
+              <use href="#backup-cable" stroke="url(#backup-route)" stroke-width="2" opacity=".65"/>
+              <use href="#backup-cable" class="tour__packet" stroke="var(--backup-accent)" stroke-width="3"/>
+            </svg>
             <button type="button" data-tour-tab aria-label="1. Schematic" title="Schematic"><svg aria-hidden="true"><use href="#i-network"/></svg></button>
             <button type="button" data-tour-tab aria-label="2. Servers" title="Servers"><svg aria-hidden="true"><use href="#i-server"/></svg></button>
             <button type="button" data-tour-tab aria-label="3. Destinations" title="Destinations"><svg aria-hidden="true"><use href="#i-nas"/></svg></button>

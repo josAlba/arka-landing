@@ -166,7 +166,7 @@
   container-type: inline-size;
 }
 .tour--deck .tour__rail::before { content: none; }
-.tour--deck .tour__rail svg {
+.tour--deck .tour__rail > svg {
   position: absolute;
   height: 100cqw;
   width: calc(100% / 6);
@@ -180,10 +180,10 @@
   width: 100%;
   height: 100%;
 }
-.tour--deck .tour__rail button:nth-of-type(-n+3) { --node: var(--lane-5); }
-.tour--deck .tour__rail button:nth-of-type(n+7) { --node: var(--lane-3); }
-.tour--deck .tour__rail button:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(8)) { --branch: 16.6667%; }
-.tour--deck .tour__rail button:is(:nth-of-type(5), :nth-of-type(6)) { --branch: 83.3333%; }
+.tour--deck:not(.tour--route) .tour__rail button:nth-of-type(-n+3) { --node: var(--lane-5); }
+.tour--deck:not(.tour--route) .tour__rail button:nth-of-type(n+7) { --node: var(--lane-3); }
+.tour--deck:not(.tour--route) .tour__rail button:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(8)) { --branch: 16.6667%; }
+.tour--deck:not(.tour--route) .tour__rail button:is(:nth-of-type(5), :nth-of-type(6)) { --branch: 83.3333%; }
 .tour--deck .tour__rail button::before {
   top: calc(100% - var(--branch));
   left: 50%;
@@ -214,7 +214,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: repeat(9, 1fr);
   }
-  .tour--deck .tour__rail svg { inset: 0; width: 100%; height: 100%; transform: none; }
+  .tour--deck .tour__rail > svg { inset: 0; width: 100%; height: 100%; transform: none; }
   .tour--deck .tour__rail button::before { left: var(--branch); top: 50%; }
   .tour--deck.is-ready .tour__steps, .tour--deck.is-ready .tour__step:not([hidden]) { display: contents; }
   .tour--deck.is-ready .tour__inline { grid-area: 1 / 1 / 3; }
@@ -262,59 +262,55 @@
   }
 }
 
-/* Arka Backup: la barra usa el mismo recorrido con ramas que Arka Git
-   (trazado SVG y posiciones --branch), pero en cada parada hay un equipo con
-   su icono y su color en lugar de un punto. El cable es el cian → azul del
-   logo y un pulso lo recorre. */
-.tour--deck.tour--route .tour__rail button:nth-of-type(n) { --node: var(--backup-accent); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(1) { --node: var(--backup-accent-2); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(2) { --node: var(--backup-accent); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(3) { --node: var(--id-indigo); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(4) { --node: var(--line-warn); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(5) { --node: var(--id-teal); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(6) { --node: var(--id-violet); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(7) { --node: var(--id-cyan); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(8) { --node: var(--info); }
-.tour--deck.tour--route .tour__rail button:nth-of-type(9) { --node: var(--line-err); }
-.tour--deck.tour--route .tour__rail button::before { content: none; }
-.tour--deck.tour--route .tour__rail button svg {
+/* Backup: centros a 16, 30 y 44 sobre los 60 del plano del cable.
+   En móvil se gira el cable y los equipos conservan su orientación. */
+.tour--route .tour__rail button:nth-of-type(even) { --branch: 26.6667%; }
+.tour--route .tour__rail button:is(:nth-of-type(3), :nth-of-type(5), :nth-of-type(7)) { --branch: 73.3333%; }
+.tour--route .tour__rail button::before { content: none; }
+.tour--route .tour__rail button svg {
   position: absolute;
   top: calc(100% - var(--branch));
   left: 50%;
-  width: 22px;
-  height: 22px;
   transform: translate(-50%, -50%);
-  color: var(--node);
-  opacity: .78;
+  width: min(28px, 9cqw);
+  aspect-ratio: 1;
+  padding: 4px;
+  color: var(--fg-2);
+  background: var(--bg-1);
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  box-shadow: var(--shadow-node);
 }
-.tour--deck.tour--route .tour__rail button:is(:hover, [aria-current]) svg {
-  opacity: 1;
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--node) 60%, transparent));
+.tour--route .tour__rail button:is(:hover, :focus-visible) svg {
+  color: var(--backup-accent);
+  border-color: currentColor;
 }
-.tour--deck.tour--route .tour__packet { stroke-dasharray: 8 112; stroke-dashoffset: 120; opacity: 0; }
+.tour--route .tour__rail button[aria-current] svg {
+  color: var(--backup-accent-fg);
+  background: var(--backup-accent);
+  border-color: var(--backup-accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--backup-accent) 18%, transparent);
+}
+.tour--route .tour__packet { opacity: 0; }
 @media (min-width: 900px) {
-  .tour--deck.tour--route .tour__rail button svg {
+  .tour--route .tour__rail button svg {
     top: 50%;
     left: var(--branch);
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    padding: 5px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tour--deck.tour--route .tour__rail button svg {
-    transition: opacity .2s, filter .2s;
-  }
-  .tour--deck.tour--route .tour__rail button[aria-current] svg { animation: tour-device .48s ease-out; }
-  .tour--deck.tour--route .tour__packet {
+  .tour--route .tour__rail button[aria-current] svg { animation: tour-device .4s ease-out; }
+  .tour--route .tour__packet {
     opacity: 1;
-    filter: drop-shadow(0 0 5px var(--backup-accent));
-    animation: tour-packet 4.2s linear infinite;
+    stroke-dasharray: 2 28;
+    animation: tour-packet 1.6s linear infinite;
   }
   @keyframes tour-device {
-    45% { transform: translate(-50%, -50%) scale(1.28); }
+    45% { transform: translate(-50%, -50%) scale(1.12); }
   }
   @keyframes tour-packet {
-    from { stroke-dashoffset: 120; }
-    to { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -30; }
   }
 }
