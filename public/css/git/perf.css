@@ -144,7 +144,7 @@
   .perf__graph { margin-block: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .perf.is-pending:not(.is-charged) .perf__bar { transform: scaleX(0); }
+  .perf.is-pending .perf__bar { transform: scaleX(0); }
   .perf__table tr:nth-child(2) { --delay: 80ms; }
   .perf__table tr:nth-child(3) { --delay: 160ms; }
   .perf__table tr:nth-child(4) { --delay: 240ms; }

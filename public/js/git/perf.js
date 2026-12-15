@@ -69,6 +69,7 @@ export function init(root) {
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   function charge() {
+    root.classList.remove('is-pending');
     if (!motion.matches) return;
     if (!root.classList.contains('is-charged')) {
       root.classList.add('is-charged');
