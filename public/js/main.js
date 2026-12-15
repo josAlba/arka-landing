@@ -1,7 +1,7 @@
 // Punto de entrada. Solo importa e inicia módulos; cada uno vive en js/modules/.
 // Un módulo que falla no rompe los demás: la página funciona también sin JS.
 
-import * as tour from '/js/modules/tour.js';
+import * as tour from '/js/modules/tour-deck.js';
 import * as reveal from './modules/reveal.js';
 import * as schematic from './modules/schematic.js';
 import * as gallery from './modules/gallery.js';
